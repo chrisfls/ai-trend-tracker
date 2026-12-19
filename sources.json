@@ -1,0 +1,275 @@
+{
+  "groups": {
+    "minimalist": "Minimalist practitioners and deterministic verification",
+    "harness": "Harness, orchestration and field-log practitioners"
+  },
+  "keywords": {
+    "coding-agents": [
+      "agent", "agents", "agentic", "subagent", "subagents", "coding agent", "coding agents",
+      "claude code", "codex", "cursor", "amp", "copilot", "opencode", "aider", "cline", "windsurf",
+      "antigravity", "kiro", "devin", "jules", "ralph", "mcp", "prompt", "prompts", "prompting",
+      "harness", "harnesses", "codebase", "codebases", "vibe coding", "vibe coded",
+      "context engineering", "agents.md", "claude.md"
+    ],
+    "ai": [
+      "ai", "llm", "llms", "claude", "chatgpt", "gpt", "gemini", "openai", "anthropic", "ollama",
+      "llama", "language model", "language models", "local model", "local models",
+      "model", "models", "opus", "sonnet", "haiku", "fable", "grok", "deepseek", "qwen", "mistral"
+    ]
+  },
+  "sources": [
+    {
+      "name": "poteto",
+      "person": "Lauren Tan",
+      "handle": "@poteto",
+      "group": "minimalist",
+      "links": ["https://no.lol"],
+      "notes": "no.lol has had no AI posts since 2020; her talks arrive through the swyx source's YouTube feed, and her best ones are pinnacle pieces here.",
+      "feeds": [
+        {"url": "https://www.no.lol/rss.xml"}
+      ],
+      "pinnacle": [
+        {"url": "https://www.youtube.com/watch?v=O_zcc6Xl12g", "title": "All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI", "published": "2026-11-14"},
+        {"url": "https://www.youtube.com/watch?v=MN9dGgmLyso", "title": "LIVE: Poteto (creator of pstack) on shipping 1,000's of PR's a month at SpaceX", "published": "2026-10-02"}
+      ]
+    },
+    {
+      "name": "mario-zechner",
+      "person": "Mario Zechner",
+      "group": "minimalist",
+      "links": ["https://mariozechner.at"],
+      "feeds": [
+        {"url": "https://mariozechner.at/rss.xml"}
+      ],
+      "pinnacle": [
+        {"url": "https://mariozechner.at/posts/2026-03-25-thoughts-on-slowing-the-fuck-down/", "title": "Thoughts on slowing the fuck down", "published": "2026-03-25"},
+        {"url": "https://mariozechner.at/posts/2025-11-30-pi-coding-agent/", "title": "What I learned building an opinionated and minimal coding agent", "published": "2025-11-30"},
+        {"url": "https://mariozechner.at/posts/2025-11-02-what-if-you-dont-need-mcp/", "title": "What if you don't need MCP at all?", "published": "2025-11-02"}
+      ]
+    },
+    {
+      "name": "mitchellh",
+      "person": "Mitchell Hashimoto",
+      "group": "minimalist",
+      "links": ["https://mitchellh.com"],
+      "feeds": [
+        {"url": "https://mitchellh.com/feed.xml"}
+      ],
+      "pinnacle": [
+        {"url": "https://mitchellh.com/writing/my-ai-adoption-journey", "title": "My AI Adoption Journey", "published": "2026-02-05"},
+        {"url": "https://mitchellh.com/writing/non-trivial-vibing", "title": "Vibing a Non-Trivial Ghostty Feature", "published": "2025-10-11"}
+      ]
+    },
+    {
+      "name": "thorsten-ball",
+      "person": "Thorsten Ball",
+      "group": "minimalist",
+      "links": ["https://registerspill.thorstenball.com", "https://ampcode.com"],
+      "notes": "Amp's notes and news are about Amp alone, so they skip the keyword filter.",
+      "feeds": [
+        {"url": "https://registerspill.thorstenball.com/feed"},
+        {"url": "https://ampcode.com/notes.rss", "filter": false},
+        {"url": "https://ampcode.com/news.rss", "filter": false}
+      ],
+      "pinnacle": [
+        {"url": "https://ampcode.com/notes/how-to-build-an-agent", "title": "How to Build an Agent", "published": "2025-04-15"},
+        {"url": "https://registerspill.thorstenball.com/p/they-all-use-it", "title": "They all use it", "published": "2024-11-20"}
+      ]
+    },
+    {
+      "name": "crawshaw",
+      "person": "David Crawshaw",
+      "group": "minimalist",
+      "links": ["https://crawshaw.io", "https://blog.exe.dev"],
+      "feeds": [
+        {"url": "https://crawshaw.io/atom.xml"},
+        {"url": "https://blog.exe.dev/atom.xml"}
+      ],
+      "pinnacle": [
+        {"url": "https://crawshaw.io/blog/programming-with-llms", "title": "How I program with LLMs", "published": "2025-01-06"},
+        {"url": "https://crawshaw.io/blog/programming-with-agents", "title": "How I program with Agents", "published": "2025-06-08"},
+        {"url": "https://crawshaw.io/blog/eight-more-months-of-agents", "title": "Eight more months of agents", "published": "2026-02-08"}
+      ]
+    },
+    {
+      "name": "copyconstruct",
+      "person": "Cindy Sridharan",
+      "handle": "@copyconstruct",
+      "group": "minimalist",
+      "links": ["https://copyconstruct.medium.com"],
+      "feeds": [
+        {"url": "https://medium.com/feed/@copyconstruct"}
+      ],
+      "pinnacle": []
+    },
+    {
+      "name": "alexop",
+      "person": "Alexander Opalic",
+      "group": "minimalist",
+      "links": ["https://alexop.dev"],
+      "feeds": [
+        {"url": "https://alexop.dev/rss.xml"}
+      ],
+      "pinnacle": [
+        {"url": "https://alexop.dev/posts/understanding-claude-code-full-stack/", "title": "Claude Code Explained (2026): MCP, Skills, Subagents, Hooks & Plugins", "published": "2025-11-09"},
+        {"url": "https://alexop.dev/posts/claude-code-customization-guide-claudemd-skills-subagents/", "title": "Claude Code Customization Guide (2026): CLAUDE.md vs Skills vs Subagents", "published": "2025-12-21"},
+        {"url": "https://alexop.dev/posts/stop-bloating-your-claude-md-progressive-disclosure-ai-coding-tools/", "title": "Stop Bloating Your CLAUDE.md: Progressive Disclosure for AI Coding Tools", "published": "2026-01-18"}
+      ]
+    },
+    {
+      "name": "theo",
+      "person": "Theo Browne",
+      "handle": "@theo",
+      "group": "harness",
+      "links": ["https://www.youtube.com/@theo", "https://t3.gg"],
+      "notes": "t3.gg has no feed, so its blog is read as links. The channel covers more than AI, so its videos must match a keyword.",
+      "feeds": [
+        {"kind": "youtube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCbRP3c757lWg9M-U7TyEkXA"},
+        {"kind": "links", "url": "https://t3.gg/blog", "pattern": "^/blog/post/"}
+      ],
+      "pinnacle": [
+        {"url": "https://www.youtube.com/watch?v=GcNu6wrLTJc", "title": "Delete your CLAUDE.md (and your AGENT.md too)", "published": "2026-02-23"},
+        {"url": "https://www.youtube.com/watch?v=q1D90-uGvBg", "title": "You're using AI agents wrong", "published": "2026-09-08"},
+        {"url": "https://www.youtube.com/watch?v=m-B3jIMMmUE", "title": "Your prompts kinda suck", "published": "2026-10-18"}
+      ]
+    },
+    {
+      "name": "matt-pocock",
+      "person": "Matt Pocock",
+      "handle": "@mattpocockuk",
+      "group": "harness",
+      "links": ["https://www.youtube.com/@mattpocockuk", "https://github.com/mattpocock/skills"],
+      "notes": "Each commit to his skills repository is an entry, with its message as the text.",
+      "feeds": [
+        {"kind": "youtube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCswG6FSbgZjbWtdf_hMLaow"},
+        {"url": "https://github.com/mattpocock/skills/commits/main.atom", "filter": false, "page": false}
+      ],
+      "pinnacle": [
+        {"url": "https://github.com/mattpocock/skills", "title": "mattpocock/skills: Skills for Real Engineers. Straight from my .agents directory.", "published": "2026-02-03"},
+        {"url": "https://www.youtube.com/watch?v=-QFHIoCo-Ko", "title": "Full Walkthrough: Workflow for AI Coding — Matt Pocock", "published": "2026-04-24"},
+        {"url": "https://www.youtube.com/watch?v=v4F1gFy-hqg", "title": "\"Software Fundamentals Matter More Than Ever\" — Matt Pocock", "published": "2026-04-23"}
+      ]
+    },
+    {
+      "name": "indydevdan",
+      "person": "IndyDevDan",
+      "handle": "@IndyDevDan",
+      "group": "harness",
+      "links": ["https://www.youtube.com/@IndyDevDan"],
+      "notes": "The channel is about agentic coding alone, so it skips the keyword filter.",
+      "feeds": [
+        {"kind": "youtube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_x36zCEGilGpB1m-V4gmjg", "filter": false}
+      ],
+      "pinnacle": [
+        {"url": "https://www.youtube.com/watch?v=f8cfH5XX-XU", "title": "The Pi Coding Agent: The ONLY REAL Claude Code COMPETITOR", "published": "2026-02-23"},
+        {"url": "https://www.youtube.com/watch?v=VQy50fuxI34", "title": "FORGET Loop Engineering. Agentic Engineering is about THIS", "published": "2026-07-13"},
+        {"url": "https://www.youtube.com/watch?v=J5B9UGTuNoM", "title": "I’m HOOKED on Claude Code Hooks: Advanced Agentic Coding", "published": "2025-07-07"}
+      ]
+    },
+    {
+      "name": "matt-shumer",
+      "person": "Matt Shumer",
+      "handle": "@SomethingBigAI",
+      "group": "harness",
+      "links": ["https://www.youtube.com/@SomethingBigAI"],
+      "notes": "The channel tests new models hands-on and covers more than coding agents, so its videos must match a keyword. The tracker skips its many Shorts.",
+      "feeds": [
+        {"kind": "youtube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCWIWhkv2i9WJrP4iLyZAdHQ"}
+      ],
+      "pinnacle": [
+        {"url": "https://www.youtube.com/watch?v=T-R3u8RdkbA", "title": "OpenAI Has Never Released a Model This Bad", "published": "2026-11-18"}
+      ]
+    },
+    {
+      "name": "simon-willison",
+      "person": "Simon Willison",
+      "group": "harness",
+      "links": ["https://simonwillison.net", "https://til.simonwillison.net"],
+      "notes": "His tag feeds are on topic by their tag. Their short link posts keep the feed's text, because the page adds nothing.",
+      "feeds": [
+        {"url": "https://simonwillison.net/tags/coding-agents.atom", "filter": false, "page": false},
+        {"url": "https://simonwillison.net/tags/ai-assisted-programming.atom", "filter": false, "page": false},
+        {"url": "https://til.simonwillison.net/tils/feed.atom"}
+      ],
+      "pinnacle": [
+        {"url": "https://simonwillison.net/guides/agentic-engineering-patterns/", "title": "Agentic Engineering Patterns", "published": "2026-02-23"},
+        {"url": "https://simonwillison.net/2025/Dec/18/code-proven-to-work/", "title": "Your job is to deliver code you have proven to work", "published": "2025-12-18"},
+        {"url": "https://simonwillison.net/2025/Oct/16/claude-skills/", "title": "Claude Skills are awesome, maybe a bigger deal than MCP", "published": "2025-10-16"}
+      ]
+    },
+    {
+      "name": "ghuntley",
+      "person": "Geoffrey Huntley",
+      "group": "harness",
+      "links": ["https://ghuntley.com"],
+      "notes": "His feed holds only 15 posts, so his sitemap fills in the rest of the window.",
+      "feeds": [
+        {"url": "https://ghuntley.com/rss/"},
+        {"url": "https://ghuntley.com/sitemap-posts.xml", "kind": "links", "pattern": "^/[^/]+/$"}
+      ],
+      "pinnacle": [
+        {"url": "https://ghuntley.com/ralph/", "title": "Ralph Wiggum as a \"software engineer\"", "published": "2025-07-14"},
+        {"url": "https://ghuntley.com/agent/", "title": "how to build a coding agent: free workshop", "published": "2025-08-24"},
+        {"url": "https://ghuntley.com/stdlib/", "title": "You are using Cursor AI incorrectly...", "published": "2025-02-08"}
+      ]
+    },
+    {
+      "name": "steipete",
+      "person": "Peter Steinberger",
+      "group": "harness",
+      "links": ["https://steipete.me"],
+      "feeds": [
+        {"url": "https://steipete.me/rss.xml"}
+      ],
+      "pinnacle": [
+        {"url": "https://steipete.me/posts/just-talk-to-it", "title": "Just Talk To It - the no-bs Way of Agentic Engineering", "published": "2025-10-14"},
+        {"url": "https://steipete.me/posts/2025/shipping-at-inference-speed", "title": "Shipping at Inference-Speed", "published": "2025-12-28"},
+        {"url": "https://steipete.me/posts/2025/claude-code-is-my-computer", "title": "Claude Code is My Computer", "published": "2025-06-03"}
+      ]
+    },
+    {
+      "name": "armin-ronacher",
+      "person": "Armin Ronacher",
+      "group": "harness",
+      "links": ["https://lucumr.pocoo.org"],
+      "feeds": [
+        {"url": "https://lucumr.pocoo.org/feed.atom"}
+      ],
+      "pinnacle": [
+        {"url": "https://lucumr.pocoo.org/2025/6/12/agentic-coding/", "title": "Agentic Coding Recommendations", "published": "2025-06-12"},
+        {"url": "https://lucumr.pocoo.org/2025/11/21/agents-are-hard/", "title": "Agent Design Is Still Hard", "published": "2025-11-21"},
+        {"url": "https://lucumr.pocoo.org/2026/6/23/the-coming-loop/", "title": "The Coming Loop", "published": "2026-06-23"}
+      ]
+    },
+    {
+      "name": "harper-reed",
+      "person": "Harper Reed",
+      "group": "harness",
+      "links": ["https://harper.blog"],
+      "feeds": [
+        {"url": "https://harper.blog/index.xml"}
+      ],
+      "pinnacle": [
+        {"url": "https://harper.blog/2025/02/16/my-llm-codegen-workflow-atm/", "title": "My LLM codegen workflow atm", "published": "2025-02-16"},
+        {"url": "https://harper.blog/2025/05/08/basic-claude-code/", "title": "Basic Claude Code", "published": "2025-05-08"}
+      ]
+    },
+    {
+      "name": "swyx",
+      "person": "swyx / AI Engineer",
+      "handle": "@aiDotEngineer",
+      "group": "harness",
+      "links": ["https://latent.space", "https://www.youtube.com/@aiDotEngineer"],
+      "notes": "Both cover all of AI, so they keep only coding-agent keywords, to stay readable. Latent Space's feed holds only 20 posts, mostly AINews, so its archive page is read as links instead. The daily AINews roundups are news, and each talk of a conference livestream also comes out as its own video. The channel posts about 5 talks a day, so it reads only its feed's latest 15, with no backlog.",
+      "feeds": [
+        {"url": "https://www.latent.space/archive", "kind": "links", "pattern": "^/p/(?!ainews)", "keywords": ["coding-agents"]},
+        {"kind": "youtube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLKPca3kwwd-B59HNr-_lvA", "keywords": ["coding-agents"], "exclude": "livestream", "backlog": false}
+      ],
+      "pinnacle": [
+        {"url": "https://www.latent.space/p/ai-engineer", "title": "The Rise of the AI Engineer", "published": "2023-06-30"},
+        {"url": "https://www.youtube.com/watch?v=CEvIs9y1uog", "title": "Don't Build Agents, Build Skills Instead – Barry Zhang & Mahesh Murag, Anthropic", "published": "2025-12-08"},
+        {"url": "https://www.youtube.com/watch?v=rmvDxxNubIg", "title": "No Vibes Allowed: Solving Hard Problems in Complex Codebases – Dex Horthy, HumanLayer", "published": "2025-12-02"}
+      ]
+    }
+  ]
+}

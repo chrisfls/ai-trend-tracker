@@ -1,0 +1,856 @@
+#!/usr/bin/env -S python3 -I
+"""Fetch what coding-agent practitioners publish, and keep this archive of it.
+
+Run it from anywhere: it works on the repository that holds it. Polls the RSS, Atom and
+YouTube feeds that sources.json, at the repository's root, lists, keeps the entries about
+AI, and caches each one as a Markdown file: the article's text, or the video's description
+and cleaned transcript. It also caches each source's "pinnacle"
+pieces, its most influential posts and videos, once, whatever their date. state.json records
+every entry it has decided on, so each run fetches only what is new.
+
+Usage:
+  ai-trend-tracker fetch [--since DAYS] [--source NAME]...
+      Poll the feeds and cache new entries from the last DAYS days (default 90), and the
+      pinnacle pieces not cached yet, then list
+      the pending items. --source, repeatable, limits the run to the named sources.
+  ai-trend-tracker list [--status STATUS] [--source NAME]...
+      Print the items with STATUS (default pending, or all) as tab-separated rows:
+      published, source, kind, words, title, url; detail, which is the cached file of a
+      pending or digested item, the reason of a skipped one, or the error of a failed one;
+      and the signal and path of the item's note, or "-" when it has none.
+  ai-trend-tracker done [--source NAME]...
+      Mark the pending items digested, so that later runs leave them out. An item without a
+      valid note stays pending: done lists it and exits 1.
+  ai-trend-tracker index
+      Rebuild INDEX.md from the front matter of every note, newest first. Exits 1 when a note
+      has no front matter or lacks title, url, source, published or signal.
+  ai-trend-tracker transcript VIDEO
+      Print the cleaned transcript of one YouTube video, given by ID or URL. Records nothing.
+  ai-trend-tracker resolve URL|@HANDLE
+      Print the feeds of a site, or the feed of a YouTube channel, for adding a source.
+
+Item statuses:
+  pending   cached, waiting for a digest
+  digested  in a digest; done sets it
+  skipped   off topic, excluded by title, a YouTube Short, or a linked page older than the window
+  failed    its text or transcript could not be fetched; each fetch retries it, 3 times at most
+
+Feed kinds in sources.json: feed (RSS or Atom, the default), youtube (a channel feed, read
+through transcripts), and links (a page without a feed, or a sitemap: each link whose path
+matches the feed's "pattern" is an entry; a sitemap entry whose lastmod is older than the
+window is passed over without fetching it). A channel feed holds only the latest 15 videos,
+so when they do not reach back to the window's start, yt-dlp lists the channel's older
+videos, with approximate dates, unless the feed sets "backlog": false. A feed's "keywords" names the keyword groups that its titles
+and openings must match, all of them by default; "filter": false keeps every entry. "exclude",
+a regular expression, skips each entry whose title it matches, whatever its keywords. "page":
+false keeps a short entry's feed text instead of fetching its page. A source's "pinnacle"
+lists pieces by url, a page or a YouTube video, with an optional title and published date;
+they skip the window and the keyword filter, and their kind is "pinnacle post" or "pinnacle
+video".
+
+Files live in the repository that holds this script, or in AI_TRENDS_HOME when it is set,
+such as a copy to test on: state.json, items/<source>/; notes/<source>/, one note per item
+under the item's file name, as docs/notes.md says, and digests/, which agents write; and
+INDEX.md, which index writes. sources.json is always read from the repository.
+
+Environment: AI_TRENDS_HOME.
+Needs python3 (standard library only) and curl. Videos need yt-dlp, or the
+youtube_transcript_api command of the pip package youtube-transcript-api as the fallback.
+Exit status: 0 on success; 1 when every feed failed, transcript found none, resolve found no
+feed, done left an item without a note, or index found a bad note; 2 for a usage or registry
+error.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import html
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import textwrap
+import xml.etree.ElementTree as ET
+from collections import Counter
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
+
+ROOT = Path(__file__).resolve().parent.parent
+SOURCES = ROOT / "sources.json"
+USER_AGENT = "Mozilla/5.0 (compatible; ai-trend-tracker/1.0; feed reader)"
+MAX_ATTEMPTS = 3
+PAGE_MIN_CHARS = 1500  # a feed entry shorter than this holds only a summary, so read its page
+FILTER_CHARS = 1000  # how much of an entry's text, after its title, the keyword filter reads
+VIDEO_ID = re.compile(r"[A-Za-z0-9_-]{11}")
+NOW = datetime.now(timezone.utc)
+
+
+class FetchError(Exception):
+    pass
+
+
+def die(message: str, status: int = 2):
+    print(f"ai-trend-tracker: {message}", file=sys.stderr)
+    sys.exit(status)
+
+
+def iso(moment: datetime | None) -> str:
+    return moment.isoformat(timespec="seconds") if moment else ""
+
+
+def home() -> Path:
+    if os.environ.get("AI_TRENDS_HOME"):
+        return Path(os.environ["AI_TRENDS_HOME"]).expanduser()
+    return ROOT
+
+
+# HTTP
+
+
+def http_get(url: str, timeout: int = 60) -> bytes:
+    """GET a URL with curl. A failed or stalled transfer is retried once over IPv4, because
+    some networks lose large responses over IPv6."""
+    if not re.match(r"https?://", url):
+        raise FetchError(f"not an http(s) URL: {url}")
+    command = ["curl", "-fsSL", "--compressed", "--connect-timeout", "10", "--max-time", str(timeout),
+               "--speed-limit", "1000", "--speed-time", "15", "-A", USER_AGENT]
+    error = ""
+    for extra in ([], ["-4"]):
+        result = subprocess.run(command + extra + ["--url", url], capture_output=True)
+        if result.returncode == 0:
+            return result.stdout
+        error = result.stderr.decode("utf-8", "replace").strip() or f"curl exited with {result.returncode}"
+        if result.returncode == 22:  # an HTTP error status, which IPv4 does not change
+            break
+    raise FetchError(error)
+
+
+def http_text(url: str) -> str:
+    return http_get(url).decode("utf-8", "replace")
+
+
+# Dates
+
+
+def parse_date(value: str | None) -> datetime | None:
+    value = (value or "").strip()
+    if not value:
+        return None
+    moment = None
+    try:
+        moment = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        try:
+            moment = parsedate_to_datetime(value)
+        except (TypeError, ValueError, IndexError):
+            pass
+    if moment is None:  # such as "Thu Oct 22 2026 00:00:00 GMT+0000", from JavaScript
+        match = re.search(r"\b([A-Z][a-z]{2}) (\d{1,2}),? (\d{4})\b", value)
+        try:
+            moment = datetime.strptime(" ".join(match.groups()), "%b %d %Y") if match else None
+        except ValueError:
+            return None
+    if moment is None:
+        return None
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=timezone.utc)
+    return moment.astimezone(timezone.utc)
+
+
+# HTML to text
+
+
+class TextExtractor(HTMLParser):
+    """Turns HTML into Markdown-like text, keeping the text of <article> and <main> apart."""
+
+    SKIP = {"head", "script", "style", "noscript", "svg", "nav", "header", "footer", "aside", "form",
+            "button", "iframe", "template", "figure", "select"}
+    BLOCK = {"p", "div", "section", "blockquote", "ul", "ol", "dl", "dt", "dd", "table", "tr", "hr",
+             "h1", "h2", "h3", "h4", "h5", "h6"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.skip = 0
+        self.pre = 0
+        self.depth = {"article": 0, "main": 0}
+        self.parts = {"article": [], "main": [], "body": []}
+
+    def emit(self, text: str):
+        self.parts["body"].append(text)
+        for zone, depth in self.depth.items():
+            if depth:
+                self.parts[zone].append(text)
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.SKIP:
+            self.skip += 1
+        if self.skip:
+            return
+        if tag in self.depth:
+            self.depth[tag] += 1
+        if tag in self.BLOCK:
+            self.emit("\n\n" + ("#" * int(tag[1]) + " " if re.fullmatch(r"h[1-6]", tag) else ""))
+        elif tag == "br":
+            self.emit("\n")
+        elif tag == "li":
+            self.emit("\n- ")
+        elif tag == "pre":
+            self.pre += 1
+            self.emit("\n\n```\n")
+        elif tag == "code" and not self.pre:
+            self.emit("`")
+
+    def handle_endtag(self, tag):
+        if tag in self.SKIP:
+            self.skip = max(0, self.skip - 1)
+            return
+        if self.skip:
+            return
+        if tag in self.depth:
+            self.depth[tag] = max(0, self.depth[tag] - 1)
+        if tag in self.BLOCK:
+            self.emit("\n\n")
+        elif tag == "pre":
+            self.pre = max(0, self.pre - 1)
+            self.emit("\n```\n\n")
+        elif tag == "code" and not self.pre:
+            self.emit("`")
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.emit(data if self.pre else re.sub(r"\s+", " ", data))
+
+
+def tidy(text: str) -> str:
+    lines, fenced = [], False
+    for line in text.splitlines():
+        if line.strip().startswith("```"):
+            fenced = not fenced
+            lines.append(line.strip())
+        elif fenced:
+            lines.append(line.rstrip())
+        else:
+            line = re.sub(r" +", " ", line).strip()
+            prefix = "- " if line.startswith("- ") else ""
+            lines.extend(textwrap.wrap(line, width=100, subsequent_indent=" " * len(prefix),
+                                       break_long_words=False, break_on_hyphens=False) or [""])
+    text = re.sub(r"\n{3,}", "\n\n", "\n".join(lines))
+    text = re.sub(r"^-\n+(?=\S)", "- ", text, flags=re.M)  # a list item whose text starts a paragraph
+    return text.strip()
+
+
+def html_to_text(markup: str) -> str:
+    """The text of a page's <article>, else its <main>, else the whole page."""
+    parser = TextExtractor()
+    parser.feed(markup)
+    parser.close()
+    for zone in ("article", "main"):
+        text = tidy("".join(parser.parts[zone]))
+        if len(text) >= 500:
+            return text
+    return tidy("".join(parser.parts["body"]))
+
+
+def tag_attrs(markup: str, tag: str) -> list[dict]:
+    """The attributes of each <tag ...> in a page, with lower-case names."""
+    found = []
+    for match in re.finditer(rf"<{tag}\b([^>]*)>", markup, re.I):
+        pairs = re.findall(r"""([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>"']+))""", match.group(1))
+        found.append({name.lower(): html.unescape(a or b or c) for name, a, b, c in pairs})
+    return found
+
+
+def page_meta(markup: str) -> tuple[str, datetime | None]:
+    """A page's title and publication date."""
+    metas = {(m.get("property") or m.get("name") or "").lower(): m.get("content", "") for m in tag_attrs(markup, "meta")}
+    title = metas.get("og:title") or ""
+    if not title:
+        match = re.search(r"<title[^>]*>(.*?)</title>", markup, re.I | re.S)
+        title = html.unescape(match.group(1)) if match else ""
+    date = parse_date(metas.get("article:published_time"))
+    for attrs in tag_attrs(markup, "time"):
+        date = date or parse_date(attrs.get("datetime"))
+    match = re.search(r'"datePublished"\s*:\s*"([^"]+)"', markup)
+    date = date or parse_date(match.group(1) if match else None)
+    return clean_title(title), date
+
+
+def clean_title(title: str) -> str:
+    return re.sub(r"\s+", " ", html.unescape(title or "")).strip()
+
+
+# Feeds
+
+
+def local(tag) -> str:
+    return tag.rsplit("}", 1)[-1] if isinstance(tag, str) else ""
+
+
+def child(element, name):
+    return next((c for c in element if local(c.tag) == name), None)
+
+
+def child_text(element, name) -> str:
+    found = child(element, name)
+    return (found.text or "").strip() if found is not None else ""
+
+
+def inner(element) -> str:
+    """An element's content, keeping the markup of Atom's XHTML content."""
+    if element is None:
+        return ""
+    return (element.text or "") + "".join(ET.tostring(c, encoding="unicode") for c in element)
+
+
+def parse_feed(data: bytes, base: str) -> list[dict]:
+    """The entries of an RSS or Atom feed, including YouTube's."""
+    try:
+        root = ET.fromstring(data)
+    except ET.ParseError as error:
+        raise FetchError(f"not a feed: {error}") from None
+    entries = []
+    for element in root.iter():
+        if local(element.tag) not in ("item", "entry"):
+            continue
+        link = ""
+        for c in element:
+            if local(c.tag) == "link" and not link:
+                if c.get("href") is None:
+                    link = (c.text or "").strip()
+                elif c.get("rel", "alternate") == "alternate":
+                    link = c.get("href")
+        published = None
+        for name in ("published", "pubDate", "date", "updated"):
+            published = published or parse_date(child_text(element, name))
+        content = ""
+        for name in ("encoded", "content", "description", "summary"):
+            content = content or inner(child(element, name)).strip()
+        if not content:  # YouTube puts a video's description in media:group
+            content = next(((c.text or "") for c in element.iter() if local(c.tag) == "description"), "")
+        entries.append({
+            "title": clean_title(child_text(element, "title")),
+            "url": urljoin(base, link) if link else "",
+            "id": child_text(element, "guid") or child_text(element, "id"),
+            "video": child_text(element, "videoId"),
+            "published": published,
+            "content": content,
+        })
+    return entries
+
+
+def link_entries(feed: dict, since: datetime) -> list[dict]:
+    """The links of a page without a feed, or of a sitemap, whose path matches the feed's
+    pattern. A sitemap entry last modified before the window cannot be new, so it is left out."""
+    pattern = re.compile(feed["pattern"])
+    markup = http_text(feed["url"])
+    if re.search(r"<urlset\b", markup[:2000]):
+        links = []
+        for block in re.findall(r"<url>(.*?)</url>", markup, re.S):
+            loc = re.search(r"<loc>\s*(.*?)\s*</loc>", block, re.S)
+            lastmod = re.search(r"<lastmod>\s*(.*?)\s*</lastmod>", block, re.S)
+            modified = parse_date(lastmod.group(1)) if lastmod else None
+            if loc and not (modified and modified < since):
+                links.append(html.unescape(loc.group(1)))
+    else:
+        links = [attrs["href"] for attrs in tag_attrs(markup, "a") if attrs.get("href")]
+    entries, seen = [], set()
+    for link in links:
+        url = urljoin(feed["url"], link)
+        if pattern.search(urlsplit(url).path) and url not in seen:
+            seen.add(url)
+            entries.append({"title": "", "url": url, "id": "", "video": "", "published": None, "content": ""})
+    return entries
+
+
+def item_key(kind: str, entry: dict) -> str:
+    if kind == "youtube":
+        return f"yt:{entry['video']}" if VIDEO_ID.fullmatch(entry["video"]) else ""
+    url = entry["url"] or entry["id"]
+    if not url:
+        return ""
+    parts = urlsplit(url)
+    query = urlencode([(k, v) for k, v in parse_qsl(parts.query) if not k.startswith("utm_")])
+    return urlunsplit((parts.scheme, parts.netloc.lower(), parts.path, query, ""))
+
+
+# Transcripts
+
+
+def clean_captions(text: str) -> str:
+    """Plain text from WebVTT or caption lines: no header, timings, tags, sound cues, or the
+    lines that YouTube's automatic captions repeat from one cue to the next."""
+    lines = text.splitlines()
+    first_cue = next((i for i, line in enumerate(lines) if "-->" in line), None)
+    if first_cue is not None:
+        lines = lines[first_cue:]
+    kept: list[str] = []
+    for line in lines:
+        if "-->" in line or line.strip().isdigit():
+            continue
+        line = html.unescape(re.sub(r"<[^>]*>", "", line))
+        line = re.sub(r"\[[^\]]{0,40}\]", " ", line)  # [Music], [Applause], [ __ ]
+        line = re.sub(r"\s+", " ", line).strip()
+        if line and line not in kept[-2:]:
+            kept.append(line)
+    return textwrap.fill(" ".join(kept), width=100, break_long_words=False, break_on_hyphens=False)
+
+
+def last_line(text: str) -> str:
+    lines = [line for line in (text or "").splitlines() if line.strip()]
+    return lines[-1].strip() if lines else ""
+
+
+def transcript(video: str) -> str:
+    """A video's English transcript, from yt-dlp, else from youtube_transcript_api."""
+    errors = []
+    if shutil.which("yt-dlp"):
+        # IPv4 first: some networks stall YouTube over IPv6 until the timeout.
+        for extra in (["--force-ipv4"], []):
+            with tempfile.TemporaryDirectory() as folder:
+                command = ["yt-dlp", *extra, "--skip-download", "--write-subs", "--write-auto-subs",
+                           "--sub-langs", "en,en-orig", "--sub-format", "vtt", "--sleep-subtitles", "3",
+                           "--ignore-errors", "--no-progress", "--no-warnings", "--socket-timeout", "20",
+                           "--paths", folder, "--output", "%(id)s.%(ext)s",
+                           f"https://www.youtube.com/watch?v={video}"]
+                try:
+                    result = subprocess.run(command, capture_output=True, text=True, timeout=120)
+                except subprocess.TimeoutExpired:
+                    errors.append("yt-dlp timed out")
+                    continue
+                files = sorted(Path(folder).glob("*.vtt"), key=lambda p: (".en-orig." in p.name, p.name))
+                for file in files:
+                    text = clean_captions(file.read_text("utf-8", "replace"))
+                    if text:
+                        return text
+                errors.append(f"yt-dlp: {last_line(result.stderr) or 'no English captions'}")
+    else:
+        errors.append("yt-dlp is not installed")
+    if shutil.which("youtube_transcript_api"):
+        command = ["youtube_transcript_api", "--languages", "en", "en-US", "en-GB", "--format", "json", "--", video]
+        try:
+            result = subprocess.run(command, capture_output=True, text=True, timeout=120)
+            # It prints a list per video, or an error message, which is not JSON.
+            snippets = json.loads(result.stdout)[0]
+            text = clean_captions("\n".join(s.get("text", "") for s in snippets))
+            if text:
+                return text
+            errors.append("youtube_transcript_api: an empty transcript")
+        except subprocess.TimeoutExpired:
+            errors.append("youtube_transcript_api timed out")
+        except (ValueError, IndexError, TypeError, AttributeError):
+            # Its message gives the cause on its third line.
+            lines = [line.strip() for line in (result.stdout or result.stderr).splitlines() if line.strip()]
+            errors.append(f"youtube_transcript_api: {' '.join(lines[:3]) or 'no transcript'}")
+    else:
+        errors.append("youtube_transcript_api is not installed")
+    raise FetchError("; ".join(errors))
+
+
+def find_video_id(value: str) -> str:
+    """The ID of a YouTube video, given by ID or URL, or "" for anything else."""
+    if VIDEO_ID.fullmatch(value):
+        return value
+    parts = urlsplit(value)
+    if not re.search(r"(^|\.)(youtube\.com|youtu\.be)$", parts.netloc.lower()):
+        return ""
+    candidate = dict(parse_qsl(parts.query)).get("v") or parts.path.rstrip("/").rsplit("/", 1)[-1]
+    return candidate if VIDEO_ID.fullmatch(candidate or "") else ""
+
+
+def video_id(value: str) -> str:
+    return find_video_id(value) or die(f"not a YouTube video ID or URL: {value}")
+
+
+def channel_backlog(feed: dict, since: datetime) -> list[dict]:
+    """A channel's videos back to the window's start, from yt-dlp, which dates them only
+    approximately, as YouTube's "3 months ago" does."""
+    channel = dict(parse_qsl(urlsplit(feed["url"]).query)).get("channel_id", "")
+    if not shutil.which("yt-dlp") or not channel:
+        return []
+    command = ["yt-dlp", "--force-ipv4", "--flat-playlist", "--extractor-args", "youtubetab:approximate_date",
+               "--break-match-filters", f"timestamp >= {int(since.timestamp())}", "--playlist-end", "300",
+               "--no-warnings", "--print", "%(id)s\t%(timestamp)s\t%(title)s",
+               f"https://www.youtube.com/channel/{channel}/videos"]
+    try:
+        result = subprocess.run(command, capture_output=True, text=True, timeout=300)
+    except subprocess.TimeoutExpired:
+        raise FetchError("yt-dlp timed out listing the channel") from None
+    entries = []
+    for line in result.stdout.splitlines():
+        video, stamp, title = (line.split("\t", 2) + ["", ""])[:3]
+        if VIDEO_ID.fullmatch(video):
+            published = datetime.fromtimestamp(int(stamp), timezone.utc) if stamp.isdigit() else None
+            entries.append({"title": clean_title(title), "url": f"https://www.youtube.com/watch?v={video}",
+                            "id": "", "video": video, "published": published, "content": ""})
+    if not entries and result.returncode:
+        raise FetchError(f"yt-dlp: {last_line(result.stderr) or 'could not list the channel'}")
+    return entries
+
+
+# Registry and state
+
+
+def load_sources() -> dict:
+    try:
+        registry = json.loads(SOURCES.read_text("utf-8"))
+    except (OSError, ValueError) as error:
+        die(f"cannot read {SOURCES}: {error}")
+    groups = registry.get("keywords", {})
+    for source in registry["sources"]:
+        for feed in source["feeds"]:
+            if feed.get("kind", "feed") not in ("feed", "youtube", "links"):
+                die(f"{source['name']}: unknown feed kind {feed['kind']}")
+            for group in feed.get("keywords", []):
+                if group not in groups:
+                    die(f"{source['name']}: unknown keyword group {group}")
+            for option in ("pattern", "exclude"):
+                try:
+                    re.compile(feed.get(option, ""))
+                except re.error as error:
+                    die(f"{source['name']}: {option} is not a regular expression: {error}")
+        for piece in source.get("pinnacle", []):
+            if not re.match(r"https?://", piece.get("url", "")):
+                die(f"{source['name']}: a pinnacle piece needs an http(s) url")
+    return registry
+
+
+def pick_sources(registry: dict, names: list[str]) -> list[dict]:
+    wanted = {name.lower() for name in names}
+    known = {source["name"] for source in registry["sources"]}
+    unknown = wanted - known
+    if unknown:
+        die(f"unknown source {', '.join(sorted(unknown))}; the sources are {', '.join(sorted(known))}")
+    return [s for s in registry["sources"] if not wanted or s["name"] in wanted]
+
+
+def keyword_pattern(registry: dict, feed: dict):
+    groups = feed.get("keywords") or list(registry["keywords"])
+    words = [word for group in groups for word in registry["keywords"][group]]
+    return re.compile(r"\b(?:%s)\b" % "|".join(re.escape(w) for w in words), re.I)
+
+
+def load_state() -> dict:
+    path = home() / "state.json"
+    if not path.exists():
+        return {"version": 1, "items": {}}
+    try:
+        return json.loads(path.read_text("utf-8"))
+    except ValueError as error:
+        die(f"{path} is not valid JSON: {error}", 1)
+
+
+def save_state(state: dict):
+    path = home() / "state.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    partial = path.with_suffix(".json.partial")
+    partial.write_text(json.dumps(state, indent=1, sort_keys=True, ensure_ascii=False) + "\n", "utf-8")
+    os.replace(partial, path)
+
+
+def write_item(source: dict, key: str, item: dict, body: str):
+    date = item["published"][:10] or "undated"
+    slug = re.sub(r"[^a-z0-9]+", "-", item["title"].lower()).strip("-")[:60].strip("-") or "untitled"
+    relative = Path("items") / source["name"] / f"{date}-{slug}-{hashlib.sha1(key.encode()).hexdigest()[:6]}.md"
+    path = home() / relative
+    path.parent.mkdir(parents=True, exist_ok=True)
+    header = [f"# {item['title'] or 'Untitled'}", "", f"- source: {source['person']} ({source['name']})",
+              f"- url: {item['url']}", f"- published: {date}", f"- kind: {item['kind']}", "", ""]
+    path.write_text("\n".join(header) + body.strip() + "\n", "utf-8")
+    item.update(status="pending", file=str(relative), words=len(body.split()))
+
+
+# Polling
+
+
+def take(registry: dict, source: dict, feed: dict, entry: dict, item: dict, since: datetime) -> None:
+    """Decide on one new entry, and fill its item: cached as pending, or skipped."""
+    kind = feed.get("kind", "feed")
+    if kind == "links":
+        markup = http_text(entry["url"])
+        entry["title"], entry["published"] = page_meta(markup)
+        entry["content"] = html_to_text(markup)
+        item.update(title=entry["title"], published=iso(entry["published"]))
+        if entry["published"] and entry["published"] < since:
+            item.update(status="skipped", reason="older than the window")
+            return
+    if feed.get("exclude") and re.search(feed["exclude"], entry["title"], re.I):
+        item.update(status="skipped", reason="excluded by title")
+        return
+    if kind == "youtube" and "/shorts/" in entry["url"]:
+        item.update(status="skipped", reason="a YouTube Short")
+        return
+    text = entry["content"].strip() if kind in ("youtube", "links") else html_to_text(entry["content"])
+    if feed.get("filter", True) and not keyword_pattern(registry, feed).search(f"{entry['title']}\n{text[:FILTER_CHARS]}"):
+        item.update(status="skipped", reason="off topic")
+        return
+    if kind == "youtube":
+        body = f"## Description\n\n{text}\n\n## Transcript\n\n{transcript(entry['video'])}"
+    else:
+        body = text
+        if kind == "feed" and feed.get("page", True) and len(text) < PAGE_MIN_CHARS and entry["url"]:
+            try:
+                page = html_to_text(http_text(entry["url"]))
+                body = page if len(page) > len(text) else text
+            except FetchError:
+                pass  # keep the feed's summary
+    write_item(source, item["key"], item, body)
+
+
+def take_pinnacle(source: dict, piece: dict, item: dict) -> None:
+    """Cache one pinnacle piece, whatever its date and topic."""
+    video = find_video_id(piece["url"])
+    if video:
+        body = f"## Transcript\n\n{transcript(video)}"
+    else:
+        markup = http_text(piece["url"])
+        title, published = page_meta(markup)
+        item.update(title=item["title"] or title, published=item["published"] or iso(published))
+        body = html_to_text(markup)
+    write_item(source, item["key"], item, body)
+
+
+def decide(state: dict, key: str, item: dict, action, counts: Counter, notes: list[str]) -> None:
+    """Run action to fill a new item, and record it, failed when its fetch fails."""
+    item.update(key=key, seen_at=iso(NOW),
+                attempts=state["items"].get(key, {}).get("attempts", 0) + 1)
+    try:
+        action(item)
+    except FetchError as error:
+        item.update(status="failed", error=str(error))
+        notes.append(f"failed {item['title'] or item['url']}: {error}")
+    counts[item["status"]] += 1
+    del item["key"]
+    state["items"][key] = item
+    save_state(state)
+
+
+def is_open(state: dict, key: str) -> bool:
+    """Whether an entry is still to decide on: new, or failed with attempts left."""
+    old = state["items"].get(key)
+    return bool(key) and (not old or (old["status"] == "failed" and old.get("attempts", 0) < MAX_ATTEMPTS))
+
+
+def poll(registry: dict, source: dict, state: dict, since: datetime) -> tuple[Counter, list[str]]:
+    counts, notes = Counter(), []
+    for piece in source.get("pinnacle", []):
+        video = find_video_id(piece["url"])
+        key = f"yt:{video}" if video else item_key("feed", {"url": piece["url"], "id": ""})
+        if is_open(state, key):
+            item = {"source": source["name"], "kind": "pinnacle video" if video else "pinnacle post",
+                    "title": piece.get("title", ""), "url": piece["url"], "published": piece.get("published", "")}
+            decide(state, key, item, lambda item, piece=piece: take_pinnacle(source, piece, item), counts, notes)
+    for feed in source["feeds"]:
+        kind = feed.get("kind", "feed")
+        try:
+            entries = link_entries(feed, since) if kind == "links" else parse_feed(http_get(feed["url"]), feed["url"])
+        except FetchError as error:
+            counts["feed errors"] += 1
+            notes.append(f"feed {feed['url']}: {error}")
+            continue
+        counts["feeds read"] += 1
+        if (kind == "youtube" and feed.get("backlog", True)
+                and not any(e["published"] and e["published"] < since for e in entries)):
+            known = {e["video"] for e in entries}
+            try:
+                entries += [e for e in channel_backlog(feed, since) if e["video"] not in known]
+            except FetchError as error:
+                notes.append(f"backlog of {feed['url']}: {error}")
+        for entry in entries:
+            key = item_key(kind, entry)
+            if not is_open(state, key) or (entry["published"] and entry["published"] < since):
+                continue
+            item = {"source": source["name"], "kind": "video" if kind == "youtube" else "post",
+                    "title": entry["title"], "url": entry["url"], "published": iso(entry["published"])}
+            decide(state, key, item, lambda item, entry=entry, feed=feed: take(registry, source, feed, entry, item, since),
+                   counts, notes)
+    return counts, notes
+
+
+# Commands
+
+
+def cmd_fetch(args) -> int:
+    registry = load_sources()
+    sources = pick_sources(registry, args.source)
+    state = load_state()
+    since = NOW - timedelta(days=args.since)
+    print(f"Home: {home()}")
+    print(f"Window: since {since.date()} ({args.since} days)")
+    feeds = failed_feeds = 0
+    for source in sources:
+        counts, notes = poll(registry, source, state, since)
+        feeds += counts["feeds read"] + counts["feed errors"]
+        failed_feeds += counts["feed errors"]
+        summary = ", ".join(f"{counts[k]} {k}" for k in ("pending", "skipped", "failed", "feed errors") if counts[k])
+        print(f"{source['name']}: {summary or 'nothing new'}")
+        for note in notes:
+            print(f"  {note}")
+    save_state(state)
+    print()
+    cmd_list(argparse.Namespace(status="pending", source=args.source))
+    return 1 if feeds and failed_feeds == feeds else 0
+
+
+def note_path(item: dict) -> Path | None:
+    """The note of a cached item: its file's path, with notes/ in place of items/."""
+    if not item.get("file"):
+        return None
+    return home() / "notes" / Path(item["file"]).relative_to("items")
+
+
+def read_note(path: Path) -> tuple[dict, str] | None:
+    """A note's front matter and body, or None when it has no front matter or lacks a required field."""
+    match = re.match(r"---\n(.*?)\n---\n(.*)", path.read_text("utf-8"), re.S)
+    if not match:
+        return None
+    fields = {}
+    for line in match.group(1).splitlines():
+        key, colon, value = line.partition(":")
+        if colon:
+            fields[key.strip()] = value.strip().strip('"')
+    if not all(fields.get(key) for key in ("title", "url", "source", "published", "signal")):
+        return None
+    return fields, match.group(2)
+
+
+def cmd_list(args) -> int:
+    names = {name.lower() for name in args.source}
+    rows = [item for item in load_state()["items"].values()
+            if (args.status == "all" or item["status"] == args.status) and (not names or item["source"] in names)]
+    rows.sort(key=lambda item: (item["source"], item.get("published") or ""))
+    print("published\tsource\tkind\twords\ttitle\turl\tdetail\tsignal\tnote")
+    for item in rows:
+        detail = {"skipped": item.get("reason"), "failed": item.get("error")}.get(item["status"])
+        detail = detail or (str(home() / item["file"]) if item.get("file") else "")
+        note = note_path(item)
+        parsed = read_note(note) if note and note.exists() else None
+        print("\t".join([item.get("published", "")[:10], item["source"], item["kind"], str(item.get("words", 0)),
+                         item.get("title", "").replace("\t", " "), item["url"], detail,
+                         parsed[0]["signal"] if parsed else "-", str(note) if parsed else "-"]))
+    if args.status == "pending":
+        print(f"Pending: {len(rows)} items, {sum(item.get('words', 0) for item in rows)} words")
+    return 0
+
+
+def cmd_done(args) -> int:
+    names = {name.lower() for name in args.source}
+    state = load_state()
+    marked, unnoted = 0, []
+    for item in state["items"].values():
+        if item["status"] == "pending" and (not names or item["source"] in names):
+            note = note_path(item)
+            if not (note and note.exists() and read_note(note)):
+                unnoted.append(item.get("file") or item["url"])
+                continue
+            item.update(status="digested", digested_at=iso(NOW))
+            marked += 1
+    save_state(state)
+    print(f"Marked {marked} items digested.")
+    if unnoted:
+        print(f"Left {len(unnoted)} items pending, without a valid note:", file=sys.stderr)
+        for name in sorted(unnoted):
+            print(f"  {name}", file=sys.stderr)
+        return 1
+    return 0
+
+
+def cmd_index(args) -> int:
+    notes = home() / "notes"
+    rows, bad = [], []
+    for path in sorted(notes.glob("*/*.md")):
+        parsed = read_note(path)
+        if not parsed:
+            bad.append(path)
+            continue
+        fields, body = parsed
+        cell = lambda text: text.replace("\n", " ").replace("|", "\\|").strip()
+        gist = cell(body.strip().split("\n\n")[0])
+        title = cell(fields["title"]).replace("[", "(").replace("]", ")")
+        tags = fields.get("tags", "").strip("[]").replace(" ", "")
+        relative = path.relative_to(home())
+        rows.append((fields["published"][:10], fields["source"], fields.get("kind", ""), fields["signal"], tags,
+                     f"[{title}]({relative})", f"[↗]({fields['url']})", gist))
+    rows.sort(key=lambda row: row[0], reverse=True)
+    lines = ["# Index", "",
+             f"{len(rows)} notes, newest first. Signal is usefulness to an agent-stack builder, 1 to 5."
+             " The title links to the note, ↗ to the original.", "",
+             "| Date | Source | Kind | Signal | Tags | Title | | Gist |", "|---|---|---|---|---|---|---|---|"]
+    lines += ["| " + " | ".join(row) + " |" for row in rows]
+    (home() / "INDEX.md").write_text("\n".join(lines) + "\n", "utf-8")
+    print(f"Indexed {len(rows)} notes in {home() / 'INDEX.md'}.")
+    for path in bad:
+        print(f"Bad front matter, left out: {path}", file=sys.stderr)
+    return 1 if bad else 0
+
+
+def cmd_transcript(args) -> int:
+    try:
+        print(transcript(video_id(args.video)))
+    except FetchError as error:
+        die(str(error), 1)
+    return 0
+
+
+def cmd_resolve(args) -> int:
+    target = args.target.strip()
+    handle = re.fullmatch(r"(?:https?://(?:www\.)?youtube\.com/)?(@[\w.-]+)/?", target)
+    try:
+        if handle or "youtube.com/" in target:
+            page = http_text(f"https://www.youtube.com/{handle.group(1)}" if handle else target)
+            match = re.search(r'<link rel="canonical" href="https://www\.youtube\.com/channel/(UC[\w-]{22})"', page)
+            if not match:
+                die("the page names no channel ID", 1)
+            candidates = [f"https://www.youtube.com/feeds/videos.xml?channel_id={match.group(1)}"]
+        else:
+            page = http_text(target)
+            candidates = [urljoin(target, link["href"]) for link in tag_attrs(page, "link")
+                          if "alternate" in link.get("rel", "").lower() and link.get("href")
+                          and re.search(r"(rss|atom)\+xml", link.get("type", ""))]
+            candidates = candidates or [urljoin(target, path) for path in
+                                        ("/feed", "/rss.xml", "/atom.xml", "/feed.xml", "/index.xml", "/rss/")]
+    except FetchError as error:
+        die(str(error), 1)
+    found = 0
+    for url in dict.fromkeys(candidates):
+        try:
+            entries = parse_feed(http_get(url), url)
+        except FetchError:
+            continue
+        newest = max((e["published"] for e in entries if e["published"]), default=None)
+        print(f"{url}\t{len(entries)} entries\tnewest {newest.date() if newest else 'undated'}")
+        found += 1
+    if not found:
+        die("found no feed; a page without one can be a links feed", 1)
+    return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(prog="ai-trend-tracker", description=__doc__.split("\n\n")[0])
+    commands = parser.add_subparsers(dest="command", required=True)
+    fetch = commands.add_parser("fetch", help="poll the feeds and cache new entries")
+    fetch.add_argument("--since", type=int, default=90, metavar="DAYS")
+    listing = commands.add_parser("list", help="print items")
+    listing.add_argument("--status", default="pending", choices=["pending", "digested", "skipped", "failed", "all"])
+    done = commands.add_parser("done", help="mark the pending items digested")
+    for command in (fetch, listing, done):
+        command.add_argument("--source", action="append", default=[], metavar="NAME")
+    commands.add_parser("index", help="rebuild INDEX.md from the notes")
+    commands.add_parser("transcript", help="print one video's transcript").add_argument("video")
+    commands.add_parser("resolve", help="print the feeds of a site or channel").add_argument("target")
+    args = parser.parse_args()
+    if args.command == "fetch" and args.since < 1:
+        die("--since takes a number of days, 1 or more")
+    handlers = {"fetch": cmd_fetch, "list": cmd_list, "done": cmd_done, "index": cmd_index,
+                "transcript": cmd_transcript, "resolve": cmd_resolve}
+    return handlers[args.command](args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
