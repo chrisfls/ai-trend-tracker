@@ -15,6 +15,8 @@ In Claude Code:
 
 In another harness, clone this repository and link each folder of `skills/` into the harness's skills folder.
 
+Both skills are commands, such as `/ai-trend-tracker:find-ai-trends context rot` in Claude Code. They load only when you call them, so they add nothing to a session's context until then.
+
 Without an agent, read `INDEX.md`, and filter it by signal or tag with `grep`.
 
 ## Skills

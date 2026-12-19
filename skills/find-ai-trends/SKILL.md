@@ -1,6 +1,7 @@
 ---
 name: find-ai-trends
 description: Use when the user asks what coding-agent practitioners have published or recommend, such as how they handle subagents, context or code review, or for their ideas to improve an agent setup.
+disable-model-invocation: true
 ---
 
 # Find AI trends

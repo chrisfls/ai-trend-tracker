@@ -1,0 +1,3 @@
+# Codex lists every skill to the model unless this file turns that off.
+policy:
+  allow_implicit_invocation: false

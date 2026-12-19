@@ -1,6 +1,7 @@
 ---
 name: update-ai-trends
 description: Use when the user asks to update the AI trend tracker, or to fetch and note what coding-agent practitioners published lately.
+disable-model-invocation: true
 ---
 
 # Update AI trends
