@@ -1,0 +1,11 @@
+{
+  "name": "ai-trend-tracker",
+  "owner": { "name": "chrisfls", "url": "https://github.com/chrisfls" },
+  "plugins": [
+    {
+      "name": "ai-trend-tracker",
+      "description": "Notes on what coding-agent practitioners publish, with skills that search them and add new ones.",
+      "source": "./"
+    }
+  ]
+}

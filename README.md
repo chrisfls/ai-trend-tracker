@@ -1,14 +1,36 @@
-# Agent trends archive
+# AI trend tracker
 
-Posts, transcripts and digests from coding-agent practitioners, and the tool that fetches and indexes them. The `ai-trend-tracker` skill of chrisfls-stack-private runs the tool and writes the digests.
+Notes on what coding-agent practitioners publish, and the skills that search them and add new ones.
 
-- `scripts/ai-trend-tracker`: fetches new posts and videos, lists them, marks them digested and rebuilds `INDEX.md`. Its header documents its commands. It works on this repository from any folder.
+A script polls the blogs, feeds and YouTube channels in `sources.json`, keeps the posts and videos about AI, and caches each one locally. An agent writes a short note on each: its gist, the ideas that someone building an agent stack could adopt, and a signal from 1 to 5 of how useful it is. `INDEX.md` lists every note.
+
+## Use it
+
+In Claude Code:
+
+```
+/plugin marketplace add chrisfls/ai-trend-tracker
+/plugin install ai-trend-tracker@ai-trend-tracker
+```
+
+In another harness, clone this repository and link each folder of `skills/` into the harness's skills folder.
+
+- `find-ai-trends` answers from the notes, such as "what do practitioners do about context rot?".
+- `update-ai-trends` fetches what is new, notes it, and opens a pull request here.
+
+Without an agent, read `INDEX.md`, and filter it by signal or tag with `grep`.
+
+## Contents
+
+- `INDEX.md`: every note, newest first, with its date, source, kind, signal, tags, title, a link to the original and its gist.
+- `notes/<source>/`: one note per item, written as `references/notes.md` says.
+- `references/`: how to write a note, and what counts as an idea.
 - `sources.json`: the practitioners and their feeds.
-- `references/notes.md`: how to write a note, and how to brief the subagents that write them. `references/ideas.md`: what counts as an idea.
-- `state.json`: every item the tracker has decided on, with its status.
-- `items/<source>/`: one Markdown file per cached post or video.
-- `notes/<source>/`: one note per item, at the item's filename. Each has front matter (title, url, source, kind, published, words, tags, signal), a one- or two-sentence gist, and its ideas, with ⚠️ on those the author only asserts. Signal rates usefulness to an agent-stack builder, from 1 to 5.
-- `INDEX.md`: every note in one table, newest first, with its date, source, kind, signal, tags, title and gist. Start there, and filter by signal or tag with `grep`.
-- `digests/`: the digests written from them.
+- `state.json`: every item the tracker has decided on, and its status.
+- `scripts/ai-trend-tracker`: fetches, lists and indexes. Its header documents its commands. It needs python3 and curl, and yt-dlp for videos.
 
-The items are copies of other people's work, for private reading only. Keep this repository private.
+`items/` caches the text of each post and the transcript of each video. They are other people's work, so Git ignores them, and each user keeps their own cache.
+
+## Contribute
+
+Run `update-ai-trends`, or follow its steps by hand. To add a source, add it to `sources.json`. `scripts/ai-trend-tracker resolve <url>` finds a site's feeds.

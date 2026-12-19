@@ -1,0 +1,7 @@
+{
+  "name": "ai-trend-tracker",
+  "description": "Notes on what coding-agent practitioners publish, with skills that search them and add new ones.",
+  "author": { "name": "chrisfls", "url": "https://github.com/chrisfls" },
+  "homepage": "https://github.com/chrisfls/ai-trend-tracker",
+  "repository": "https://github.com/chrisfls/ai-trend-tracker"
+}
