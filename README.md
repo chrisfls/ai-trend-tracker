@@ -15,10 +15,18 @@ In Claude Code:
 
 In another harness, clone this repository and link each folder of `skills/` into the harness's skills folder.
 
-- `find-ai-trends` answers from the notes, such as "what do practitioners do about context rot?".
-- `update-ai-trends` fetches what is new, notes it, and opens a pull request here.
-
 Without an agent, read `INDEX.md`, and filter it by signal or tag with `grep`.
+
+## Skills
+
+Each name links to the skill's instructions.
+
+### Trends
+
+| Skill | What it does |
+| --- | --- |
+| [`find-ai-trends`](skills/find-ai-trends/SKILL.md) | Answer from the notes, such as "what do practitioners do about context rot?". |
+| [`update-ai-trends`](skills/update-ai-trends/SKILL.md) | Fetch what is new, note it, and open a pull request here. |
 
 ## Contents
 
