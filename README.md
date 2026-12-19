@@ -4,7 +4,7 @@ Posts, transcripts and digests from coding-agent practitioners, and the tool tha
 
 - `scripts/ai-trend-tracker`: fetches new posts and videos, lists them, marks them digested and rebuilds `INDEX.md`. Its header documents its commands. It works on this repository from any folder.
 - `sources.json`: the practitioners and their feeds.
-- `docs/notes.md`: how to write a note, and how to brief the subagents that write them. `docs/ideas.md`: what counts as an idea.
+- `references/notes.md`: how to write a note, and how to brief the subagents that write them. `references/ideas.md`: what counts as an idea.
 - `state.json`: every item the tracker has decided on, with its status.
 - `items/<source>/`: one Markdown file per cached post or video.
 - `notes/<source>/`: one note per item, at the item's filename. Each has front matter (title, url, source, kind, published, words, tags, signal), a one- or two-sentence gist, and its ideas, with ⚠️ on those the author only asserts. Signal rates usefulness to an agent-stack builder, from 1 to 5.

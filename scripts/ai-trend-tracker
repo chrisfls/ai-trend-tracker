@@ -50,8 +50,8 @@ video".
 
 Files live in the repository that holds this script, or in AI_TRENDS_HOME when it is set,
 such as a copy to test on: state.json, items/<source>/; notes/<source>/, one note per item
-under the item's file name, as docs/notes.md says, and digests/, which agents write; and
-INDEX.md, which index writes. sources.json is always read from the repository.
+under the item's file name, as references/notes.md says, and digests/, which agents
+write; and INDEX.md, which index writes. sources.json is always read from the repository.
 
 Environment: AI_TRENDS_HOME.
 Needs python3 (standard library only) and curl. Videos need yt-dlp, or the
