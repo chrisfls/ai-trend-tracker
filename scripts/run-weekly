@@ -65,7 +65,7 @@ main() {
     }'
   for batch in "$batches"/*; do
     [[ -e $batch ]] || { log "no items to note"; break; }
-    log "noting $(wc -l < "$batch" | tr -d ' ') items, batch $(basename "$batch")"
+    log "noting batch $(basename "$batch"), items: $(wc -l < "$batch" | tr -d ' ')"
     if ! write_notes "$batch"; then
       log "batch $(basename "$batch") failed; the next run notes its items"
       failed=1

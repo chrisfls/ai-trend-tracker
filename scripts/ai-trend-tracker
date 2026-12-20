@@ -605,14 +605,15 @@ def repo_changes(feed: dict, folder: Path, old: str, head: str, since: datetime)
         diff = diff[:diff.rfind("\n", 0, DIFF_CHARS) + 1] + f"\n[cut at {DIFF_CHARS:,} of {len(diff):,} characters]\n"
     name, url = repo_name(feed["url"]), feed["url"].removesuffix(".git").rstrip("/")
     scope = ", ".join(path for path in paths if not path.startswith(":")) or "the repository"
-    lines = ["## Commits", "", f"{len(commits)} commits to {scope}, newest first.", ""]
+    count = f"{len(commits)} commit{'' if len(commits) == 1 else 's'}"
+    lines = ["## Commits", "", f"{count} to {scope}, newest first.", ""]
     lines += [f"- {date} {sha[:10]} {subject} ({author})" for sha, date, author, subject in commits[:300]]
     if len(commits) > 300:
         lines.append(f"- and {len(commits) - 300} older commits")
     lines += ["", "## Changed files", "", "```", stat, "```", "", "## Diff", "", fence(diff) + "diff", diff.rstrip(), fence(diff)]
     compare = (f"{url}/compare/{base[:12]}...{head[:12]}" if base else f"{url}/commits/{head[:12]}") \
         if urlsplit(url).netloc.lower() == "github.com" else url
-    item = {"kind": "repo changes", "title": f"{name}: {len(commits)} commits to {scope}", "url": compare,
+    item = {"kind": "repo changes", "title": f"{name}: {count} to {scope}", "url": compare,
             "published": iso(parse_date(git(folder, "log", "-1", "--format=%cI", head).strip()))}
     return item, "\n".join(lines)
 
