@@ -2,7 +2,9 @@
 
 Notes on what coding-agent practitioners publish, and the skills that search them and add new ones.
 
-A script polls the blogs, feeds and YouTube channels in `sources.json`, keeps the posts and videos about AI, and caches each one locally. An agent writes a short note on each: its gist, the ideas that someone building an agent stack could adopt, and a signal from 1 to 5 of how useful it is. `INDEX.md` lists every note.
+A script polls the blogs, feeds and YouTube channels in `sources.json`, keeps the posts and videos about AI, and caches each one locally. It also follows the Git repositories of projects that shape how people write skills, such as superpowers, and caches what changed in them. An agent writes a short note on each: its gist, the ideas that someone building an agent stack could adopt, and a signal from 1 to 5 of how useful it is. `INDEX.md` lists every note.
+
+Each week a newsletter picks the ideas worth trying from the new notes. It is published as a release of this repository, `newsletter-<YYYY-MM-DD>`, so watching the repository's releases on GitHub delivers it.
 
 ## Use it
 
@@ -15,7 +17,7 @@ In Claude Code:
 
 In another harness, clone this repository and link each folder of `skills/` into the harness's skills folder.
 
-Both skills are commands, such as `/ai-trend-tracker:find-ai-trends context rot` in Claude Code. They load only when you call them, so they add nothing to a session's context until then.
+The skills are commands, such as `/ai-trend-tracker:find-ai-trends context rot` in Claude Code. They load only when you call them, so they add nothing to a session's context until then.
 
 Without an agent, read `INDEX.md`, and filter it by signal or tag with `grep`.
 
@@ -29,15 +31,18 @@ Each name links to the skill's instructions.
 | --- | --- |
 | [`find-ai-trends`](skills/find-ai-trends/SKILL.md) | Answer from the notes, such as "what do practitioners do about context rot?". |
 | [`update-ai-trends`](skills/update-ai-trends/SKILL.md) | Fetch what is new, note it, and open a pull request here. |
+| [`write-ai-trends-newsletter`](skills/write-ai-trends-newsletter/SKILL.md) | Write the weekly newsletter from the new notes, and publish it as a release. |
 
 ## Contents
 
 - `INDEX.md`: every note, newest first, with its date, source, kind, signal, tags, title, a link to the original and its gist.
 - `notes/<source>/`: one note per item, written as `references/notes.md` says.
-- `references/`: how to write a note, and what counts as an idea.
+- `newsletters/`: each issue of the newsletter, as its release published it.
+- `references/`: how to write a note and the newsletter, and what counts as an idea.
 - `sources.json`: the practitioners and their feeds.
 - `state.json`: every item the tracker has decided on, and its status.
-- `scripts/ai-trend-tracker`: fetches, lists and indexes. Its header documents its commands. It needs python3 and curl, and yt-dlp for videos.
+- `scripts/ai-trend-tracker`: fetches, lists, indexes and publishes. Its header documents its commands. It needs python3 and curl, git for repositories, yt-dlp for videos, and gh to publish.
+- `scripts/run-weekly`: the whole week unattended, for a scheduler such as cron or launchd: fetch, note each item with Claude Code, and publish the newsletter. Its header says what it needs.
 
 `items/` caches the text of each post and the transcript of each video. They are other people's work, so Git ignores them, and each user keeps their own cache.
 

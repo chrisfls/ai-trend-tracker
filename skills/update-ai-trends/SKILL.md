@@ -11,7 +11,7 @@ Fetch what the tracker's sources published since its last run, write a note on e
 ## Before
 
 - Work in a clone the user can push to: their clone of chrisfls/ai-trend-tracker, or a fork from `gh repo fork chrisfls/ai-trend-tracker --clone`. An installed plugin's copy is not one.
-- The script needs python3 and curl. Videos need yt-dlp, or the `youtube_transcript_api` command as the fallback. Without either, videos fail and the next fetch retries them. Ask the user before installing one.
+- The script needs python3 and curl. Videos need yt-dlp, or the `youtube_transcript_api` command as the fallback. Without either, videos wait, and the first fetch after one is installed takes them. Ask the user before installing one. Repository feeds need git.
 
 ## Steps
 

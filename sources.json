@@ -1,7 +1,8 @@
 {
   "groups": {
     "minimalist": "Minimalist practitioners and deterministic verification",
-    "harness": "Harness, orchestration and field-log practitioners"
+    "harness": "Harness, orchestration and field-log practitioners",
+    "projects": "Skill and prompt projects, read through the diffs of their repositories"
   },
   "keywords": {
     "coding-agents": [
@@ -39,7 +40,8 @@
       "group": "minimalist",
       "links": ["https://mariozechner.at"],
       "feeds": [
-        {"url": "https://mariozechner.at/rss.xml"}
+        {"url": "https://mariozechner.at/rss.xml"},
+        {"url": "https://github.com/earendil-works/pi/releases.atom", "filter": false}
       ],
       "pinnacle": [
         {"url": "https://mariozechner.at/posts/2026-03-25-thoughts-on-slowing-the-fuck-down/", "title": "Thoughts on slowing the fuck down", "published": "2026-03-25"},
@@ -69,7 +71,8 @@
       "feeds": [
         {"url": "https://registerspill.thorstenball.com/feed"},
         {"url": "https://ampcode.com/notes.rss", "filter": false},
-        {"url": "https://ampcode.com/news.rss", "filter": false}
+        {"url": "https://ampcode.com/news.rss", "filter": false},
+        {"kind": "youtube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCTBO4_LccT2C8THAOS_W-kQ", "filter": false}
       ],
       "pinnacle": [
         {"url": "https://ampcode.com/notes/how-to-build-an-agent", "title": "How to Build an Agent", "published": "2025-04-15"},
@@ -125,7 +128,8 @@
       "notes": "t3.gg has no feed, so its blog is read as links. The channel covers more than AI, so its videos must match a keyword.",
       "feeds": [
         {"kind": "youtube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCbRP3c757lWg9M-U7TyEkXA"},
-        {"kind": "links", "url": "https://t3.gg/blog", "pattern": "^/blog/post/"}
+        {"kind": "links", "url": "https://t3.gg/blog", "pattern": "^/blog/post/"},
+        {"kind": "repo", "url": "https://github.com/t3dotgg/tstack", "paths": ["skills/"]}
       ],
       "pinnacle": [
         {"url": "https://www.youtube.com/watch?v=GcNu6wrLTJc", "title": "Delete your CLAUDE.md (and your AGENT.md too)", "published": "2026-02-23"},
@@ -139,10 +143,13 @@
       "handle": "@mattpocockuk",
       "group": "harness",
       "links": ["https://www.youtube.com/@mattpocockuk", "https://github.com/mattpocock/skills"],
-      "notes": "Each commit to his skills repository is an entry, with its message as the text.",
+      "notes": "His skills repository is a repo feed: each fetch that finds new commits makes one entry with their diff.",
       "feeds": [
         {"kind": "youtube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCswG6FSbgZjbWtdf_hMLaow"},
-        {"url": "https://github.com/mattpocock/skills/commits/main.atom", "filter": false, "page": false}
+        {"kind": "repo", "url": "https://github.com/mattpocock/skills"},
+        {"url": "https://github.com/mattpocock/skills/releases.atom", "filter": false, "page": false},
+        {"url": "https://aihero.dev/rss.xml", "keywords": ["coding-agents"]},
+        {"url": "https://github.com/mattpocock/sandcastle/releases.atom", "filter": false}
       ],
       "pinnacle": [
         {"url": "https://github.com/mattpocock/skills", "title": "mattpocock/skills: Skills for Real Engineers. Straight from my .agents directory.", "published": "2026-02-03"},
@@ -189,7 +196,8 @@
       "feeds": [
         {"url": "https://simonwillison.net/tags/coding-agents.atom", "filter": false, "page": false},
         {"url": "https://simonwillison.net/tags/ai-assisted-programming.atom", "filter": false, "page": false},
-        {"url": "https://til.simonwillison.net/tils/feed.atom"}
+        {"url": "https://til.simonwillison.net/tils/feed.atom"},
+        {"url": "https://simonwillison.net/tags/agentic-engineering.atom", "keywords": ["coding-agents"], "page": false}
       ],
       "pinnacle": [
         {"url": "https://simonwillison.net/guides/agentic-engineering-patterns/", "title": "Agentic Engineering Patterns", "published": "2026-02-23"},
@@ -205,7 +213,8 @@
       "notes": "His feed holds only 15 posts, so his sitemap fills in the rest of the window.",
       "feeds": [
         {"url": "https://ghuntley.com/rss/"},
-        {"url": "https://ghuntley.com/sitemap-posts.xml", "kind": "links", "pattern": "^/[^/]+/$"}
+        {"url": "https://ghuntley.com/sitemap-posts.xml", "kind": "links", "pattern": "^/[^/]+/$"},
+        {"kind": "youtube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZxTgsCnBrKi6QBW9srZzWQ", "keywords": ["coding-agents"]}
       ],
       "pinnacle": [
         {"url": "https://ghuntley.com/ralph/", "title": "Ralph Wiggum as a \"software engineer\"", "published": "2025-07-14"},
@@ -219,7 +228,8 @@
       "group": "harness",
       "links": ["https://steipete.me"],
       "feeds": [
-        {"url": "https://steipete.me/rss.xml"}
+        {"url": "https://steipete.me/rss.xml"},
+        {"kind": "repo", "url": "https://github.com/steipete/agent-scripts", "paths": ["skills/", "AGENTS.MD"]}
       ],
       "pinnacle": [
         {"url": "https://steipete.me/posts/just-talk-to-it", "title": "Just Talk To It - the no-bs Way of Agentic Engineering", "published": "2025-10-14"},
@@ -233,7 +243,10 @@
       "group": "harness",
       "links": ["https://lucumr.pocoo.org"],
       "feeds": [
-        {"url": "https://lucumr.pocoo.org/feed.atom"}
+        {"url": "https://lucumr.pocoo.org/feed.atom"},
+        {"kind": "youtube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC-mexo-76-J1MlQM8NkWCYw", "filter": false},
+        {"kind": "repo", "url": "https://github.com/mitsuhiko/agent-stuff", "paths": ["skills/", "commands/", "AGENTS.md"]},
+        {"url": "https://bsky.app/profile/mitsuhiko.at/rss", "keywords": ["coding-agents"], "page": false}
       ],
       "pinnacle": [
         {"url": "https://lucumr.pocoo.org/2025/6/12/agentic-coding/", "title": "Agentic Coding Recommendations", "published": "2025-06-12"},
@@ -263,12 +276,256 @@
       "notes": "Both cover all of AI, so they keep only coding-agent keywords, to stay readable. Latent Space's feed holds only 20 posts, mostly AINews, so its archive page is read as links instead. The daily AINews roundups are news, and each talk of a conference livestream also comes out as its own video. The channel posts about 5 talks a day, so it reads only its feed's latest 15, with no backlog.",
       "feeds": [
         {"url": "https://www.latent.space/archive", "kind": "links", "pattern": "^/p/(?!ainews)", "keywords": ["coding-agents"]},
-        {"kind": "youtube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLKPca3kwwd-B59HNr-_lvA", "keywords": ["coding-agents"], "exclude": "livestream", "backlog": false}
+        {"kind": "youtube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLKPca3kwwd-B59HNr-_lvA", "keywords": ["coding-agents"], "exclude": "livestream", "backlog": false},
+        {"kind": "youtube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxBcwypKK-W3GHd_RZ9FZrQ", "keywords": ["coding-agents"], "backlog": false}
       ],
       "pinnacle": [
         {"url": "https://www.latent.space/p/ai-engineer", "title": "The Rise of the AI Engineer", "published": "2023-06-30"},
         {"url": "https://www.youtube.com/watch?v=CEvIs9y1uog", "title": "Don't Build Agents, Build Skills Instead – Barry Zhang & Mahesh Murag, Anthropic", "published": "2025-12-08"},
         {"url": "https://www.youtube.com/watch?v=rmvDxxNubIg", "title": "No Vibes Allowed: Solving Hard Problems in Complex Codebases – Dex Horthy, HumanLayer", "published": "2025-12-02"}
+      ]
+    },
+    {
+      "name": "kent-beck",
+      "person": "Kent Beck",
+      "handle": "@KentBeck",
+      "group": "minimalist",
+      "links": ["https://newsletter.kentbeck.com", "https://kentbeck.com"],
+      "notes": "Augmented coding, which he sets against vibe coding. About half his newsletter is about AI, so the keyword filter stays on. tidyfirst.substack.com serves the same posts.",
+      "feeds": [
+        {"url": "https://newsletter.kentbeck.com/feed"}
+      ],
+      "pinnacle": [
+        {"url": "https://newsletter.kentbeck.com/p/trust-is-the-binding-constraint", "title": "Trust Is the Binding Constraint", "published": "2026-10-30"},
+        {"url": "https://newsletter.kentbeck.com/p/human-needs-genie-needs", "title": "Human Needs >> Genie Needs", "published": "2026-12-04"}
+      ]
+    },
+    {
+      "name": "hamel-husain",
+      "person": "Hamel Husain",
+      "handle": "@HamelHusain",
+      "group": "minimalist",
+      "links": ["https://hamel.dev"],
+      "notes": "Evals and error analysis, the verification side that most sources skip. Some posts cover evals for AI products in general, so the keyword filter stays on.",
+      "feeds": [
+        {"url": "https://hamel.dev/index.xml"}
+      ],
+      "pinnacle": [
+        {"url": "https://hamel.dev/blog/posts/evals-skills/", "title": "Evals Skills for Coding Agents", "published": "2026-03-02"},
+        {"url": "https://hamel.dev/blog/posts/claude-auto-evals/", "title": "Claude's new auto eval tool", "published": "2026-09-30"}
+      ]
+    },
+    {
+      "name": "max-woolf",
+      "person": "Max Woolf",
+      "handle": "@minimaxir",
+      "group": "minimalist",
+      "links": ["https://minimaxir.com"],
+      "notes": "Benchmarked experiments with coding agents. Some posts are model news, so the keyword filter stays on.",
+      "feeds": [
+        {"url": "https://minimaxir.com/index.xml"}
+      ],
+      "pinnacle": [
+        {"url": "https://minimaxir.com/2026/02/ai-agent-coding/", "title": "An AI agent coding skeptic tries AI agent coding, in excessive detail", "published": "2026-02-27"},
+        {"url": "https://minimaxir.com/2026/09/agentic-iteration/", "title": "Writing Rust code that's faster than state-of-the-art libraries by asking agents to make the code faster", "published": "2026-09-21"}
+      ]
+    },
+    {
+      "name": "justin-searls",
+      "person": "Justin Searls",
+      "handle": "@searls",
+      "group": "minimalist",
+      "links": ["https://justin.searls.co"],
+      "notes": "Many short takes a week, most not about AI, so the keyword filter matters.",
+      "feeds": [
+        {"url": "https://justin.searls.co/atom.xml"}
+      ],
+      "pinnacle": [
+        {"url": "https://justin.searls.co/posts/im-just-a-meat-proxy/", "title": "I'm just a meat proxy", "published": "2026-11-12"}
+      ]
+    },
+    {
+      "name": "jesse-vincent",
+      "person": "Jesse Vincent",
+      "group": "harness",
+      "links": ["https://blog.fsck.com", "https://github.com/obra/superpowers"],
+      "notes": "Author of Superpowers. Its skills/ folder is a repo feed, and its releases name the skill rewrites. His blog covers more than AI, so it keeps the keyword filter.",
+      "feeds": [
+        {"url": "https://blog.fsck.com/feed/feed.xml"},
+        {"kind": "repo", "url": "https://github.com/obra/superpowers", "paths": ["skills/"]},
+        {"url": "https://github.com/obra/superpowers/releases.atom", "filter": false, "page": false}
+      ]
+    },
+    {
+      "name": "addy-osmani",
+      "person": "Addy Osmani",
+      "handle": "@addyosmani",
+      "group": "harness",
+      "links": ["https://addyo.substack.com", "https://addyosmani.com", "https://github.com/addyosmani/agent-skills"],
+      "notes": "His Substack carries his current writing; the feed of addyosmani.com stopped in September 2026. His agent-skills repository keeps one prompt in several harness formats, so its repo feed reads the skills, agents and commands together.",
+      "feeds": [
+        {"url": "https://addyo.substack.com/feed"},
+        {"kind": "repo", "url": "https://github.com/addyosmani/agent-skills", "paths": ["skills/", "agents/", ".claude/"]},
+        {"url": "https://github.com/addyosmani/agent-skills/releases.atom", "filter": false, "page": false}
+      ],
+      "pinnacle": [
+        {"url": "https://addyo.substack.com/p/agentic-skill-decay", "title": "Agentic Skill Decay", "published": "2026-08-31"},
+        {"url": "https://addyo.substack.com/p/the-code-nobody-reads", "title": "The Code Nobody Reads", "published": "2026-09-28"},
+        {"url": "https://addyo.substack.com/p/agentic-verification", "title": "Agentic Verification", "published": "2026-10-14"}
+      ]
+    },
+    {
+      "name": "drew-breunig",
+      "person": "Drew Breunig",
+      "handle": "@dbreunig",
+      "group": "harness",
+      "links": ["https://www.dbreunig.com"],
+      "notes": "Context engineering, and readings of system prompts. Some posts are general essays on AI, so the keyword filter stays on.",
+      "feeds": [
+        {"url": "https://www.dbreunig.com/feed.xml"}
+      ],
+      "pinnacle": [
+        {"url": "https://www.dbreunig.com/2026/10/24/the-state-of-context-engineering.html", "title": "The State of Context Engineering", "published": "2026-10-24"},
+        {"url": "https://www.dbreunig.com/2026/10/14/context-inertia.html", "title": "Context Inertia: When Agents Won't Let Go", "published": "2026-10-14"}
+      ]
+    },
+    {
+      "name": "shrivu-shankar",
+      "person": "Shrivu Shankar",
+      "group": "harness",
+      "links": ["https://blog.sshh.io"],
+      "notes": "Field logs from running coding agents at work. Some posts cover AI in general, so the keyword filter stays on.",
+      "feeds": [
+        {"url": "https://blog.sshh.io/feed"}
+      ],
+      "pinnacle": [
+        {"url": "https://blog.sshh.io/p/how-i-use-ai-in-2026-coding-writing", "title": "How I use AI in 2026 (Coding, Writing, Learning, Assistant-ing)", "published": "2026-08-17"},
+        {"url": "https://blog.sshh.io/p/the-harness-is-the-company", "title": "The Harness Is the Company", "published": "2026-08-24"}
+      ]
+    },
+    {
+      "name": "hugo-bowne-anderson",
+      "person": "Hugo Bowne-Anderson",
+      "group": "harness",
+      "links": ["https://hugobowne.substack.com"],
+      "notes": "Agentic software factories and verifying agent work. Many posts cover agents in organizations, so the keyword filter keeps the coding-agent ones.",
+      "feeds": [
+        {"url": "https://hugobowne.substack.com/feed"}
+      ],
+      "pinnacle": [
+        {"url": "https://hugobowne.substack.com/p/verification-driven-development-how", "title": "Verification-Driven Development: How Do You Know Your Agent Got It Right?", "published": "2026-12-01"}
+      ]
+    },
+    {
+      "name": "gergely-orosz",
+      "person": "Gergely Orosz",
+      "handle": "@GergelyOrosz",
+      "group": "harness",
+      "links": ["https://newsletter.pragmaticengineer.com"],
+      "notes": "A general engineering newsletter with interviews on how teams use coding agents. The keyword filter does most of the work, and paywalled posts give only their free part.",
+      "feeds": [
+        {"url": "https://newsletter.pragmaticengineer.com/feed"}
+      ],
+      "pinnacle": [
+        {"url": "https://newsletter.pragmaticengineer.com/p/what-is-a-software-factory", "title": "What's a \"software factory\" anyway?", "published": "2026-12-08"}
+      ]
+    },
+    {
+      "name": "phil-schmid",
+      "person": "Philipp Schmid",
+      "handle": "@_philschmid",
+      "group": "harness",
+      "links": ["https://www.philschmid.de"],
+      "notes": "Agents and context engineering, much of it on Google's models, so the keyword filter stays on. The feed is /rss; /rss.xml gives 404.",
+      "feeds": [
+        {"url": "https://www.philschmid.de/rss"}
+      ],
+      "pinnacle": [
+        {"url": "https://www.philschmid.de/code-mode", "title": "Why Agents Are Soon Only Going to Have 1 Tool", "published": "2026-11-01"}
+      ]
+    },
+    {
+      "name": "birgitta-boeckeler",
+      "person": "Birgitta Böckeler and guests",
+      "group": "harness",
+      "links": ["https://martinfowler.com/articles/exploring-gen-ai.html"],
+      "notes": "The Exploring Generative AI series on martinfowler.com, which she leads. It has no feed, so its index is read as links, and it includes guest authors.",
+      "feeds": [
+        {"kind": "links", "url": "https://martinfowler.com/articles/exploring-gen-ai.html", "pattern": "^/articles/exploring-gen-ai/[^/]+\\.html$"}
+      ],
+      "pinnacle": [
+        {"url": "https://martinfowler.com/articles/harness-engineering.html", "title": "Harness engineering for coding agent users", "published": "2026-04-02"}
+      ]
+    },
+    {
+      "name": "anthropic-skills",
+      "person": "Anthropic",
+      "group": "projects",
+      "links": ["https://github.com/anthropics/skills"],
+      "notes": "The reference skills for the Agent Skills format, skill-creator included. It has no releases, so its repo feed is the only signal.",
+      "feeds": [
+        {"kind": "repo", "url": "https://github.com/anthropics/skills", "paths": ["skills/"]}
+      ]
+    },
+    {
+      "name": "openai-codex",
+      "person": "OpenAI",
+      "group": "projects",
+      "links": ["https://github.com/openai/codex"],
+      "notes": "The bundled skills and prompt templates of the Codex harness, which set its defaults. Its releases are builds with empty notes, so only the repo feed is read.",
+      "feeds": [
+        {"kind": "repo", "url": "https://github.com/openai/codex", "paths": ["codex-rs/skills/src/assets/samples/", "codex-rs/prompts/", "codex-rs/core/templates/"]}
+      ]
+    },
+    {
+      "name": "garry-tan",
+      "person": "Garry Tan",
+      "group": "projects",
+      "links": ["https://github.com/garrytan/gstack"],
+      "notes": "gstack's slash-command skills. Each SKILL.md is generated from its SKILL.md.tmpl, so the repo feed reads only the templates. Some guidance lives in lib/, which it misses.",
+      "feeds": [
+        {"kind": "repo", "url": "https://github.com/garrytan/gstack", "paths": ["*SKILL.md.tmpl"]}
+      ]
+    },
+    {
+      "name": "compound-engineering",
+      "person": "Kieran Klaassen and Trevin Chow (Every)",
+      "group": "projects",
+      "links": ["https://github.com/EveryInc/compound-engineering-plugin"],
+      "notes": "The compound engineering plugin. Its docs/solutions/skill-design holds the rules its skills follow, so the repo feed reads it with the skills.",
+      "feeds": [
+        {"kind": "repo", "url": "https://github.com/EveryInc/compound-engineering-plugin", "paths": ["skills/", ".agents/skills/", "docs/solutions/skill-design/"]}
+      ]
+    },
+    {
+      "name": "openspec",
+      "person": "Fission AI",
+      "group": "projects",
+      "links": ["https://github.com/Fission-AI/OpenSpec"],
+      "notes": "Spec-driven skills shipped per harness. Recent changes reword when its skills trigger.",
+      "feeds": [
+        {"kind": "repo", "url": "https://github.com/Fission-AI/OpenSpec", "paths": ["skills/", ".agents/skills/"]}
+      ]
+    },
+    {
+      "name": "vercel-labs",
+      "person": "Vercel Labs",
+      "group": "projects",
+      "links": ["https://github.com/vercel-labs/agent-skills"],
+      "notes": "Skills that point at folders of short rule files. Each REFERENCE.md is compiled from the rules, so the repo feed leaves it out.",
+      "feeds": [
+        {"kind": "repo", "url": "https://github.com/vercel-labs/agent-skills", "paths": ["skills/", ":(exclude)*REFERENCE.md"]}
+      ]
+    },
+    {
+      "name": "humanizer",
+      "person": "blader",
+      "group": "projects",
+      "links": ["https://github.com/blader/humanizer"],
+      "notes": "A skill that rewrites prose that reads as written by AI. Its releases describe each change to the rules.",
+      "feeds": [
+        {"kind": "repo", "url": "https://github.com/blader/humanizer"},
+        {"url": "https://github.com/blader/humanizer/releases.atom", "filter": false, "page": false}
       ]
     }
   ]

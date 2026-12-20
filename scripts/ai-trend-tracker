@@ -4,9 +4,10 @@
 Run it from anywhere: it works on the repository that holds it. Polls the RSS, Atom and
 YouTube feeds that sources.json, at the repository's root, lists, keeps the entries about
 AI, and caches each one as a Markdown file: the article's text, or the video's description
-and cleaned transcript. It also caches each source's "pinnacle"
-pieces, its most influential posts and videos, once, whatever their date. state.json records
-every entry it has decided on, so each run fetches only what is new.
+and cleaned transcript. It also caches each source's "pinnacle" pieces, its most
+influential posts and videos, once, whatever their date, and the changes to the Git
+repositories it follows. state.json records every entry it has decided on, so each run
+fetches only what is new.
 
 Usage:
   ai-trend-tracker fetch [--since DAYS] [--source NAME]...
@@ -24,6 +25,15 @@ Usage:
   ai-trend-tracker index
       Rebuild INDEX.md from the front matter of every note, newest first. Exits 1 when a note
       has no front matter or lacks title, url, source, published or signal.
+  ai-trend-tracker news [--days DAYS]
+      Print the noted items for the next newsletter as tab-separated rows, best signal first:
+      published, source, kind, signal, tags, title, url and note. They are the items with a
+      valid note, published in the last DAYS days (default 14), that no newsletter covered.
+  ai-trend-tracker publish FILE [--days DAYS] [--dry-run]
+      Publish a newsletter, newsletters/YYYY-MM-DD.md, as the GitHub release
+      newsletter-YYYY-MM-DD, titled by the file's first heading, unless that release exists.
+      Then mark the items that news lists covered by it. --dry-run prints the release and the
+      items, and changes nothing.
   ai-trend-tracker transcript VIDEO
       Print the cleaned transcript of one YouTube video, given by ID or URL. Records nothing.
   ai-trend-tracker resolve URL|@HANDLE
@@ -32,34 +42,45 @@ Usage:
 Item statuses:
   pending   cached, waiting for a digest
   digested  in a digest; done sets it
-  skipped   off topic, excluded by title, a YouTube Short, or a linked page older than the window
+  skipped   off topic, excluded by title, a YouTube Short, or a linked page that is undated or
+            older than the window
   failed    its text or transcript could not be fetched; each fetch retries it, 3 times at most
 
+A video waits, recording nothing, while neither yt-dlp nor youtube_transcript_api is
+installed, so that installing one later fetches it.
+
 Feed kinds in sources.json: feed (RSS or Atom, the default), youtube (a channel feed, read
-through transcripts), and links (a page without a feed, or a sitemap: each link whose path
+through transcripts), links (a page without a feed, or a sitemap: each link whose path
 matches the feed's "pattern" is an entry; a sitemap entry whose lastmod is older than the
-window is passed over without fetching it). A channel feed holds only the latest 15 videos,
-so when they do not reach back to the window's start, yt-dlp lists the channel's older
-videos, with approximate dates, unless the feed sets "backlog": false. A feed's "keywords" names the keyword groups that its titles
-and openings must match, all of them by default; "filter": false keeps every entry. "exclude",
-a regular expression, skips each entry whose title it matches, whatever its keywords. "page":
-false keeps a short entry's feed text instead of fetching its page. A source's "pinnacle"
-lists pieces by url, a page or a YouTube video, with an optional title and published date;
-they skip the window and the keyword filter, and their kind is "pinnacle post" or "pinnacle
-video".
+window is passed over without fetching it), and repo (a public Git repository, read over
+anonymous HTTPS). A repo feed keeps a blobless bare clone in .cache/repos/, and makes one
+item of kind "repo changes" each time its branch moved: the commits, the changed files and
+the diff, cut at 60,000 characters, limited to the feed's "paths" when it lists them. Its
+"branch" defaults to the remote's default branch. The first fetch reads at most the last
+30 days, and later ones read from the commit the last fetch saw. A channel feed holds only
+the latest 15 videos, so when they do not reach back to the window's start, yt-dlp lists
+the channel's older videos, with approximate dates, unless the feed sets "backlog": false.
+A feed's "keywords" names the keyword groups that its titles and openings must match, all
+of them by default; "filter": false keeps every entry. "exclude", a regular expression,
+skips each entry whose title it matches, whatever its keywords. "page": false keeps a
+short entry's feed text instead of fetching its page. A source's "pinnacle" lists pieces
+by url, a page or a YouTube video, with an optional title and published date; they skip
+the window and the keyword filter, and their kind is "pinnacle post" or "pinnacle video".
 
 Files live in the repository that holds this script, or in AI_TRENDS_HOME when it is set,
 such as a copy to test on: state.json; items/<source>/, a local cache that Git ignores,
 because the items are other people's work; notes/<source>/, one note per item under the
-item's file name, as references/notes.md says; and INDEX.md, which index writes.
-sources.json is always read from the repository.
+item's file name, as references/notes.md says; INDEX.md, which index writes; newsletters/;
+and .cache/, which Git ignores. sources.json is always read from the repository.
 
-Environment: AI_TRENDS_HOME.
-Needs python3 (standard library only) and curl. Videos need yt-dlp, or the
-youtube_transcript_api command of the pip package youtube-transcript-api as the fallback.
+Environment: AI_TRENDS_HOME; AI_TRENDS_REPO, the owner/name of the GitHub repository that
+publish releases to, by default the one that the repository's origin remote names.
+Needs python3 (standard library only), curl, and git for repo feeds. Videos need yt-dlp, or
+the youtube_transcript_api command of the pip package youtube-transcript-api as the fallback.
+publish needs gh, signed in.
 Exit status: 0 on success; 1 when every feed failed, transcript found none, resolve found no
-feed, done left an item without a note, or index found a bad note; 2 for a usage or registry
-error.
+feed, done left an item without a note, index found a bad note, or publish failed; 2 for a
+usage or registry error.
 """
 
 from __future__ import annotations
@@ -91,10 +112,18 @@ PAGE_MIN_CHARS = 1500  # a feed entry shorter than this holds only a summary, so
 FILTER_CHARS = 1000  # how much of an entry's text, after its title, the keyword filter reads
 VIDEO_ID = re.compile(r"[A-Za-z0-9_-]{11}")
 NOW = datetime.now(timezone.utc)
+REPO_FIRST_DAYS = 30  # how far back the first fetch of a repo feed reads
+DIFF_CHARS = 60000  # the most of a repo's diff that its item keeps
+EMPTY_TREE = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"  # Git's empty tree, for a repo younger than the window
+NEWS_DAYS = 14  # how recent an item must be for the newsletter
 
 
 class FetchError(Exception):
     pass
+
+
+class NoTranscriptTool(Exception):
+    """Neither yt-dlp nor youtube_transcript_api is installed: a video waits, spending no attempt."""
 
 
 def die(message: str, status: int = 2):
@@ -152,12 +181,15 @@ def parse_date(value: str | None) -> datetime | None:
             moment = parsedate_to_datetime(value)
         except (TypeError, ValueError, IndexError):
             pass
-    if moment is None:  # such as "Thu Oct 22 2026 00:00:00 GMT+0000", from JavaScript
-        match = re.search(r"\b([A-Z][a-z]{2}) (\d{1,2}),? (\d{4})\b", value)
-        try:
-            moment = datetime.strptime(" ".join(match.groups()), "%b %d %Y") if match else None
-        except ValueError:
-            return None
+    if moment is None:  # such as "Thu Oct 22 2026 00:00:00 GMT+0000", or "02 September 2026"
+        match = (re.search(r"\b(?P<month>[A-Z][a-z]+) (?P<day>\d{1,2}),? (?P<year>\d{4})\b", value)
+                 or re.search(r"\b(?P<day>\d{1,2}) (?P<month>[A-Z][a-z]+),? (?P<year>\d{4})\b", value))
+        text = "{day} {month} {year}".format(**match.groupdict()) if match else ""
+        for form in ("%d %B %Y", "%d %b %Y"):
+            try:
+                moment = moment or datetime.strptime(text, form)
+            except ValueError:
+                pass
     if moment is None:
         return None
     if moment.tzinfo is None:
@@ -275,16 +307,24 @@ def page_meta(markup: str) -> tuple[str, datetime | None]:
     if not title:
         match = re.search(r"<title[^>]*>(.*?)</title>", markup, re.I | re.S)
         title = html.unescape(match.group(1)) if match else ""
-    date = parse_date(metas.get("article:published_time"))
+    date = parse_date(metas.get("article:published_time") or metas.get("og:article:published_time"))
     for attrs in tag_attrs(markup, "time"):
         date = date or parse_date(attrs.get("datetime"))
     match = re.search(r'"datePublished"\s*:\s*"([^"]+)"', markup)
     date = date or parse_date(match.group(1) if match else None)
+    # A page that gives only when it changed, such as a memo on martinfowler.com, was published then or earlier.
+    date = date or parse_date(metas.get("article:modified_time") or metas.get("og:article:modified_time"))
     return clean_title(title), date
 
 
 def clean_title(title: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(title or "")).strip()
+
+
+def short_title(text: str, limit: int = 80) -> str:
+    """A title for an entry without one, such as a Bluesky post: its first line, cut at a word."""
+    line = next((line.strip() for line in text.splitlines() if line.strip()), "")
+    return line if len(line) <= limit else line[:limit].rsplit(" ", 1)[0] + "…"
 
 
 # Feeds
@@ -410,6 +450,8 @@ def last_line(text: str) -> str:
 
 def transcript(video: str) -> str:
     """A video's English transcript, from yt-dlp, else from youtube_transcript_api."""
+    if not shutil.which("yt-dlp") and not shutil.which("youtube_transcript_api"):
+        raise NoTranscriptTool()
     errors = []
     if shutil.which("yt-dlp"):
         # IPv4 first: some networks stall YouTube over IPv6 until the timeout.
@@ -495,6 +537,86 @@ def channel_backlog(feed: dict, since: datetime) -> list[dict]:
     return entries
 
 
+# Git repositories
+
+
+def git_run(folder: Path, *args: str) -> subprocess.CompletedProcess:
+    """Run git in a folder. The user's Git settings are left out, so that a URL rewrite or a
+    credential helper never turns an anonymous HTTPS fetch into a prompt."""
+    env = dict(os.environ, GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1", GIT_TERMINAL_PROMPT="0")
+    try:
+        return subprocess.run(["git", "-C", str(folder), *args], capture_output=True, env=env, timeout=900)
+    except subprocess.TimeoutExpired:
+        raise FetchError(f"git {args[0]} timed out") from None
+
+
+def git(folder: Path, *args: str) -> str:
+    """git's output, or a FetchError when it fails."""
+    result = git_run(folder, *args)
+    if result.returncode:
+        raise FetchError(f"git {args[0]}: {last_line(result.stderr.decode('utf-8', 'replace')) or result.returncode}")
+    return result.stdout.decode("utf-8", "replace")
+
+
+def repo_name(url: str) -> str:
+    return urlsplit(url).path.strip("/").removesuffix(".git")
+
+
+def fetch_repo(feed: dict) -> tuple[Path, str]:
+    """A repo feed's bare clone, made or updated, and the commit its branch points to."""
+    parts = urlsplit(feed["url"])
+    folder = home() / ".cache" / "repos" / parts.netloc.lower() / f"{repo_name(feed['url'])}.git"
+    if not (folder / "HEAD").exists():
+        partial = folder.with_name(folder.name + ".partial")
+        shutil.rmtree(partial, ignore_errors=True)
+        partial.parent.mkdir(parents=True, exist_ok=True)
+        branch = ["--branch", feed["branch"]] if feed.get("branch") else []
+        git(partial.parent, "clone", "--quiet", "--bare", "--filter=blob:none", "--no-tags", "--single-branch",
+            *branch, "--", feed["url"], partial.name)
+        os.replace(partial, folder)
+    git(folder, "fetch", "--quiet", "--no-tags", "origin", feed.get("branch", "HEAD"))
+    return folder, git(folder, "rev-parse", "FETCH_HEAD").strip()
+
+
+def fence(text: str) -> str:
+    """A code fence longer than any run of backticks in text."""
+    return "`" * max(3, max((len(run) for run in re.findall(r"`+", text)), default=0) + 1)
+
+
+def repo_changes(feed: dict, folder: Path, old: str, head: str, since: datetime) -> tuple[dict, str] | None:
+    """The item and body for what changed in a repo feed since the commit old, or since the
+    window when old is not an ancestor of head; None when no commit touched its paths."""
+    paths = feed.get("paths", [])
+    base = old if old and git_run(folder, "merge-base", "--is-ancestor", old, head).returncode == 0 else ""
+    start = max(since, NOW - timedelta(days=REPO_FIRST_DAYS))
+    if not base:
+        base = git(folder, "rev-list", "-1", "--first-parent", f"--before={iso(start)}", head).strip()
+    span = [f"{base}..{head}"] if base else [head, f"--since={iso(start)}"]
+    log = git(folder, "log", "--no-merges", "--format=%H%x1f%cs%x1f%an%x1f%s", *span, "--", *paths)
+    commits = [line.split("\x1f") for line in log.splitlines() if line.count("\x1f") == 3]
+    if not commits:
+        return None
+    order = folder / "diff-order"  # skills first, then other Markdown, so that a cut falls on code
+    order.write_text("*SKILL.md\n*AGENTS.md\n*CLAUDE.md\n*.md\n", "utf-8")
+    diff_args = ["diff", "--no-ext-diff", "--no-textconv", "--no-color", f"-O{order}", base or EMPTY_TREE, head, "--", *paths]
+    stat = git(folder, *diff_args[:3], "--stat=100,70", *diff_args[3:]).rstrip()
+    diff = git(folder, *diff_args)
+    if len(diff) > DIFF_CHARS:
+        diff = diff[:diff.rfind("\n", 0, DIFF_CHARS) + 1] + f"\n[cut at {DIFF_CHARS:,} of {len(diff):,} characters]\n"
+    name, url = repo_name(feed["url"]), feed["url"].removesuffix(".git").rstrip("/")
+    scope = ", ".join(path for path in paths if not path.startswith(":")) or "the repository"
+    lines = ["## Commits", "", f"{len(commits)} commits to {scope}, newest first.", ""]
+    lines += [f"- {date} {sha[:10]} {subject} ({author})" for sha, date, author, subject in commits[:300]]
+    if len(commits) > 300:
+        lines.append(f"- and {len(commits) - 300} older commits")
+    lines += ["", "## Changed files", "", "```", stat, "```", "", "## Diff", "", fence(diff) + "diff", diff.rstrip(), fence(diff)]
+    compare = (f"{url}/compare/{base[:12]}...{head[:12]}" if base else f"{url}/commits/{head[:12]}") \
+        if urlsplit(url).netloc.lower() == "github.com" else url
+    item = {"kind": "repo changes", "title": f"{name}: {len(commits)} commits to {scope}", "url": compare,
+            "published": iso(parse_date(git(folder, "log", "-1", "--format=%cI", head).strip()))}
+    return item, "\n".join(lines)
+
+
 # Registry and state
 
 
@@ -506,8 +628,12 @@ def load_sources() -> dict:
     groups = registry.get("keywords", {})
     for source in registry["sources"]:
         for feed in source["feeds"]:
-            if feed.get("kind", "feed") not in ("feed", "youtube", "links"):
+            if feed.get("kind", "feed") not in ("feed", "youtube", "links", "repo"):
                 die(f"{source['name']}: unknown feed kind {feed['kind']}")
+            if feed.get("kind") == "repo" and not re.match(r"https://[^/]+/[^/]+/[^/]+", feed.get("url", "")):
+                die(f"{source['name']}: a repo feed needs the https url of a repository")
+            if not isinstance(feed.get("paths", []), list):
+                die(f"{source['name']}: a repo feed's paths is a list")
             for group in feed.get("keywords", []):
                 if group not in groups:
                     die(f"{source['name']}: unknown keyword group {group}")
@@ -578,7 +704,10 @@ def take(registry: dict, source: dict, feed: dict, entry: dict, item: dict, sinc
         entry["title"], entry["published"] = page_meta(markup)
         entry["content"] = html_to_text(markup)
         item.update(title=entry["title"], published=iso(entry["published"]))
-        if entry["published"] and entry["published"] < since:
+        if not entry["published"]:  # an index page lists old posts too, so an undated one may be years old
+            item.update(status="skipped", reason="undated")
+            return
+        if entry["published"] < since:
             item.update(status="skipped", reason="older than the window")
             return
     if feed.get("exclude") and re.search(feed["exclude"], entry["title"], re.I):
@@ -588,6 +717,8 @@ def take(registry: dict, source: dict, feed: dict, entry: dict, item: dict, sinc
         item.update(status="skipped", reason="a YouTube Short")
         return
     text = entry["content"].strip() if kind in ("youtube", "links") else html_to_text(entry["content"])
+    if not item["title"]:
+        item["title"] = entry["title"] = short_title(text)
     if feed.get("filter", True) and not keyword_pattern(registry, feed).search(f"{entry['title']}\n{text[:FILTER_CHARS]}"):
         item.update(status="skipped", reason="off topic")
         return
@@ -623,6 +754,9 @@ def decide(state: dict, key: str, item: dict, action, counts: Counter, notes: li
                 attempts=state["items"].get(key, {}).get("attempts", 0) + 1)
     try:
         action(item)
+    except NoTranscriptTool:
+        counts["waiting for yt-dlp"] += 1
+        return
     except FetchError as error:
         item.update(status="failed", error=str(error))
         notes.append(f"failed {item['title'] or item['url']}: {error}")
@@ -649,6 +783,9 @@ def poll(registry: dict, source: dict, state: dict, since: datetime) -> tuple[Co
             decide(state, key, item, lambda item, piece=piece: take_pinnacle(source, piece, item), counts, notes)
     for feed in source["feeds"]:
         kind = feed.get("kind", "feed")
+        if kind == "repo":
+            poll_repo(source, feed, state, since, counts, notes)
+            continue
         try:
             entries = link_entries(feed, since) if kind == "links" else parse_feed(http_get(feed["url"]), feed["url"])
         except FetchError as error:
@@ -674,6 +811,27 @@ def poll(registry: dict, source: dict, state: dict, since: datetime) -> tuple[Co
     return counts, notes
 
 
+def poll_repo(source: dict, feed: dict, state: dict, since: datetime, counts: Counter, notes: list[str]) -> None:
+    """Make an item of what changed in a repo feed since the last fetch. A failure leaves the
+    last commit seen as it was, so the next fetch covers the changes again."""
+    try:
+        folder, head = fetch_repo(feed)
+        old = state.setdefault("repos", {}).get(feed["url"], {}).get("head", "")
+        found = repo_changes(feed, folder, old, head, since) if head != old else None
+    except FetchError as error:
+        counts["feed errors"] += 1
+        notes.append(f"repo {feed['url']}: {error}")
+        return
+    counts["feeds read"] += 1
+    state["repos"][feed["url"]] = {"head": head, "checked_at": iso(NOW)}
+    if found:
+        item, body = found
+        item = {"source": source["name"], **item}
+        key = f"repo:{feed['url']}@{head}"
+        decide(state, key, item, lambda item: write_item(source, key, item, body), counts, notes)
+    save_state(state)
+
+
 # Commands
 
 
@@ -689,7 +847,7 @@ def cmd_fetch(args) -> int:
         counts, notes = poll(registry, source, state, since)
         feeds += counts["feeds read"] + counts["feed errors"]
         failed_feeds += counts["feed errors"]
-        summary = ", ".join(f"{counts[k]} {k}" for k in ("pending", "skipped", "failed", "feed errors") if counts[k])
+        summary = ", ".join(f"{counts[k]} {k}" for k in ("pending", "skipped", "failed", "waiting for yt-dlp", "feed errors") if counts[k])
         print(f"{source['name']}: {summary or 'nothing new'}")
         for note in notes:
             print(f"  {note}")
@@ -791,6 +949,80 @@ def cmd_index(args) -> int:
     return 1 if bad else 0
 
 
+def news_items(state: dict, days: int) -> list[tuple[dict, dict, Path]]:
+    """The items for the next newsletter, best signal first: each with a valid note, published
+    in the last days days, or first seen then when undated, and in no newsletter yet."""
+    cutoff, found = NOW - timedelta(days=days), []
+    for item in state["items"].values():
+        if item.get("newsletter") or item["status"] not in ("pending", "digested"):
+            continue
+        moment = parse_date(item.get("published")) or parse_date(item.get("seen_at"))
+        note = note_path(item)
+        parsed = read_note(note) if note and note.exists() and moment and moment >= cutoff else None
+        if parsed:
+            found.append((item, parsed[0], note))
+    found.sort(key=lambda row: (row[1]["signal"], row[0].get("published") or ""), reverse=True)
+    return found
+
+
+def cmd_news(args) -> int:
+    rows = news_items(load_state(), args.days)
+    print("published\tsource\tkind\tsignal\ttags\ttitle\turl\tnote")
+    for item, fields, note in rows:
+        print("\t".join([item.get("published", "")[:10], item["source"], item["kind"], fields["signal"],
+                         fields.get("tags", "").strip("[]").replace(" ", ""), item.get("title", "").replace("\t", " "),
+                         item["url"], str(note)]))
+    print(f"News: {len(rows)} notes from {len({item['source'] for item, _, _ in rows})} sources")
+    return 0
+
+
+def github_repo() -> str:
+    """The owner/name of the GitHub repository that publish releases to."""
+    if os.environ.get("AI_TRENDS_REPO"):
+        return os.environ["AI_TRENDS_REPO"]
+    result = subprocess.run(["git", "-C", str(ROOT), "remote", "get-url", "origin"], capture_output=True, text=True)
+    match = re.search(r"github\.com[:/]+([^/]+/[^/]+?)(?:\.git)?/?$", result.stdout.strip())
+    return match.group(1) if match else die("cannot tell the GitHub repository; set AI_TRENDS_REPO", 1)
+
+
+def cmd_publish(args) -> int:
+    path = Path(args.file).resolve()
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}\.md", path.name) or not path.is_file():
+        die(f"not a newsletter file, newsletters/YYYY-MM-DD.md: {args.file}")
+    text = path.read_text("utf-8")
+    match = re.match(r"\s*# (.+)\n", text)
+    if not match:
+        die(f"{path} does not open with a # heading, the release's title")
+    tag, title, body = f"newsletter-{path.stem}", match.group(1).strip(), text[match.end():].strip() + "\n"
+    state = load_state()
+    rows = news_items(state, args.days)
+    if args.dry_run:
+        print(f"Would publish {tag}, {title!r}, to {github_repo()}, and mark {len(rows)} items covered:")
+        for item, _, _ in rows:
+            print(f"  {item.get('title') or item['url']}")
+        return 0
+    if not shutil.which("gh"):
+        die("publish needs gh", 1)
+    repo = github_repo()
+    exists = subprocess.run(["gh", "release", "view", tag, "--repo", repo], capture_output=True).returncode == 0
+    if exists:
+        print(f"{tag} is published already.")
+    else:
+        with tempfile.NamedTemporaryFile("w", suffix=".md", encoding="utf-8") as notes:
+            notes.write(body)
+            notes.flush()
+            result = subprocess.run(["gh", "release", "create", tag, "--repo", repo, "--title", title,
+                                     "--notes-file", notes.name], capture_output=True, text=True)
+        if result.returncode:
+            die(f"gh release create: {last_line(result.stderr) or result.returncode}", 1)
+        print(f"Published {result.stdout.strip() or tag}.")
+    for item, _, _ in rows:
+        item["newsletter"] = tag
+    save_state(state)
+    print(f"Marked {len(rows)} items covered by {tag}.")
+    return 0
+
+
 def cmd_transcript(args) -> int:
     try:
         print(transcript(video_id(args.video)))
@@ -843,13 +1075,19 @@ def main() -> int:
     for command in (fetch, listing, done):
         command.add_argument("--source", action="append", default=[], metavar="NAME")
     commands.add_parser("index", help="rebuild INDEX.md from the notes")
+    news = commands.add_parser("news", help="print the noted items for the next newsletter")
+    publish = commands.add_parser("publish", help="publish a newsletter as a GitHub release")
+    publish.add_argument("file")
+    publish.add_argument("--dry-run", action="store_true")
+    for command in (news, publish):
+        command.add_argument("--days", type=int, default=NEWS_DAYS)
     commands.add_parser("transcript", help="print one video's transcript").add_argument("video")
     commands.add_parser("resolve", help="print the feeds of a site or channel").add_argument("target")
     args = parser.parse_args()
     if args.command == "fetch" and args.since < 1:
         die("--since takes a number of days, 1 or more")
-    handlers = {"fetch": cmd_fetch, "list": cmd_list, "done": cmd_done, "index": cmd_index,
-                "transcript": cmd_transcript, "resolve": cmd_resolve}
+    handlers = {"fetch": cmd_fetch, "list": cmd_list, "done": cmd_done, "index": cmd_index, "news": cmd_news,
+                "publish": cmd_publish, "transcript": cmd_transcript, "resolve": cmd_resolve}
     return handlers[args.command](args)
 
 

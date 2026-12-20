@@ -39,6 +39,17 @@ read: full
 - Ideas follow `references/ideas.md`. Name the mechanism, such as the hook, file, command or loop, and keep the author's numbers and setup. Start with ⚠️ an idea the author only asserts.
 - Write up to 5 ideas, or up to 10 for a pinnacle piece or an item published in the last 14 days, because those feed the digest most.
 
+## Repo changes
+
+An item of kind `repo changes` holds what changed in a project's skills or prompts since the last fetch: its commits, its changed files, and its diff, with `SKILL.md` files first and cut at 60,000 characters.
+
+- In the gist, say what changed in how the project writes its skills, or in what its skills ask agents to do.
+- Write each idea from the diff, not from the commit message alone, naming the file and what it said before and after.
+  - Keep changes to wording, structure, frontmatter, triggers, file layout, and rules added or removed, such as a rule moved from a skill into a script.
+  - Drop version bumps, typo fixes, installer and catalog changes, and code that changes no skill or prompt.
+- Signal 4 or 5 needs a change that shows a new pattern with its reason, such as a release note or a commit message that explains it. Give 2 to a diff of small fixes, and 1 when no skill or prompt text changed.
+- Tag each note `skills`, and add `prompting`, `harness` or `workflow` as they fit.
+
 ## Subagents
 
 - Split the pending items by source, about 95,000 words per subagent, using the words column of `list`. Split a larger source by date.
