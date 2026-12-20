@@ -11,9 +11,10 @@
 #      no shell and no web access, and may write only under notes/.
 #   2. Rebuilds INDEX.md, with one repair pass when a note breaks it, then commits and pushes
 #      the notes, INDEX.md and state.json.
-#   3. Unless the release newsletter-<today> exists, has Claude Code write
-#      newsletters/<today>.md from the notes that `news` lists, commits and pushes it,
-#      publishes it, and commits and pushes the items that publish marked.
+#   3. Unless the release newsletter-<today> exists, or the last newsletter-* release is under
+#      6 days old, has Claude Code write newsletters/<today>.md from the notes that `news`
+#      lists, commits and pushes it, publishes it, and commits and pushes the items that
+#      publish marked. A newsletter that is committed but unpublished is published as it is.
 # A batch that fails is noted again by the next run. Any failure exits 1, and shows a macOS
 # notification when osascript exists.
 #
@@ -156,9 +157,15 @@ $errors"
 }
 
 newsletter() {
-  local dry_run=$1 tag="newsletter-$today" file="newsletters/$today.md" news
+  local dry_run=$1 tag="newsletter-$today" file="newsletters/$today.md" news last
   if git ls-remote --exit-code --tags origin "refs/tags/$tag" > /dev/null; then
     log "the release $tag exists"
+    return
+  fi
+  # A run by hand between Mondays would leave the next issue only a day or two of notes.
+  last=$(git ls-remote --tags origin 'refs/tags/newsletter-*' | sed -n 's|.*refs/tags/newsletter-\([0-9-]*\)$|\1|p' | sort | tail -1)
+  if [[ -n $last && $last > $(python3 -c 'import datetime; print(datetime.date.today() - datetime.timedelta(days=6))') ]]; then
+    log "the last issue, newsletter-$last, is under 6 days old, so its notes wait for the next one"
     return
   fi
   news=$("$tracker" news)
