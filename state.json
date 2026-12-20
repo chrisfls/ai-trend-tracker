@@ -1,5 +1,53 @@
 {
  "items": {
+  "https://addyo.substack.com/p/agentic-skill-decay": {
+   "attempts": 1,
+   "file": "items/addy-osmani/2026-08-31-agentic-skill-decay-a3c48a.md",
+   "kind": "pinnacle post",
+   "published": "2026-08-31",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "addy-osmani",
+   "status": "pending",
+   "title": "Agentic Skill Decay",
+   "url": "https://addyo.substack.com/p/agentic-skill-decay",
+   "words": 3734
+  },
+  "https://addyo.substack.com/p/agentic-verification": {
+   "attempts": 1,
+   "file": "items/addy-osmani/2026-10-14-agentic-verification-72e88d.md",
+   "kind": "pinnacle post",
+   "published": "2026-10-14",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "addy-osmani",
+   "status": "pending",
+   "title": "Agentic Verification",
+   "url": "https://addyo.substack.com/p/agentic-verification",
+   "words": 2294
+  },
+  "https://addyo.substack.com/p/testing-for-coding-agents": {
+   "attempts": 1,
+   "file": "items/addy-osmani/2026-12-20-testing-for-coding-agents-fea5c6.md",
+   "kind": "post",
+   "published": "2026-12-20T05:31:06+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "addy-osmani",
+   "status": "pending",
+   "title": "Testing for coding agents",
+   "url": "https://addyo.substack.com/p/testing-for-coding-agents",
+   "words": 2505
+  },
+  "https://addyo.substack.com/p/the-code-nobody-reads": {
+   "attempts": 1,
+   "file": "items/addy-osmani/2026-09-28-the-code-nobody-reads-b1a3b0.md",
+   "kind": "pinnacle post",
+   "published": "2026-09-28",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "addy-osmani",
+   "status": "pending",
+   "title": "The Code Nobody Reads",
+   "url": "https://addyo.substack.com/p/the-code-nobody-reads",
+   "words": 4134
+  },
   "https://alexop.dev/posts/ai-explainer-video-with-my-cloned-voice/": {
    "attempts": 1,
    "digested_at": "2026-12-12T16:19:26+00:00",
@@ -96,6 +144,18 @@
    "title": "Hexagonal Architecture in Vue: Where to Put Your Code and Why",
    "url": "https://alexop.dev/posts/hexagonal-architecture-vue/"
   },
+  "https://alexop.dev/posts/how-i-improved-related-posts-astro-embeddings/": {
+   "attempts": 1,
+   "file": "items/alexop/2026-12-19-how-i-made-related-posts-in-astro-55-faster-with-local-embed-dda8d5.md",
+   "kind": "post",
+   "published": "2026-12-19T00:00:00+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "alexop",
+   "status": "pending",
+   "title": "How I Made Related Posts in Astro 55× Faster with Local Embeddings",
+   "url": "https://alexop.dev/posts/how-i-improved-related-posts-astro-embeddings/",
+   "words": 2311
+  },
   "https://alexop.dev/posts/how-i-use-grok-bot/": {
    "attempts": 1,
    "digested_at": "2026-12-12T16:19:26+00:00",
@@ -108,6 +168,18 @@
    "title": "How I Use Grok Bot: 36 AI Agents in 9 Days",
    "url": "https://alexop.dev/posts/how-i-use-grok-bot/",
    "words": 3545
+  },
+  "https://alexop.dev/posts/how-would-you-design-a-programming-language-for-ai-agents/": {
+   "attempts": 1,
+   "file": "items/alexop/2026-12-19-10-interesting-ideas-from-rattle-anthropic-s-new-programming-502129.md",
+   "kind": "post",
+   "published": "2026-12-19T09:00:00+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "alexop",
+   "status": "pending",
+   "title": "10 Interesting Ideas from Rattle, Anthropic's New Programming Language",
+   "url": "https://alexop.dev/posts/how-would-you-design-a-programming-language-for-ai-agents/",
+   "words": 4982
   },
   "https://alexop.dev/posts/learning-from-pstack/": {
    "attempts": 1,
@@ -897,6 +969,18 @@
    "title": "Hey Shelley, Fix My Monitor",
    "url": "https://blog.exe.dev/fix-my-monitor"
   },
+  "https://blog.exe.dev/git": {
+   "attempts": 1,
+   "file": "items/crawshaw/2026-12-15-git-ready-with-me-exe-b62508.md",
+   "kind": "post",
+   "published": "2026-12-15T16:00:00+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "crawshaw",
+   "status": "pending",
+   "title": "Git Ready With Me (exe)",
+   "url": "https://blog.exe.dev/git",
+   "words": 161
+  },
   "https://blog.exe.dev/implementation-fidelity": {
    "attempts": 1,
    "digested_at": "2026-12-12T16:19:26+00:00",
@@ -986,6 +1070,18 @@
    "url": "https://blog.exe.dev/pricing-changes-are-slow-ours-took-a-month",
    "words": 767
   },
+  "https://blog.exe.dev/private-mcp-server": {
+   "attempts": 1,
+   "file": "items/crawshaw/2026-12-11-run-your-own-private-mcp-server-on-exe-29910c.md",
+   "kind": "post",
+   "published": "2026-12-11T16:00:00+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "crawshaw",
+   "status": "pending",
+   "title": "Run Your Own Private MCP Server on exe",
+   "url": "https://blog.exe.dev/private-mcp-server",
+   "words": 202
+  },
   "https://blog.exe.dev/programming-is-a-game": {
    "attempts": 1,
    "digested_at": "2026-12-12T16:19:26+00:00",
@@ -1024,6 +1120,18 @@
    "title": "Shake to Tell Shelley",
    "url": "https://blog.exe.dev/shake-to-tell-shelley",
    "words": 114
+  },
+  "https://blog.exe.dev/sharing-with-agents": {
+   "attempts": 1,
+   "file": "items/crawshaw/2026-12-16-hand-your-agent-the-browser-597426.md",
+   "kind": "post",
+   "published": "2026-12-16T14:27:00+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "crawshaw",
+   "status": "pending",
+   "title": "Hand Your Agent the Browser",
+   "url": "https://blog.exe.dev/sharing-with-agents",
+   "words": 357
   },
   "https://blog.exe.dev/shelley-inject": {
    "attempts": 1,
@@ -1125,6 +1233,112 @@
    "url": "https://blog.exe.dev/what-s-going-on-with-the-air-quality-in-san-francisco",
    "words": 449
   },
+  "https://blog.fsck.com/2026/12/09/model-capabilities/": {
+   "attempts": 1,
+   "file": "items/jesse-vincent/2026-12-09-so-which-model-should-i-use-for-what-020ff5.md",
+   "kind": "post",
+   "published": "2026-12-09T00:00:00+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "jesse-vincent",
+   "status": "pending",
+   "title": "So which model should I use for what?",
+   "url": "https://blog.fsck.com/2026/12/09/model-capabilities/",
+   "words": 806
+  },
+  "https://blog.fsck.com/2026/12/16/the-mentor/": {
+   "attempts": 1,
+   "file": "items/jesse-vincent/2026-12-16-the-mentor-6d5651.md",
+   "kind": "post",
+   "published": "2026-12-16T00:00:00+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "jesse-vincent",
+   "status": "pending",
+   "title": "The Mentor",
+   "url": "https://blog.fsck.com/2026/12/16/the-mentor/",
+   "words": 507
+  },
+  "https://blog.sshh.io/p/100-coffee-chats": {
+   "attempts": 1,
+   "file": "items/shrivu-shankar/2026-12-14-100-coffee-chats-2b1fdf.md",
+   "kind": "post",
+   "published": "2026-12-14T16:54:14+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "shrivu-shankar",
+   "status": "pending",
+   "title": "100 Coffee Chats",
+   "url": "https://blog.sshh.io/p/100-coffee-chats",
+   "words": 1964
+  },
+  "https://blog.sshh.io/p/how-i-use-ai-in-2026-coding-writing": {
+   "attempts": 1,
+   "file": "items/shrivu-shankar/2026-08-17-how-i-use-ai-in-2026-coding-writing-learning-assistant-ing-460916.md",
+   "kind": "pinnacle post",
+   "published": "2026-08-17",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "shrivu-shankar",
+   "status": "pending",
+   "title": "How I use AI in 2026 (Coding, Writing, Learning, Assistant-ing)",
+   "url": "https://blog.sshh.io/p/how-i-use-ai-in-2026-coding-writing",
+   "words": 2017
+  },
+  "https://blog.sshh.io/p/the-harness-is-the-company": {
+   "attempts": 1,
+   "file": "items/shrivu-shankar/2026-08-24-the-harness-is-the-company-8ae48c.md",
+   "kind": "pinnacle post",
+   "published": "2026-08-24",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "shrivu-shankar",
+   "status": "pending",
+   "title": "The Harness Is the Company",
+   "url": "https://blog.sshh.io/p/the-harness-is-the-company",
+   "words": 1208
+  },
+  "https://bsky.app/profile/mitsuhiko.at/post/3n44hy62e422i": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-07T23:21:00+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "armin-ronacher",
+   "status": "skipped",
+   "title": "AI is excellent at creating really depressing simulations.",
+   "url": "https://bsky.app/profile/mitsuhiko.at/post/3n44hy62e422i"
+  },
+  "https://bsky.app/profile/mitsuhiko.at/post/3n4askwdoms2e": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-09T16:41:00+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "armin-ronacher",
+   "status": "skipped",
+   "title": "In many ways open web technologies are the best thing that happened to…",
+   "url": "https://bsky.app/profile/mitsuhiko.at/post/3n4askwdoms2e"
+  },
+  "https://bsky.app/profile/mitsuhiko.at/post/3n4inctu7cc26": {
+   "attempts": 1,
+   "file": "items/armin-ronacher/2026-12-12-agents-are-great-for-debugging-wifi-you-heard-it-here-first-ff7bc4.md",
+   "kind": "post",
+   "published": "2026-12-12T19:28:00+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "armin-ronacher",
+   "status": "pending",
+   "title": "Agents are great for debugging wifi. You heard it here first. Just need to pair…",
+   "url": "https://bsky.app/profile/mitsuhiko.at/post/3n4inctu7cc26",
+   "words": 30
+  },
+  "https://bsky.app/profile/mitsuhiko.at/post/3n4kug5haos2a": {
+   "attempts": 1,
+   "file": "items/armin-ronacher/2026-12-13-some-weekend-thoughts-on-rust-for-agents-agentic-rust-forks-e9397d.md",
+   "kind": "post",
+   "published": "2026-12-13T16:41:00+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "armin-ronacher",
+   "status": "pending",
+   "title": "Some weekend thoughts on Rust for agents, agentic Rust forks and new agent…",
+   "url": "https://bsky.app/profile/mitsuhiko.at/post/3n4kug5haos2a",
+   "words": 16
+  },
   "https://copyconstruct.medium.com/how-to-effectively-debug-when-you-no-longer-understand-the-code-bd3dcb2c5f7b?source=rss-87c8c84f24b1------2": {
    "attempts": 1,
    "digested_at": "2026-12-12T16:19:26+00:00",
@@ -1215,6 +1429,18 @@
    "title": "how to build a coding agent: free workshop",
    "url": "https://ghuntley.com/agent/",
    "words": 4137
+  },
+  "https://ghuntley.com/agony/": {
+   "attempts": 1,
+   "file": "items/ghuntley/2026-12-14-automatically-verifying-software-via-loops-of-agony-9337be.md",
+   "kind": "post",
+   "published": "2026-12-14T00:35:37+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "ghuntley",
+   "status": "pending",
+   "title": "automatically verifying software via loops of agony",
+   "url": "https://ghuntley.com/agony/",
+   "words": 1648
   },
   "https://ghuntley.com/answer/": {
    "attempts": 1,
@@ -1419,6 +1645,114 @@
    "title": "unikernels were hard. key word: were.",
    "url": "https://ghuntley.com/unikernels/",
    "words": 1083
+  },
+  "https://github.com/addyosmani/agent-skills/releases/tag/0.6.20": {
+   "attempts": 1,
+   "file": "items/addy-osmani/2026-12-19-agent-skills-0-6-20-04b805.md",
+   "kind": "post",
+   "published": "2026-12-19T18:46:27+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "addy-osmani",
+   "status": "pending",
+   "title": "Agent Skills 0.6.20",
+   "url": "https://github.com/addyosmani/agent-skills/releases/tag/0.6.20",
+   "words": 435
+  },
+  "https://github.com/blader/humanizer/releases/tag/v4.1.0": {
+   "attempts": 1,
+   "file": "items/humanizer/2026-12-13-humanizer-v4-1-0-8661f0.md",
+   "kind": "post",
+   "published": "2026-12-13T04:42:46+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "humanizer",
+   "status": "pending",
+   "title": "Humanizer v4.1.0",
+   "url": "https://github.com/blader/humanizer/releases/tag/v4.1.0",
+   "words": 152
+  },
+  "https://github.com/blader/humanizer/releases/tag/v5.0.0": {
+   "attempts": 1,
+   "file": "items/humanizer/2026-12-13-humanizer-v5-0-0-9a0c4f.md",
+   "kind": "post",
+   "published": "2026-12-13T07:49:05+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "humanizer",
+   "status": "pending",
+   "title": "Humanizer v5.0.0",
+   "url": "https://github.com/blader/humanizer/releases/tag/v5.0.0",
+   "words": 196
+  },
+  "https://github.com/blader/humanizer/releases/tag/v5.0.1": {
+   "attempts": 1,
+   "file": "items/humanizer/2026-12-19-humanizer-v5-0-1-ee581e.md",
+   "kind": "post",
+   "published": "2026-12-19T22:56:32+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "humanizer",
+   "status": "pending",
+   "title": "Humanizer v5.0.1",
+   "url": "https://github.com/blader/humanizer/releases/tag/v5.0.1",
+   "words": 61
+  },
+  "https://github.com/blader/humanizer/releases/tag/v5.0.2": {
+   "attempts": 1,
+   "file": "items/humanizer/2026-12-19-humanizer-v5-0-2-d4117d.md",
+   "kind": "post",
+   "published": "2026-12-19T23:47:49+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "humanizer",
+   "status": "pending",
+   "title": "Humanizer v5.0.2",
+   "url": "https://github.com/blader/humanizer/releases/tag/v5.0.2",
+   "words": 37
+  },
+  "https://github.com/earendil-works/pi/releases/tag/v1.10.0": {
+   "attempts": 1,
+   "file": "items/mario-zechner/2026-12-11-v1-10-0-dfb0a2.md",
+   "kind": "post",
+   "published": "2026-12-11T22:48:19+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "mario-zechner",
+   "status": "pending",
+   "title": "v1.10.0",
+   "url": "https://github.com/earendil-works/pi/releases/tag/v1.10.0",
+   "words": 741
+  },
+  "https://github.com/earendil-works/pi/releases/tag/v1.9.0": {
+   "attempts": 1,
+   "file": "items/mario-zechner/2026-12-09-v1-9-0-7cb899.md",
+   "kind": "post",
+   "published": "2026-12-09T21:11:14+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "mario-zechner",
+   "status": "pending",
+   "title": "v1.9.0",
+   "url": "https://github.com/earendil-works/pi/releases/tag/v1.9.0",
+   "words": 710
+  },
+  "https://github.com/earendil-works/pi/releases/tag/v1.9.1": {
+   "attempts": 1,
+   "file": "items/mario-zechner/2026-12-10-v1-9-1-da8ea6.md",
+   "kind": "post",
+   "published": "2026-12-10T21:52:39+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "mario-zechner",
+   "status": "pending",
+   "title": "v1.9.1",
+   "url": "https://github.com/earendil-works/pi/releases/tag/v1.9.1",
+   "words": 244
+  },
+  "https://github.com/mattpocock/sandcastle/releases/tag/v0.20.0": {
+   "attempts": 1,
+   "file": "items/matt-pocock/2026-12-17-v0-20-0-5b43f7.md",
+   "kind": "post",
+   "published": "2026-12-17T08:16:07+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "matt-pocock",
+   "status": "pending",
+   "title": "v0.20.0",
+   "url": "https://github.com/mattpocock/sandcastle/releases/tag/v0.20.0",
+   "words": 2353
   },
   "https://github.com/mattpocock/skills": {
    "attempts": 1,
@@ -1693,6 +2027,54 @@
    "url": "https://github.com/mattpocock/skills/commit/f72828b1963140a33111a18bb3c4c64ebac305bc",
    "words": 19
   },
+  "https://github.com/obra/superpowers/releases/tag/v7.1.0": {
+   "attempts": 1,
+   "file": "items/jesse-vincent/2026-12-12-v7-1-0-3f6d67.md",
+   "kind": "post",
+   "published": "2026-12-12T00:03:32+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "jesse-vincent",
+   "status": "pending",
+   "title": "v7.1.0",
+   "url": "https://github.com/obra/superpowers/releases/tag/v7.1.0",
+   "words": 2140
+  },
+  "https://hamel.dev/blog/posts/benchmarks/": {
+   "attempts": 1,
+   "file": "items/hamel-husain/2026-12-17-lies-damned-lies-and-ai-benchmarks-d7ed07.md",
+   "kind": "post",
+   "published": "2026-12-17T08:00:00+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "hamel-husain",
+   "status": "pending",
+   "title": "Lies, Damned Lies, and AI Benchmarks",
+   "url": "https://hamel.dev/blog/posts/benchmarks/",
+   "words": 5234
+  },
+  "https://hamel.dev/blog/posts/claude-auto-evals/": {
+   "attempts": 1,
+   "file": "items/hamel-husain/2026-09-30-claude-s-new-auto-eval-tool-d046b8.md",
+   "kind": "pinnacle post",
+   "published": "2026-09-30",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "hamel-husain",
+   "status": "pending",
+   "title": "Claude's new auto eval tool",
+   "url": "https://hamel.dev/blog/posts/claude-auto-evals/",
+   "words": 898
+  },
+  "https://hamel.dev/blog/posts/evals-skills/": {
+   "attempts": 1,
+   "file": "items/hamel-husain/2026-03-02-evals-skills-for-coding-agents-f8a265.md",
+   "kind": "pinnacle post",
+   "published": "2026-03-02",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "hamel-husain",
+   "status": "pending",
+   "title": "Evals Skills for Coding Agents",
+   "url": "https://hamel.dev/blog/posts/evals-skills/",
+   "words": 414
+  },
   "https://harper.blog/2025/02/16/my-llm-codegen-workflow-atm/": {
    "attempts": 1,
    "digested_at": "2026-12-12T16:19:26+00:00",
@@ -1731,6 +2113,445 @@
    "title": "Why Don't My Agents Break Containment?",
    "url": "https://harper.blog/2026/09/22/break-away/",
    "words": 1314
+  },
+  "https://hugobowne.substack.com/p/verification-driven-development-how": {
+   "attempts": 1,
+   "file": "items/hugo-bowne-anderson/2026-12-01-verification-driven-development-how-do-you-know-your-agent-g-90e72f.md",
+   "kind": "pinnacle post",
+   "published": "2026-12-01",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "hugo-bowne-anderson",
+   "status": "pending",
+   "title": "Verification-Driven Development: How Do You Know Your Agent Got It Right?",
+   "url": "https://hugobowne.substack.com/p/verification-driven-development-how",
+   "words": 1151
+  },
+  "https://hugobowne.substack.com/p/we-built-the-smallest-possible-multiplayer": {
+   "attempts": 1,
+   "file": "items/hugo-bowne-anderson/2026-12-09-we-built-the-smallest-possible-multiplayer-ai-organisation-5edfe1.md",
+   "kind": "post",
+   "published": "2026-12-09T23:59:40+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "hugo-bowne-anderson",
+   "status": "pending",
+   "title": "We Built the Smallest Possible Multiplayer AI Organisation",
+   "url": "https://hugobowne.substack.com/p/we-built-the-smallest-possible-multiplayer",
+   "words": 4657
+  },
+  "https://hugobowne.substack.com/p/we-gave-27-people-and-23-ai-agents": {
+   "attempts": 1,
+   "file": "items/hugo-bowne-anderson/2026-12-18-we-gave-27-people-and-23-ai-agents-an-organisation-to-run-7900a3.md",
+   "kind": "post",
+   "published": "2026-12-18T06:47:34+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "hugo-bowne-anderson",
+   "status": "pending",
+   "title": "We Gave 27 People and 23 AI Agents an Organisation to Run",
+   "url": "https://hugobowne.substack.com/p/we-gave-27-people-and-23-ai-agents",
+   "words": 2971
+  },
+  "https://hugobowne.substack.com/p/what-happens-when-everyone-can-talk": {
+   "attempts": 1,
+   "file": "items/hugo-bowne-anderson/2026-12-15-what-happens-when-everyone-can-talk-to-the-company-e09373.md",
+   "kind": "post",
+   "published": "2026-12-15T08:06:16+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "hugo-bowne-anderson",
+   "status": "pending",
+   "title": "What happens when everyone can talk to the company?",
+   "url": "https://hugobowne.substack.com/p/what-happens-when-everyone-can-talk",
+   "words": 2103
+  },
+  "https://justin.searls.co/casts/breaking-change-v59.0.1-jerod-santo-says-stop-making-open-source/": {
+   "attempts": 1,
+   "file": "items/justin-searls/2026-12-18-breaking-change-podcast-v59-0-1-jerod-santo-says-stop-making-a73932.md",
+   "kind": "post",
+   "published": "2026-12-18T22:11:22+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "pending",
+   "title": "🎙️ Breaking Change podcast v59.0.1 - Jerod Santo says Stop Making Open Source",
+   "url": "https://justin.searls.co/casts/breaking-change-v59.0.1-jerod-santo-says-stop-making-open-source/",
+   "words": 353
+  },
+  "https://justin.searls.co/posts/im-just-a-meat-proxy/": {
+   "attempts": 1,
+   "file": "items/justin-searls/2026-11-12-i-m-just-a-meat-proxy-56aad8.md",
+   "kind": "pinnacle post",
+   "published": "2026-11-12",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "pending",
+   "title": "I'm just a meat proxy",
+   "url": "https://justin.searls.co/posts/im-just-a-meat-proxy/",
+   "words": 7606
+  },
+  "https://justin.searls.co/takes/2026-12-06-10h09m20s/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-06T15:09:20+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "skipped",
+   "title": "🔥 Been working out with my new friends Jason and…",
+   "url": "https://justin.searls.co/takes/2026-12-06-10h09m20s/"
+  },
+  "https://justin.searls.co/takes/2026-12-06-15h10m56s/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-06T22:10:56+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "skipped",
+   "title": "🔥 Check out this insane new iOS warning that…",
+   "url": "https://justin.searls.co/takes/2026-12-06-15h10m56s/"
+  },
+  "https://justin.searls.co/takes/2026-12-06-15h59m25s/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-06T20:59:25+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "skipped",
+   "title": "🔥 When did US carriers start closing windows and…",
+   "url": "https://justin.searls.co/takes/2026-12-06-15h59m25s/"
+  },
+  "https://justin.searls.co/takes/2026-12-07-09h34m24s/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-07T16:34:24+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "skipped",
+   "title": "🔥 Sure you're a \"Japan expert\" but can you even…",
+   "url": "https://justin.searls.co/takes/2026-12-07-09h34m24s/"
+  },
+  "https://justin.searls.co/takes/2026-12-07-10h24m19s/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-07T17:24:19+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "skipped",
+   "title": "🔥 Programmers are speed-running a product…",
+   "url": "https://justin.searls.co/takes/2026-12-07-10h24m19s/"
+  },
+  "https://justin.searls.co/takes/2026-12-08-12h15m02s/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-08T19:15:02+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "skipped",
+   "title": "🔥 Explaining to a Japanese friend that an avocado…",
+   "url": "https://justin.searls.co/takes/2026-12-08-12h15m02s/"
+  },
+  "https://justin.searls.co/takes/2026-12-08-12h39m30s/": {
+   "attempts": 1,
+   "file": "items/justin-searls/2026-12-08-this-feedback-is-a-great-example-of-what-i-mean-0660ec.md",
+   "kind": "post",
+   "published": "2026-12-08T19:39:30+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "pending",
+   "title": "🔥 This feedback is a great example of what I mean…",
+   "url": "https://justin.searls.co/takes/2026-12-08-12h39m30s/",
+   "words": 149
+  },
+  "https://justin.searls.co/takes/2026-12-08-19h02m12s/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-09T00:02:12+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "skipped",
+   "title": "🔥 It's been so long, I can't remember—why were so…",
+   "url": "https://justin.searls.co/takes/2026-12-08-19h02m12s/"
+  },
+  "https://justin.searls.co/takes/2026-12-09-07h30m48s/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-09T12:30:48+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "skipped",
+   "title": "🔥 Privacy-conscious Japan probably thrilled that…",
+   "url": "https://justin.searls.co/takes/2026-12-09-07h30m48s/"
+  },
+  "https://justin.searls.co/takes/2026-12-09-15h24m46s/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-09T20:24:46+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "skipped",
+   "title": "🔥 Personally, I preferred open source back when it…",
+   "url": "https://justin.searls.co/takes/2026-12-09-15h24m46s/"
+  },
+  "https://justin.searls.co/takes/2026-12-09-17h41m45s/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-09T22:41:45+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "skipped",
+   "title": "🔥 I guess don't HODL *too* long.…",
+   "url": "https://justin.searls.co/takes/2026-12-09-17h41m45s/"
+  },
+  "https://justin.searls.co/takes/2026-12-09-20h59m50s/": {
+   "attempts": 1,
+   "file": "items/justin-searls/2026-12-10-programmers-in-crisis-about-ai-coding-will-often-1eb3d8.md",
+   "kind": "post",
+   "published": "2026-12-10T01:59:50+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "pending",
+   "title": "🔥 Programmers in crisis about AI coding will often…",
+   "url": "https://justin.searls.co/takes/2026-12-09-20h59m50s/",
+   "words": 144
+  },
+  "https://justin.searls.co/takes/2026-12-09-21h50m53s/": {
+   "attempts": 1,
+   "file": "items/justin-searls/2026-12-10-i-met-evan-once-or-twice-and-he-s-such-an-b95b5c.md",
+   "kind": "post",
+   "published": "2026-12-10T02:50:53+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "pending",
+   "title": "🔥 I met Evan once or twice and he's such an…",
+   "url": "https://justin.searls.co/takes/2026-12-09-21h50m53s/",
+   "words": 150
+  },
+  "https://justin.searls.co/takes/2026-12-10-19h13m05s/": {
+   "attempts": 1,
+   "file": "items/justin-searls/2026-12-11-the-more-time-i-spend-being-unhappy-with-a-6a1511.md",
+   "kind": "post",
+   "published": "2026-12-11T00:13:05+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "pending",
+   "title": "🔥 The more time I spend being unhappy with a…",
+   "url": "https://justin.searls.co/takes/2026-12-10-19h13m05s/",
+   "words": 156
+  },
+  "https://justin.searls.co/takes/2026-12-12-09h59m07s/": {
+   "attempts": 1,
+   "file": "items/justin-searls/2026-12-12-the-rate-at-which-models-are-improving-at-game-3c55de.md",
+   "kind": "post",
+   "published": "2026-12-12T14:59:07+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "pending",
+   "title": "🔥 The rate at which models are improving at game…",
+   "url": "https://justin.searls.co/takes/2026-12-12-09h59m07s/",
+   "words": 151
+  },
+  "https://justin.searls.co/takes/2026-12-12-11h06m33s/": {
+   "attempts": 1,
+   "file": "items/justin-searls/2026-12-12-two-prompts-in-and-i-m-ready-to-call-it-astra-7bcd05.md",
+   "kind": "post",
+   "published": "2026-12-12T16:06:33+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "pending",
+   "title": "🔥 Two prompts in and I'm ready to call it. Astra…",
+   "url": "https://justin.searls.co/takes/2026-12-12-11h06m33s/",
+   "words": 146
+  },
+  "https://justin.searls.co/takes/2026-12-12-11h14m34s/": {
+   "attempts": 1,
+   "file": "items/justin-searls/2026-12-12-who-the-hell-called-it-prompt-engineering-and-73efa0.md",
+   "kind": "post",
+   "published": "2026-12-12T16:14:34+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "pending",
+   "title": "🔥 Who the hell called it \"prompt engineering\" and…",
+   "url": "https://justin.searls.co/takes/2026-12-12-11h14m34s/",
+   "words": 113
+  },
+  "https://justin.searls.co/takes/2026-12-12-14h31m49s/": {
+   "attempts": 1,
+   "file": "items/justin-searls/2026-12-12-it-is-2040-most-procedures-are-performed-by-e0101a.md",
+   "kind": "post",
+   "published": "2026-12-12T19:31:49+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "pending",
+   "title": "🔥 It is 2040. Most procedures are performed by…",
+   "url": "https://justin.searls.co/takes/2026-12-12-14h31m49s/",
+   "words": 149
+  },
+  "https://justin.searls.co/takes/2026-12-12-21h02m39s/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-13T02:02:39+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "skipped",
+   "title": "🔥 It would really suck if someone leveraged the…",
+   "url": "https://justin.searls.co/takes/2026-12-12-21h02m39s/"
+  },
+  "https://justin.searls.co/takes/2026-12-12-23h27m19s/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-13T04:27:19+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "skipped",
+   "title": "🔥 5 years ago today, I predicted zero shipping…",
+   "url": "https://justin.searls.co/takes/2026-12-12-23h27m19s/"
+  },
+  "https://justin.searls.co/takes/2026-12-14-11h32m25s/": {
+   "attempts": 1,
+   "file": "items/justin-searls/2026-12-14-i-don-t-know-how-or-why-but-6-3-astra-has-some-1e2db0.md",
+   "kind": "post",
+   "published": "2026-12-14T16:32:25+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "pending",
+   "title": "🔥 I don't know how or why, but 6.3 Astra has some…",
+   "url": "https://justin.searls.co/takes/2026-12-14-11h32m25s/",
+   "words": 161
+  },
+  "https://justin.searls.co/takes/2026-12-14-12h18m53s/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-14T17:18:53+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "skipped",
+   "title": "🔥 For all this talk of intelligence, my north star…",
+   "url": "https://justin.searls.co/takes/2026-12-14-12h18m53s/"
+  },
+  "https://justin.searls.co/takes/2026-12-15-08h09m21s/": {
+   "attempts": 1,
+   "file": "items/justin-searls/2026-12-15-day-1-new-model-drops-we-give-it-ambitious-448940.md",
+   "kind": "post",
+   "published": "2026-12-15T13:09:21+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "pending",
+   "title": "🔥 Day 1: New model drops, we give it ambitious…",
+   "url": "https://justin.searls.co/takes/2026-12-15-08h09m21s/",
+   "words": 157
+  },
+  "https://justin.searls.co/takes/2026-12-15-12h18m53s/": {
+   "attempts": 1,
+   "file": "items/justin-searls/2026-12-15-2010s-era-debates-about-microservices-always-3ac405.md",
+   "kind": "post",
+   "published": "2026-12-15T17:18:53+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "pending",
+   "title": "🔥 2010s-era debates about microservices always…",
+   "url": "https://justin.searls.co/takes/2026-12-15-12h18m53s/",
+   "words": 140
+  },
+  "https://justin.searls.co/takes/2026-12-15-13h54m09s/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-15T18:54:09+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "skipped",
+   "title": "🔥 Hard to believe it's been two years already.…",
+   "url": "https://justin.searls.co/takes/2026-12-15-13h54m09s/"
+  },
+  "https://justin.searls.co/takes/2026-12-16-12h44m35s/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-16T17:44:35+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "skipped",
+   "title": "🔥 TIL that very recent desktop Macs support an…",
+   "url": "https://justin.searls.co/takes/2026-12-16-12h44m35s/"
+  },
+  "https://justin.searls.co/takes/2026-12-16-16h59m45s/": {
+   "attempts": 1,
+   "file": "items/justin-searls/2026-12-16-agents-often-predict-work-at-2-days-but-complete-5d18b5.md",
+   "kind": "post",
+   "published": "2026-12-16T21:59:45+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "pending",
+   "title": "🔥 Agents often predict work at 2 days but complete…",
+   "url": "https://justin.searls.co/takes/2026-12-16-16h59m45s/",
+   "words": 155
+  },
+  "https://justin.searls.co/takes/2026-12-17-08h37m35s/": {
+   "attempts": 1,
+   "file": "items/justin-searls/2026-12-17-it-s-legit-to-get-annoyed-that-llms-are-c84640.md",
+   "kind": "post",
+   "published": "2026-12-17T13:37:35+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "pending",
+   "title": "🔥 It's legit to get annoyed that LLMs are…",
+   "url": "https://justin.searls.co/takes/2026-12-17-08h37m35s/",
+   "words": 148
+  },
+  "https://justin.searls.co/takes/2026-12-17-10h04m24s/": {
+   "attempts": 1,
+   "file": "items/justin-searls/2026-12-17-ai-generated-video-deprives-writers-and-actors-f41877.md",
+   "kind": "post",
+   "published": "2026-12-17T15:04:24+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "pending",
+   "title": "🔥 AI-generated video deprives writers and actors…",
+   "url": "https://justin.searls.co/takes/2026-12-17-10h04m24s/",
+   "words": 148
+  },
+  "https://justin.searls.co/takes/2026-12-17-17h01m14s/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-17T22:01:14+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "skipped",
+   "title": "🔥 Get yourself a girl who will listen to your…",
+   "url": "https://justin.searls.co/takes/2026-12-17-17h01m14s/"
+  },
+  "https://justin.searls.co/takes/2026-12-18-16h11m50s/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-18T21:11:50+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "skipped",
+   "title": "🔥 Editing a podcast and while Skydive immediately…",
+   "url": "https://justin.searls.co/takes/2026-12-18-16h11m50s/"
+  },
+  "https://justin.searls.co/takes/2026-12-19-16h58m25s/": {
+   "attempts": 1,
+   "file": "items/justin-searls/2026-12-19-could-you-imagine-if-steve-jobs-were-alive-ff562f.md",
+   "kind": "post",
+   "published": "2026-12-19T21:58:25+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "justin-searls",
+   "status": "pending",
+   "title": "🔥 Could you imagine if Steve Jobs were alive…",
+   "url": "https://justin.searls.co/takes/2026-12-19-16h58m25s/",
+   "words": 149
   },
   "https://lucumr.pocoo.org/2025/11/21/agents-are-hard/": {
    "attempts": 1,
@@ -1821,6 +2642,30 @@
    "url": "https://lucumr.pocoo.org/2026/11/9/irontown/",
    "words": 943
   },
+  "https://lucumr.pocoo.org/2026/12/12/debugging-routers/": {
+   "attempts": 1,
+   "file": "items/armin-ronacher/2026-12-12-debugging-routers-237b84.md",
+   "kind": "post",
+   "published": "2026-12-12T00:00:00+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "armin-ronacher",
+   "status": "pending",
+   "title": "Debugging Routers",
+   "url": "https://lucumr.pocoo.org/2026/12/12/debugging-routers/",
+   "words": 375
+  },
+  "https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/": {
+   "attempts": 1,
+   "file": "items/armin-ronacher/2026-12-13-a-language-for-nobody-f2c1fc.md",
+   "kind": "post",
+   "published": "2026-12-13T00:00:00+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "armin-ronacher",
+   "status": "pending",
+   "title": "A Language For Nobody",
+   "url": "https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/",
+   "words": 1426
+  },
   "https://lucumr.pocoo.org/2026/6/23/the-coming-loop/": {
    "attempts": 1,
    "digested_at": "2026-12-12T16:19:26+00:00",
@@ -1899,6 +2744,394 @@
    "url": "https://mariozechner.at/posts/2026-03-25-thoughts-on-slowing-the-fuck-down/",
    "words": 2439
   },
+  "https://martinfowler.com/articles/exploring-gen-ai/01-tool-landscape.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2023-07-26T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "The toolchain",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/01-tool-landscape.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/02-median-tale.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2023-07-27T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "Median - A tale in three functions",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/02-median-tale.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/03-coding-assistance-when-useful.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2023-08-01T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "In-line assistance - when is it more useful?",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/03-coding-assistance-when-useful.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/04-coding-assistance-how-in-the-way.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2023-08-03T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "In-line assistance - how can it get in the way?",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/04-coding-assistance-how-in-the-way.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/05-not-your-pair-programmer.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2023-08-10T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "Coding assistants do not replace pair programming",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/05-not-your-pair-programmer.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/06-tdd-with-coding-assistance.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2023-08-17T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "TDD with GitHub Copilot",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/06-tdd-with-coding-assistance.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/07-how-is-this-different.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2023-09-19T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "How is GenAI different from other code generators?",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/07-how-is-this-different.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/08-how-to-tackle-unreliability.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2023-11-29T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "How to tackle unreliability of coding assistants",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/08-how-to-tackle-unreliability.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/09-ai-help-onboarding-codebase.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2024-08-15T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "Onboarding to a 'legacy' codebase with the help of AI",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/09-ai-help-onboarding-codebase.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/10-ai-for-tech-stack-migration.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2024-08-20T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "Building an AI agent application to migrate a tech stack",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/10-ai-for-tech-stack-migration.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/11-multi-file-editing.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2024-11-19T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "Expanding the solution size with multi-file editing",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/11-multi-file-editing.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/12-role-of-reasoning.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2025-02-18T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "What role does LLM reasoning play for software tasks?",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/12-role-of-reasoning.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/13-role-of-developer-skills.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2025-03-25T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "The role of developer skills in agentic coding",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/13-role-of-developer-skills.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/14-guiding-llm-java-bytebuffer.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2025-04-17T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "Guiding an LLM for Robust Java ByteBuffer Code",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/14-guiding-llm-java-bytebuffer.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/15-building-tmt-mirror-visualization.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2025-04-30T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "Building TMT Mirror Visualization with LLM: A Step-by-Step Journey",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/15-building-tmt-mirror-visualization.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/16-building-custom-tooling-with-llms.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2025-05-14T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "Building Custom Tooling with LLMs",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/16-building-custom-tooling-with-llms.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/an-accidental-blackboard.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-09-02T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "An Accidental Blackboard",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/an-accidental-blackboard.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/anchoring-to-reference.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2025-09-25T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "Anchoring AI to a reference application",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/anchoring-to-reference.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/autonomous-agents-codex-example.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2025-06-04T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "Autonomous coding agents: A Codex example",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/autonomous-agents-codex-example.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/ccmenu-quality.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-01-27T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "Assessing internal quality while coding with an agent",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/ccmenu-quality.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/context-engineering-coding-agents.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-02-05T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "Context Engineering for Coding Agents",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/context-engineering-coding-agents.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/harness-engineering-memo.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-02-17T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "Harness Engineering - first thoughts",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/harness-engineering-memo.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/humans-and-agents.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-03-04T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "Humans and Agents in Software Engineering Loops",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/humans-and-agents.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/i-still-care-about-the-code.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2025-07-09T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "I still care about the code",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/i-still-care-about-the-code.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/local-models-for-coding-experiences.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-07-08T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "Experiences with local models for coding",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/local-models-for-coding-experiences.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/local-models-for-coding-factors.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-07-07T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "Viability of local models for coding",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/local-models-for-coding-factors.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/partner-with-ai-and-throw-away-the-code.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2025-07-31T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "Partner with the AI, throw away the code",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/partner-with-ai-and-throw-away-the-code.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/refactoring-economic-benefit.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-07-30T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "The Economic Benefit of Refactoring",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/refactoring-economic-benefit.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2025-10-15T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "Understanding Spec-Driven-Development: Kiro, spec-kit, and Tessl",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/software-supply-chain-attack-surface.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2025-05-13T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "Coding Assistants Threaten the Software Supply Chain",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/software-supply-chain-attack-surface.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/tdd-in-the-agent-loop.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-08-10T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "TDD inside the agent loop - theater or actual value?",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/tdd-in-the-agent-loop.html"
+  },
+  "https://martinfowler.com/articles/exploring-gen-ai/to-vibe-or-not-vibe.html": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2025-09-23T00:00:00+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "skipped",
+   "title": "To vibe or not to vibe",
+   "url": "https://martinfowler.com/articles/exploring-gen-ai/to-vibe-or-not-vibe.html"
+  },
+  "https://martinfowler.com/articles/harness-engineering.html": {
+   "attempts": 1,
+   "file": "items/birgitta-boeckeler/2026-04-02-harness-engineering-for-coding-agent-users-c2a189.md",
+   "kind": "pinnacle post",
+   "published": "2026-04-02",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "birgitta-boeckeler",
+   "status": "pending",
+   "title": "Harness engineering for coding agent users",
+   "url": "https://martinfowler.com/articles/harness-engineering.html",
+   "words": 2636
+  },
+  "https://minimaxir.com/2026/02/ai-agent-coding/": {
+   "attempts": 1,
+   "file": "items/max-woolf/2026-02-27-an-ai-agent-coding-skeptic-tries-ai-agent-coding-in-excessiv-2f5893.md",
+   "kind": "pinnacle post",
+   "published": "2026-02-27",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "max-woolf",
+   "status": "pending",
+   "title": "An AI agent coding skeptic tries AI agent coding, in excessive detail",
+   "url": "https://minimaxir.com/2026/02/ai-agent-coding/",
+   "words": 7105
+  },
+  "https://minimaxir.com/2026/09/agentic-iteration/": {
+   "attempts": 1,
+   "file": "items/max-woolf/2026-09-21-writing-rust-code-that-s-faster-than-state-of-the-art-librar-6a1376.md",
+   "kind": "pinnacle post",
+   "published": "2026-09-21",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "max-woolf",
+   "status": "pending",
+   "title": "Writing Rust code that's faster than state-of-the-art libraries by asking agents to make the code faster",
+   "url": "https://minimaxir.com/2026/09/agentic-iteration/",
+   "words": 5261
+  },
   "https://mitchellh.com/writing/libghostty-1-0": {
    "attempts": 1,
    "kind": "post",
@@ -1946,6 +3179,159 @@
    "status": "skipped",
    "title": "A Terminal Protocol for Program Status (OSC 7501)",
    "url": "https://mitchellh.com/writing/program-status-osc7501"
+  },
+  "https://newsletter.kentbeck.com/p/human-need-beauty": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-14T12:31:00+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "kent-beck",
+   "status": "skipped",
+   "title": "Human Need: Beauty",
+   "url": "https://newsletter.kentbeck.com/p/human-need-beauty"
+  },
+  "https://newsletter.kentbeck.com/p/human-need-flow": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-08T14:02:14+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "kent-beck",
+   "status": "skipped",
+   "title": "Human Need: Flow",
+   "url": "https://newsletter.kentbeck.com/p/human-need-flow"
+  },
+  "https://newsletter.kentbeck.com/p/human-need-mastery": {
+   "attempts": 1,
+   "file": "items/kent-beck/2026-12-17-human-need-mastery-eb9634.md",
+   "kind": "post",
+   "published": "2026-12-17T14:29:29+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "kent-beck",
+   "status": "pending",
+   "title": "Human Need: Mastery",
+   "url": "https://newsletter.kentbeck.com/p/human-need-mastery",
+   "words": 483
+  },
+  "https://newsletter.kentbeck.com/p/human-needs-genie-needs": {
+   "attempts": 1,
+   "file": "items/kent-beck/2026-12-04-human-needs-genie-needs-668799.md",
+   "kind": "pinnacle post",
+   "published": "2026-12-04",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "kent-beck",
+   "status": "pending",
+   "title": "Human Needs >> Genie Needs",
+   "url": "https://newsletter.kentbeck.com/p/human-needs-genie-needs",
+   "words": 672
+  },
+  "https://newsletter.kentbeck.com/p/separate-idea-generation-from-evaluation-5b9": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-09T16:37:01+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "kent-beck",
+   "status": "skipped",
+   "title": "Separate Idea Generation from Evaluation",
+   "url": "https://newsletter.kentbeck.com/p/separate-idea-generation-from-evaluation-5b9"
+  },
+  "https://newsletter.kentbeck.com/p/tired-buildbuy-wired-ownrent": {
+   "attempts": 1,
+   "file": "items/kent-beck/2026-12-16-tired-build-buy-wired-own-rent-4b3c09.md",
+   "kind": "post",
+   "published": "2026-12-16T14:02:58+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "kent-beck",
+   "status": "pending",
+   "title": "Tired: Build/Buy, Wired: Own/Rent",
+   "url": "https://newsletter.kentbeck.com/p/tired-buildbuy-wired-ownrent",
+   "words": 85
+  },
+  "https://newsletter.kentbeck.com/p/trust-is-the-binding-constraint": {
+   "attempts": 1,
+   "file": "items/kent-beck/2026-10-30-trust-is-the-binding-constraint-35aef3.md",
+   "kind": "pinnacle post",
+   "published": "2026-10-30",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "kent-beck",
+   "status": "pending",
+   "title": "Trust Is the Binding Constraint",
+   "url": "https://newsletter.kentbeck.com/p/trust-is-the-binding-constraint",
+   "words": 561
+  },
+  "https://newsletter.pragmaticengineer.com/p/building-a-bare-metal-cloud-provider": {
+   "attempts": 1,
+   "file": "items/gergely-orosz/2026-12-09-building-a-bare-metal-cloud-provider-with-48-people-railway-0dde77.md",
+   "kind": "post",
+   "published": "2026-12-09T16:27:02+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "gergely-orosz",
+   "status": "pending",
+   "title": "Building a bare-metal cloud provider with 48 people: Railway",
+   "url": "https://newsletter.pragmaticengineer.com/p/building-a-bare-metal-cloud-provider",
+   "words": 2026
+  },
+  "https://newsletter.pragmaticengineer.com/p/building-ai-agents-with-angie-jones": {
+   "attempts": 1,
+   "file": "items/gergely-orosz/2026-12-16-building-ai-agents-with-angie-jones-536cad.md",
+   "kind": "post",
+   "published": "2026-12-16T17:06:32+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "gergely-orosz",
+   "status": "pending",
+   "title": "Building AI agents with Angie Jones",
+   "url": "https://newsletter.pragmaticengineer.com/p/building-ai-agents-with-angie-jones",
+   "words": 1655
+  },
+  "https://newsletter.pragmaticengineer.com/p/exact-deepdive": {
+   "attempts": 1,
+   "file": "items/gergely-orosz/2026-12-15-one-dev-a-new-language-three-months-the-story-of-exact-2ec4fe.md",
+   "kind": "post",
+   "published": "2026-12-15T17:37:25+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "gergely-orosz",
+   "status": "pending",
+   "title": "One dev, a new language, three months: the story of Exact",
+   "url": "https://newsletter.pragmaticengineer.com/p/exact-deepdive",
+   "words": 3318
+  },
+  "https://newsletter.pragmaticengineer.com/p/the-pulse-anthropic-and-microsoft": {
+   "attempts": 1,
+   "file": "items/gergely-orosz/2026-12-10-the-pulse-anthropic-microsoft-teaming-up-to-stop-capable-ope-35ec53.md",
+   "kind": "post",
+   "published": "2026-12-10T17:36:16+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "gergely-orosz",
+   "status": "pending",
+   "title": "The Pulse: Anthropic & Microsoft teaming up to stop capable open models?",
+   "url": "https://newsletter.pragmaticengineer.com/p/the-pulse-anthropic-and-microsoft",
+   "words": 301
+  },
+  "https://newsletter.pragmaticengineer.com/p/the-pulse-why-did-outlook-email-go": {
+   "attempts": 1,
+   "file": "items/gergely-orosz/2026-12-17-the-pulse-why-did-outlook-email-go-down-for-24-hours-e5556e.md",
+   "kind": "post",
+   "published": "2026-12-17T18:23:06+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "gergely-orosz",
+   "status": "pending",
+   "title": "The Pulse: Why did Outlook Email go down for 24 hours?",
+   "url": "https://newsletter.pragmaticengineer.com/p/the-pulse-why-did-outlook-email-go",
+   "words": 116
+  },
+  "https://newsletter.pragmaticengineer.com/p/what-is-a-software-factory": {
+   "attempts": 1,
+   "file": "items/gergely-orosz/2026-12-08-what-s-a-software-factory-anyway-889eea.md",
+   "kind": "pinnacle post",
+   "published": "2026-12-08",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "gergely-orosz",
+   "status": "pending",
+   "title": "What's a \"software factory\" anyway?",
+   "url": "https://newsletter.pragmaticengineer.com/p/what-is-a-software-factory",
+   "words": 3112
   },
   "https://registerspill.thorstenball.com/p/joy-and-curiosity-100": {
    "attempts": 1,
@@ -2100,6 +3486,42 @@
    "title": "Claude Skills are awesome, maybe a bigger deal than MCP",
    "url": "https://simonwillison.net/2025/Oct/16/claude-skills/",
    "words": 1979
+  },
+  "https://simonwillison.net/2026/Dec/13/shot-scraper-video/": {
+   "attempts": 1,
+   "file": "items/simon-willison/2026-12-13-shot-scraper-video-to-help-agents-make-videos-of-their-work-01e948.md",
+   "kind": "post",
+   "published": "2026-12-13T23:45:15+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "simon-willison",
+   "status": "pending",
+   "title": "shot-scraper video, to help agents make videos of their work (Datasette Advent Day 13)",
+   "url": "https://simonwillison.net/2026/Dec/13/shot-scraper-video/",
+   "words": 88
+  },
+  "https://simonwillison.net/2026/Dec/18/hang-xu/": {
+   "attempts": 1,
+   "file": "items/simon-willison/2026-12-18-quoting-hang-xu-d9b1f9.md",
+   "kind": "post",
+   "published": "2026-12-18T08:03:51+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "simon-willison",
+   "status": "pending",
+   "title": "Quoting Hang Xu",
+   "url": "https://simonwillison.net/2026/Dec/18/hang-xu/",
+   "words": 78
+  },
+  "https://simonwillison.net/2026/Dec/19/maciej-ceglowski/": {
+   "attempts": 1,
+   "file": "items/simon-willison/2026-12-19-quoting-maciej-ceg-owski-bbc5bb.md",
+   "kind": "post",
+   "published": "2026-12-19T21:53:24+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "simon-willison",
+   "status": "pending",
+   "title": "Quoting Maciej Cegłowski",
+   "url": "https://simonwillison.net/2026/Dec/19/maciej-ceglowski/",
+   "words": 103
   },
   "https://simonwillison.net/2026/Dec/8/earshot/": {
    "attempts": 1,
@@ -2651,6 +4073,42 @@
    "title": "Using Parseable with Datasette for OpenTelemetry traces",
    "url": "https://til.simonwillison.net/datasette/datasette-parseable-opentelemetry"
   },
+  "https://www.dbreunig.com/2026/10/14/context-inertia.html": {
+   "attempts": 1,
+   "file": "items/drew-breunig/2026-10-14-context-inertia-when-agents-won-t-let-go-a147f8.md",
+   "kind": "pinnacle post",
+   "published": "2026-10-14",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "drew-breunig",
+   "status": "pending",
+   "title": "Context Inertia: When Agents Won't Let Go",
+   "url": "https://www.dbreunig.com/2026/10/14/context-inertia.html",
+   "words": 1439
+  },
+  "https://www.dbreunig.com/2026/10/24/the-state-of-context-engineering.html": {
+   "attempts": 1,
+   "file": "items/drew-breunig/2026-10-24-the-state-of-context-engineering-27bbc3.md",
+   "kind": "pinnacle post",
+   "published": "2026-10-24",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "drew-breunig",
+   "status": "pending",
+   "title": "The State of Context Engineering",
+   "url": "https://www.dbreunig.com/2026/10/24/the-state-of-context-engineering.html",
+   "words": 3658
+  },
+  "https://www.dbreunig.com/2026/12/10/the-revenge-of-the-slow-pace-layers-ai-progress.html": {
+   "attempts": 1,
+   "file": "items/drew-breunig/2026-12-10-the-revenge-of-the-slow-pace-layers-ai-progress-19117b.md",
+   "kind": "post",
+   "published": "2026-12-10T22:55:00+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "drew-breunig",
+   "status": "pending",
+   "title": "The Revenge of the Slow: Pace Layers & AI Progress",
+   "url": "https://www.dbreunig.com/2026/12/10/the-revenge-of-the-slow-pace-layers-ai-progress.html",
+   "words": 2169
+  },
   "https://www.latent.space/p/ai-engineer": {
    "attempts": 1,
    "digested_at": "2026-12-12T16:19:26+00:00",
@@ -2701,6 +4159,18 @@
    "url": "https://www.latent.space/p/apify/",
    "words": 368
   },
+  "https://www.latent.space/p/atlassian/": {
+   "attempts": 1,
+   "file": "items/swyx/2026-12-18-dark-factories-are-total-bullshit-atlassian-ceo-mike-cannon-a35da4.md",
+   "kind": "post",
+   "published": "2026-12-18T15:00:00+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "swyx",
+   "status": "pending",
+   "title": "Dark Factories Are Total Bullshit — Atlassian CEO Mike Cannon-Brookes — Latent Space",
+   "url": "https://www.latent.space/p/atlassian/",
+   "words": 418
+  },
   "https://www.latent.space/p/biohub/": {
    "attempts": 1,
    "kind": "post",
@@ -2747,6 +4217,18 @@
    "title": "Join the Latent.Space Community! — Latent Space",
    "url": "https://www.latent.space/p/community/"
   },
+  "https://www.latent.space/p/databricks-unity-ontology/": {
+   "attempts": 1,
+   "file": "items/swyx/2026-12-18-the-battle-for-the-context-layer-why-databricks-open-sourced-e7d1a7.md",
+   "kind": "post",
+   "published": "2026-12-18T17:59:00+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "swyx",
+   "status": "pending",
+   "title": "The Battle for the Context Layer: Why Databricks Open-Sourced Unity Ontology — Latent Space",
+   "url": "https://www.latent.space/p/databricks-unity-ontology/",
+   "words": 1108
+  },
   "https://www.latent.space/p/decision-models-security/": {
    "attempts": 1,
    "digested_at": "2026-12-12T16:19:26+00:00",
@@ -2773,6 +4255,17 @@
    "url": "https://www.latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi/",
    "words": 553
   },
+  "https://www.latent.space/p/dyno/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-17T02:22:56+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "swyx",
+   "status": "skipped",
+   "title": "A GPU for Biology — Adrian Veres & Sam Sinai, Dyno Therapeutics — Latent Space",
+   "url": "https://www.latent.space/p/dyno/"
+  },
   "https://www.latent.space/p/geohot/": {
    "attempts": 1,
    "kind": "post",
@@ -2794,6 +4287,18 @@
    "status": "skipped",
    "title": "How GPT5 + Codex took over Agentic Coding — ft. Greg Brockman, OpenAI — Latent Space",
    "url": "https://www.latent.space/p/gpt5-codex/"
+  },
+  "https://www.latent.space/p/harbor/": {
+   "attempts": 1,
+   "file": "items/swyx/2026-12-15-how-harbor-became-the-standard-for-ai-agent-evals-alex-shaw-aee765.md",
+   "kind": "post",
+   "published": "2026-12-15T21:51:03+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "swyx",
+   "status": "pending",
+   "title": "How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest — Latent Space",
+   "url": "https://www.latent.space/p/harbor/",
+   "words": 490
   },
   "https://www.latent.space/p/how_anthropic_ships_the_1_llm_in_the_world_safely_separating_the_brain_from_the_hands/": {
    "attempts": 1,
@@ -2820,6 +4325,17 @@
    "title": "How Gemini 4 Put Google DeepMind Back at the Frontier — Melvin Johnson & Omar Sanseviero — Latent Space",
    "url": "https://www.latent.space/p/how_gemini_4_put_google_deepmind_back_at_the_frontier_melvin_johnson_omar_sanseviero/",
    "words": 180
+  },
+  "https://www.latent.space/p/imbue/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2023-10-14T21:15:58+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "swyx",
+   "status": "skipped",
+   "title": "Why AI Agents Don't Work (yet) - with Kanjun Qiu of Imbue — Latent Space",
+   "url": "https://www.latent.space/p/imbue/"
   },
   "https://www.latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/": {
    "attempts": 1,
@@ -2888,6 +4404,18 @@
    "status": "skipped",
    "title": "An Oscar, Two Asteroids, and the Algorithm in Your sklearn: John Platt on AI for Science — Latent Space",
    "url": "https://www.latent.space/p/john-platt/"
+  },
+  "https://www.latent.space/p/langchain-agents/": {
+   "attempts": 1,
+   "file": "items/swyx/2026-12-17-the-state-of-agent-engineering-harrison-chase-julia-schotten-b3a3c0.md",
+   "kind": "post",
+   "published": "2026-12-17T14:07:52+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "swyx",
+   "status": "pending",
+   "title": "The State of Agent Engineering — Harrison Chase & Julia Schottenstein, LangChain — Latent Space",
+   "url": "https://www.latent.space/p/langchain-agents/",
+   "words": 459
   },
   "https://www.latent.space/p/lovable/": {
    "attempts": 1,
@@ -2996,6 +4524,18 @@
    "url": "https://www.latent.space/p/time-travel/",
    "words": 1055
   },
+  "https://www.latent.space/p/top-5-ai-dev-trends-2026/": {
+   "attempts": 1,
+   "file": "items/swyx/2026-12-17-top-5-ai-software-development-trends-of-2026-latent-space-763af1.md",
+   "kind": "post",
+   "published": "2026-12-17T15:00:00+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "swyx",
+   "status": "pending",
+   "title": "Top 5 AI Software Development Trends of 2026 — Latent Space",
+   "url": "https://www.latent.space/p/top-5-ai-dev-trends-2026/",
+   "words": 1685
+  },
   "https://www.latent.space/p/why_llms_may_get_the_scientific_method_before_they_get_biology_sri_kosuri_octant/": {
    "attempts": 1,
    "kind": "post",
@@ -3017,6 +4557,150 @@
    "status": "skipped",
    "title": "Your Brain Is Not RAM: Your Personality Is In the Wetware — Viren Jain, Google Research — Latent Space",
    "url": "https://www.latent.space/p/your_brain_is_not_ram_your_personality_is_in_the_wetware_viren_jain_google_research/"
+  },
+  "https://www.philschmid.de/code-mode": {
+   "attempts": 1,
+   "file": "items/phil-schmid/2026-11-01-why-agents-are-soon-only-going-to-have-1-tool-91030b.md",
+   "kind": "pinnacle post",
+   "published": "2026-11-01",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "phil-schmid",
+   "status": "pending",
+   "title": "Why Agents Are Soon Only Going to Have 1 Tool",
+   "url": "https://www.philschmid.de/code-mode",
+   "words": 1301
+  },
+  "repo:https://github.com/EveryInc/compound-engineering-plugin@2797c4f322fdd0a11a7f3b1087599fa84442f084": {
+   "attempts": 1,
+   "file": "items/compound-engineering/2026-12-18-everyinc-compound-engineering-plugin-21-commits-to-skills-ag-b1e433.md",
+   "kind": "repo changes",
+   "published": "2026-12-18T05:27:49+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "compound-engineering",
+   "status": "pending",
+   "title": "EveryInc/compound-engineering-plugin: 21 commits to skills/, .agents/skills/, docs/solutions/skill-design/",
+   "url": "https://github.com/EveryInc/compound-engineering-plugin/compare/fc5b828b43fb...2797c4f322fd",
+   "words": 9920
+  },
+  "repo:https://github.com/Fission-AI/OpenSpec@b63cc4fb9a9c57b3685d2189113107eefca8ffcb": {
+   "attempts": 1,
+   "file": "items/openspec/2026-12-19-fission-ai-openspec-5-commits-to-skills-agents-skills-224fcf.md",
+   "kind": "repo changes",
+   "published": "2026-12-19T02:19:35+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "openspec",
+   "status": "pending",
+   "title": "Fission-AI/OpenSpec: 5 commits to skills/, .agents/skills/",
+   "url": "https://github.com/Fission-AI/OpenSpec/compare/7413e4142d8e...b63cc4fb9a9c",
+   "words": 8556
+  },
+  "repo:https://github.com/addyosmani/agent-skills@6d9652ef3c1d10676d2bd61284e66c86cd3c6b41": {
+   "attempts": 1,
+   "file": "items/addy-osmani/2026-12-19-addyosmani-agent-skills-11-commits-to-skills-agents-claude-c65a7a.md",
+   "kind": "repo changes",
+   "published": "2026-12-19T18:46:24+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "addy-osmani",
+   "status": "pending",
+   "title": "addyosmani/agent-skills: 11 commits to skills/, agents/, .claude/",
+   "url": "https://github.com/addyosmani/agent-skills/compare/57d90c8b288b...6d9652ef3c1d",
+   "words": 2872
+  },
+  "repo:https://github.com/blader/humanizer@772ddef05eaca885ea74a24eb3ff56c96a200a3b": {
+   "attempts": 1,
+   "file": "items/humanizer/2026-12-19-blader-humanizer-23-commits-to-the-repository-8501fd.md",
+   "kind": "repo changes",
+   "published": "2026-12-19T23:47:45+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "humanizer",
+   "status": "pending",
+   "title": "blader/humanizer: 23 commits to the repository",
+   "url": "https://github.com/blader/humanizer/compare/a32f24407364...772ddef05eac",
+   "words": 10081
+  },
+  "repo:https://github.com/garrytan/gstack@a9845eba4c356beb414f5c0f288c6ba26cf3c6bc": {
+   "attempts": 1,
+   "file": "items/garry-tan/2026-12-20-garrytan-gstack-59-commits-to-skill-md-tmpl-9d1809.md",
+   "kind": "repo changes",
+   "published": "2026-12-20T07:40:00+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "garry-tan",
+   "status": "pending",
+   "title": "garrytan/gstack: 59 commits to *SKILL.md.tmpl",
+   "url": "https://github.com/garrytan/gstack/compare/905a8917c62a...a9845eba4c35",
+   "words": 9119
+  },
+  "repo:https://github.com/mattpocock/skills@6634aff3416b6cd9cc6ac825ab68349096ff35eb": {
+   "attempts": 1,
+   "file": "items/matt-pocock/2026-12-19-mattpocock-skills-28-commits-to-the-repository-789726.md",
+   "kind": "repo changes",
+   "published": "2026-12-19T08:54:59+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "matt-pocock",
+   "status": "pending",
+   "title": "mattpocock/skills: 28 commits to the repository",
+   "url": "https://github.com/mattpocock/skills/compare/f72828b19631...6634aff3416b",
+   "words": 8842
+  },
+  "repo:https://github.com/obra/superpowers@522986dabe61efd8bee711a6ffe30df679cf6195": {
+   "attempts": 1,
+   "file": "items/jesse-vincent/2026-12-12-obra-superpowers-1-commit-to-skills-222bb7.md",
+   "kind": "repo changes",
+   "published": "2026-12-12T00:00:15+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "jesse-vincent",
+   "status": "pending",
+   "title": "obra/superpowers: 1 commit to skills/",
+   "url": "https://github.com/obra/superpowers/compare/22f0b463e7a5...522986dabe61",
+   "words": 8913
+  },
+  "repo:https://github.com/openai/codex@0519eb6b04800c9cecbb94c262f9bb3e9b0c9b51": {
+   "attempts": 1,
+   "file": "items/openai-codex/2026-12-20-openai-codex-21-commits-to-codex-rs-skills-src-assets-sample-0dd250.md",
+   "kind": "repo changes",
+   "published": "2026-12-20T06:57:38+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "openai-codex",
+   "status": "pending",
+   "title": "openai/codex: 21 commits to codex-rs/skills/src/assets/samples/, codex-rs/prompts/, codex-rs/core/templates/",
+   "url": "https://github.com/openai/codex/compare/4a7cc49a2350...0519eb6b0480",
+   "words": 6826
+  },
+  "repo:https://github.com/steipete/agent-scripts@ee5f52261134b24267290a093c390674bc7c03ff": {
+   "attempts": 1,
+   "file": "items/steipete/2026-12-12-steipete-agent-scripts-5-commits-to-skills-agents-md-609304.md",
+   "kind": "repo changes",
+   "published": "2026-12-12T20:06:17+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "steipete",
+   "status": "pending",
+   "title": "steipete/agent-scripts: 5 commits to skills/, AGENTS.MD",
+   "url": "https://github.com/steipete/agent-scripts/compare/e060719f310c...ee5f52261134",
+   "words": 8204
+  },
+  "repo:https://github.com/t3dotgg/tstack@b4260d887cf22bd26617cdf86847138577d46414": {
+   "attempts": 1,
+   "file": "items/theo/2026-12-14-t3dotgg-tstack-2-commits-to-skills-45cbb0.md",
+   "kind": "repo changes",
+   "published": "2026-12-14T05:15:07+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "theo",
+   "status": "pending",
+   "title": "t3dotgg/tstack: 2 commits to skills/",
+   "url": "https://github.com/t3dotgg/tstack/compare/1a1d7b076a63...b4260d887cf2",
+   "words": 6846
+  },
+  "repo:https://github.com/vercel-labs/agent-skills@18e8440f8e9eebe072fe1617bf19af957e942a97": {
+   "attempts": 1,
+   "file": "items/vercel-labs/2026-12-11-vercel-labs-agent-skills-1-commit-to-skills-56f5c5.md",
+   "kind": "repo changes",
+   "published": "2026-12-11T12:33:57+00:00",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "vercel-labs",
+   "status": "pending",
+   "title": "vercel-labs/agent-skills: 1 commit to skills/",
+   "url": "https://github.com/vercel-labs/agent-skills/compare/5a37a6329fba...18e8440f8e9e",
+   "words": 7855
   },
   "yt:-QFHIoCo-Ko": {
    "attempts": 1,
@@ -3742,6 +5426,18 @@
    "url": "https://www.youtube.com/watch?v=QMtY2ZVLyUY",
    "words": 11173
   },
+  "yt:T-R3u8RdkbA": {
+   "attempts": 1,
+   "file": "items/matt-shumer/2026-11-18-openai-has-never-released-a-model-this-bad-f3f841.md",
+   "kind": "pinnacle video",
+   "published": "2026-11-18",
+   "seen_at": "2026-12-20T07:55:54+00:00",
+   "source": "matt-shumer",
+   "status": "pending",
+   "title": "OpenAI Has Never Released a Model This Bad",
+   "url": "https://www.youtube.com/watch?v=T-R3u8RdkbA",
+   "words": 3107
+  },
   "yt:TDoXk7o3rxs": {
    "attempts": 1,
    "digested_at": "2026-12-12T16:19:26+00:00",
@@ -4346,6 +6042,60 @@
    "status": "skipped",
    "title": "The Home Repo Pattern",
    "url": "https://www.youtube.com/shorts/zyQxyNQZ8B4"
+  }
+ },
+ "repos": {
+  "https://github.com/EveryInc/compound-engineering-plugin": {
+   "checked_at": "2026-12-20T07:55:54+00:00",
+   "head": "2797c4f322fdd0a11a7f3b1087599fa84442f084"
+  },
+  "https://github.com/Fission-AI/OpenSpec": {
+   "checked_at": "2026-12-20T07:55:54+00:00",
+   "head": "b63cc4fb9a9c57b3685d2189113107eefca8ffcb"
+  },
+  "https://github.com/addyosmani/agent-skills": {
+   "checked_at": "2026-12-20T07:55:54+00:00",
+   "head": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41"
+  },
+  "https://github.com/anthropics/skills": {
+   "checked_at": "2026-12-20T07:55:54+00:00",
+   "head": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+  },
+  "https://github.com/blader/humanizer": {
+   "checked_at": "2026-12-20T07:55:54+00:00",
+   "head": "772ddef05eaca885ea74a24eb3ff56c96a200a3b"
+  },
+  "https://github.com/garrytan/gstack": {
+   "checked_at": "2026-12-20T07:55:54+00:00",
+   "head": "a9845eba4c356beb414f5c0f288c6ba26cf3c6bc"
+  },
+  "https://github.com/mattpocock/skills": {
+   "checked_at": "2026-12-20T07:55:54+00:00",
+   "head": "6634aff3416b6cd9cc6ac825ab68349096ff35eb"
+  },
+  "https://github.com/mitsuhiko/agent-stuff": {
+   "checked_at": "2026-12-20T07:55:54+00:00",
+   "head": "0865c849befd2021490679f96a8dee58c84ac857"
+  },
+  "https://github.com/obra/superpowers": {
+   "checked_at": "2026-12-20T07:55:54+00:00",
+   "head": "522986dabe61efd8bee711a6ffe30df679cf6195"
+  },
+  "https://github.com/openai/codex": {
+   "checked_at": "2026-12-20T07:55:54+00:00",
+   "head": "0519eb6b04800c9cecbb94c262f9bb3e9b0c9b51"
+  },
+  "https://github.com/steipete/agent-scripts": {
+   "checked_at": "2026-12-20T07:55:54+00:00",
+   "head": "ee5f52261134b24267290a093c390674bc7c03ff"
+  },
+  "https://github.com/t3dotgg/tstack": {
+   "checked_at": "2026-12-20T07:55:54+00:00",
+   "head": "b4260d887cf22bd26617cdf86847138577d46414"
+  },
+  "https://github.com/vercel-labs/agent-skills": {
+   "checked_at": "2026-12-20T07:55:54+00:00",
+   "head": "18e8440f8e9eebe072fe1617bf19af957e942a97"
   }
  },
  "version": 1

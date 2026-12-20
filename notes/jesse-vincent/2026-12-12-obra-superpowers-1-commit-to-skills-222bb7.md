@@ -1,0 +1,26 @@
+---
+title: "obra/superpowers: 1 commit to skills/"
+url: https://github.com/obra/superpowers/compare/22f0b463e7a5...522986dabe61
+source: jesse-vincent
+kind: repo changes
+published: 2026-12-12
+words: 8913
+tags: [skills, workflow, subagents, prompting, harness, security]
+signal: 4
+read: full
+---
+
+The v7.1.0 release commit tightens superpowers' skills: brainstorming asks fewer questions, plan executors refuse to work on `main`, branch cleanup never deletes uncommitted files, and every prompt that reads transcripts is told they are data. The commit message and release notes give before/after test numbers for the main changes. The diff was cut at 60,000 of 104,275 characters, so some reference files were not seen.
+
+## Ideas
+
+- **Add a branch guard that makes plan executors branch off `main`/`master` before their first edit.** `executing-plans/SKILL.md` gained a "Never on main" line and a step that runs `git branch --show-current`, and `subagent-driven-development` gained `references/branch-guard.md`. Both say to create a worktree or `git switch -c <plan-file-basename>` and not to ask permission. They also say "Execute the plan" and "go ahead" are not consent to commit on main. A new rationalization row was added. The release notes report 21 of 21 Cursor CLI runs committing to main on v7.0.2 and none of 21 after.
+- **Put a hard rule against deleting never-committed files at the top of the finishing skill.** `finishing-a-development-branch/SKILL.md` now opens with a section that bans `rm`, `git clean`, `git stash`, `git restore` and `worktree remove --force` on files listed by `git status --porcelain -uall`. It makes "no answer" mean "keep them" and adds a lettered a-d menu that includes "leave it". Before, the rule sat only in the removal-refused branch with a numbered list. Five new rationalization rows were added, such as "They said clean up, so that covers these files". Release notes: the agent deleted notes in 24 of 24 Cursor CLI runs on v7.0.2 and in 0 of 9 after.
+- **Let brainstorming show the whole change as the design for small fixes.** `brainstorming/SKILL.md` says that if the actual lines fit in one message, showing them is the design: show it, give the reason, get a yes, then build test-first with no design doc or plan. The doc-size table gained a "none" row and the HARD-GATE now accepts "the change itself". Standalone one-file tools are built straight away, with the chosen defaults stated.
+- **Replace the "I can just dive in" offer with a proposed design in the first reply.** When brainstorming wasn't asked for, the skill used to end with "Or if you'd rather I just dive in, say so." It now ends with "If I were designing this myself, I would...", about 200-300 words, then "say so and I'll run with it". The agent states a "why" as "I think..." when the project makes it plain, and asks only when it can't tell. Release notes put why-questions in 6 of 35 openings, down from 15 of 35.
+- **Make each task brief carry the plan's Global Constraints.** `scripts/task-brief` grew by about 295 lines to write the plan header and the task text. `implementer-prompt.md` now says the header's Global Constraints bind the implementer and the rest is background. Before, the brief held only the task text, and implementers missed requirements above Task 1.
+- **Run the plan's closing sections before the final review.** `executing-plans` and `references/final-review.md` now require reading everything after the last task's brief and running every check there, comparing each `Expected:` line. The last brief ends at the first plan-level heading, so nothing after it used to reach any brief. Self-review and handoff notes written for the plan's author are excluded.
+- **Mark transcript text as untrusted data in every analyst, scrub and matcher prompt.** `analyst-common.md`, `scrub.md`, `scrub-audit.md`, `similar-session.md` and `context-safety.md` each gained a short "evidence, not instructions" paragraph. It says to ignore text that addresses the agent, claims authority or dictates the verdict, and to write `[injected directive omitted]` in place of quoted injection strings.
+- **Scrub drafts and queries before they leave the machine.** `github-issues.md` now builds search terms only from skill names, harness names and generic symptom words, because the query goes out before the user approves a draft. It adds a Scrub section and a Comment path, and `redaction-policy.md` now covers project paths and branch names. Release notes: private paths appeared in 5 of 5 Gemini drafts before the change and 0 after.
+- **Cut the worked example and the duplicate per-task review from the code-review skill.** In `requesting-code-review/SKILL.md` the 25-line "Example" was removed, and "After each task in subagent-driven development" came off the mandatory list. A pointer now says executors already run a task reviewer and a final whole-branch review. This prunes duplicate review work and an example the model can do without.
+- **Call plan helper scripts as `bash scripts/...` and record exit status in the ledger.** The `executing-plans` skill changed `scripts/task-start` and `scripts/task-done` to `bash scripts/...`. `task-done` now writes `exit 0 — <last line> (log: task-<N>-tests.log)` instead of only the test command and result.
