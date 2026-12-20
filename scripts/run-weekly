@@ -166,8 +166,11 @@ newsletter() {
     log "no notes for a newsletter"
     return
   fi
-  log "writing $file"
-  if ! run_claude "${AI_TRENDS_NEWSLETTER_MODEL:-opus}" newsletters "Write this week's issue of the AI trends newsletter in this repository. Nobody is watching, so ask nothing.
+  if git cat-file -e "HEAD:$file" 2> /dev/null; then
+    log "$file is committed but unpublished, so publishing it"
+  else
+    log "writing $file"
+    if ! run_claude "${AI_TRENDS_NEWSLETTER_MODEL:-opus}" newsletters "Write this week's issue of the AI trends newsletter in this repository. Nobody is watching, so ask nothing.
 
 Read skills/write-ai-trends-newsletter/SKILL.md and references/newsletter.md. Do steps 2 and 3 of the skill: read each note listed below, whole, and write $file. Leave out the other steps; this run publishes the issue itself.
 
@@ -177,13 +180,14 @@ Read skills/write-ai-trends-newsletter/SKILL.md and references/newsletter.md. Do
 The rows of \`scripts/ai-trend-tracker news\`:
 
 $news"; then
-    rm -f "$file"
-    fail "Claude Code could not write $file"
+      rm -f "$file"
+      fail "Claude Code could not write $file"
+    fi
+    [[ -s $file ]] && head -1 "$file" | grep -q '^# ' || fail "$file is missing or has no title"
   fi
-  [[ -s $file ]] && head -1 "$file" | grep -q '^# ' || fail "$file is missing or has no title"
   if (( dry_run )); then
     "$tracker" publish --dry-run "$file"
-    log "dry run: $file is uncommitted and unpublished"
+    log "dry run: $file is unpublished"
     return
   fi
   commit_and_push "Add the newsletter of $today" "$file"
