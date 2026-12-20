@@ -60,6 +60,7 @@ the diff, cut at 60,000 characters, limited to the feed's "paths" when it lists 
 30 days, and later ones read from the commit the last fetch saw. A channel feed holds only
 the latest 15 videos, so when they do not reach back to the window's start, yt-dlp lists
 the channel's older videos, with approximate dates, unless the feed sets "backlog": false.
+When a channel feed fails, yt-dlp reads the channel's videos in the window instead.
 A feed's "keywords" names the keyword groups that its titles and openings must match, all
 of them by default; "filter": false keeps every entry. "exclude", a regular expression,
 skips each entry whose title it matches, whatever its keywords. "page": false keeps a
@@ -537,6 +538,36 @@ def channel_backlog(feed: dict, since: datetime) -> list[dict]:
     return entries
 
 
+def channel_listing(feed: dict, since: datetime) -> list[dict] | None:
+    """A channel's videos in the window from yt-dlp, for when its feed fails, as YouTube's
+    feeds sometimes do for hours; None when yt-dlp is missing or the feed names no channel.
+    It reads each video, unlike the backlog, because a video the keyword filter skips for
+    lack of its description stays skipped once the feed is back."""
+    channel = dict(parse_qsl(urlsplit(feed["url"]).query)).get("channel_id", "")
+    if not shutil.which("yt-dlp") or not channel:
+        return None
+    command = ["yt-dlp", "--force-ipv4", "--skip-download", "--ignore-errors",
+               "--break-match-filters", f"timestamp >=? {int(since.timestamp())}", "--playlist-end", "50",
+               "--no-warnings", "--print", "%(id)s\t%(timestamp)s\t%(title)j\t%(description)j",
+               f"https://www.youtube.com/channel/{channel}/videos"]
+    try:
+        result = subprocess.run(command, capture_output=True, text=True, timeout=600)
+    except subprocess.TimeoutExpired:
+        raise FetchError("yt-dlp timed out reading the channel") from None
+    entries = []
+    for line in result.stdout.splitlines():
+        fields = line.split("\t")
+        if len(fields) != 4 or not VIDEO_ID.fullmatch(fields[0]):
+            continue
+        video, stamp, title, description = (json.loads(f) if f.startswith('"') else f for f in fields)
+        published = datetime.fromtimestamp(int(stamp), timezone.utc) if stamp.isdigit() else None
+        entries.append({"title": clean_title(title), "url": f"https://www.youtube.com/watch?v={video}", "id": "",
+                        "video": video, "published": published, "content": "" if description == "NA" else description})
+    if not entries and result.returncode:
+        raise FetchError(f"yt-dlp: {last_line(result.stderr) or 'could not read the channel'}")
+    return entries
+
+
 # Git repositories
 
 
@@ -787,14 +818,22 @@ def poll(registry: dict, source: dict, state: dict, since: datetime) -> tuple[Co
         if kind == "repo":
             poll_repo(source, feed, state, since, counts, notes)
             continue
+        listed = False
         try:
             entries = link_entries(feed, since) if kind == "links" else parse_feed(http_get(feed["url"]), feed["url"])
         except FetchError as error:
-            counts["feed errors"] += 1
-            notes.append(f"feed {feed['url']}: {error}")
-            continue
+            try:
+                entries = channel_listing(feed, since) if kind == "youtube" else None
+            except FetchError as listing:
+                error, entries = f"{error}; {listing}", None
+            if entries is None:
+                counts["feed errors"] += 1
+                notes.append(f"feed {feed['url']}: {error}")
+                continue
+            listed = True
+            notes.append(f"feed {feed['url']}: {error}; yt-dlp read the channel instead")
         counts["feeds read"] += 1
-        if (kind == "youtube" and feed.get("backlog", True)
+        if (kind == "youtube" and not listed and feed.get("backlog", True)
                 and not any(e["published"] and e["published"] < since for e in entries)):
             known = {e["video"] for e in entries}
             try:
