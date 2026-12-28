@@ -24,6 +24,18 @@
    "url": "https://addyo.substack.com/p/agentic-verification",
    "words": 2294
   },
+  "https://addyo.substack.com/p/how-to-hand-claude-code-bigger-work": {
+   "attempts": 1,
+   "file": "items/addy-osmani/2026-12-27-how-to-hand-claude-code-bigger-work-954fa2.md",
+   "kind": "post",
+   "published": "2026-12-27T15:30:48+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "addy-osmani",
+   "status": "pending",
+   "title": "How to hand Claude Code bigger work",
+   "url": "https://addyo.substack.com/p/how-to-hand-claude-code-bigger-work",
+   "words": 4053
+  },
   "https://addyo.substack.com/p/testing-for-coding-agents": {
    "attempts": 1,
    "file": "items/addy-osmani/2026-12-20-testing-for-coding-agents-fea5c6.md",
@@ -48,6 +60,17 @@
    "title": "The Code Nobody Reads",
    "url": "https://addyo.substack.com/p/the-code-nobody-reads",
    "words": 4134
+  },
+  "https://alexop.dev/posts/2026-year-in-review/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-27T11:54:00+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "alexop",
+   "status": "skipped",
+   "title": "2026: I Reached My Biggest Goal and Then Felt Empty",
+   "url": "https://alexop.dev/posts/2026-year-in-review/"
   },
   "https://alexop.dev/posts/ai-explainer-video-with-my-cloned-voice/": {
    "attempts": 1,
@@ -308,6 +331,17 @@
    "title": "The death of the software developer",
    "url": "https://alexop.dev/posts/the-death-of-the-software-developer/",
    "words": 205
+  },
+  "https://alexop.dev/posts/the-future-of-frontends/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-23T20:30:00+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "alexop",
+   "status": "skipped",
+   "title": "The future of frontend will be malleable software",
+   "url": "https://alexop.dev/posts/the-future-of-frontends/"
   },
   "https://alexop.dev/posts/type-safe-url-state-vue-router-param-parsers/": {
    "attempts": 1,
@@ -826,6 +860,18 @@
    "url": "https://blog.exe.dev/agent-over-your-shoulder",
    "words": 266
   },
+  "https://blog.exe.dev/async-tools": {
+   "attempts": 1,
+   "file": "items/crawshaw/2026-12-21-how-shelley-handles-asynchronous-tool-calls-862288.md",
+   "kind": "post",
+   "published": "2026-12-21T16:00:00+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "crawshaw",
+   "status": "pending",
+   "title": "How Shelley Handles Asynchronous Tool Calls",
+   "url": "https://blog.exe.dev/async-tools",
+   "words": 682
+  },
   "https://blog.exe.dev/autopilot-migrations": {
    "attempts": 1,
    "digested_at": "2026-12-12T16:19:26+00:00",
@@ -1239,6 +1285,17 @@
    "url": "https://blog.exe.dev/turning-habits-into-skills",
    "words": 431
   },
+  "https://blog.exe.dev/userspace-ext4": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-22T16:00:00+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "crawshaw",
+   "status": "skipped",
+   "title": "Building ext4 in Userspace",
+   "url": "https://blog.exe.dev/userspace-ext4"
+  },
   "https://blog.exe.dev/what-s-going-on-with-the-air-quality-in-san-francisco": {
    "attempts": 1,
    "digested_at": "2026-12-12T16:19:26+00:00",
@@ -1362,6 +1419,28 @@
    "title": "Some weekend thoughts on Rust for agents, agentic Rust forks and new agent…",
    "url": "https://bsky.app/profile/mitsuhiko.at/post/3n4kug5haos2a",
    "words": 16
+  },
+  "https://bsky.app/profile/mitsuhiko.at/post/3n5linbih6k26": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-26T16:08:00+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "armin-ronacher",
+   "status": "skipped",
+   "title": "I’m largely inactive on this platform. If you are interested in my content…",
+   "url": "https://bsky.app/profile/mitsuhiko.at/post/3n5linbih6k26"
+  },
+  "https://bsky.app/profile/mitsuhiko.at/post/3n5ni3zlyoc2a": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-27T11:04:00+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "armin-ronacher",
+   "status": "skipped",
+   "title": "Looking back I was wrong about model capabilities this year. I thought we have…",
+   "url": "https://bsky.app/profile/mitsuhiko.at/post/3n5ni3zlyoc2a"
   },
   "https://copyconstruct.medium.com/how-to-effectively-debug-when-you-no-longer-understand-the-code-bd3dcb2c5f7b?source=rss-87c8c84f24b1------2": {
    "attempts": 1,
@@ -1528,6 +1607,17 @@
    "title": "an application in lisp you grow by talking to it",
    "url": "https://ghuntley.com/lisp/"
   },
+  "https://ghuntley.com/mirrors/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2025-06-04T14:31:38+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "ghuntley",
+   "status": "skipped",
+   "title": "LLMs are mirrors of operator skill",
+   "url": "https://ghuntley.com/mirrors/"
+  },
   "https://ghuntley.com/nix/": {
    "attempts": 1,
    "digested_at": "2026-12-12T16:19:26+00:00",
@@ -1541,6 +1631,17 @@
    "url": "https://ghuntley.com/nix/",
    "words": 2223
   },
+  "https://ghuntley.com/overton/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2025-05-28T20:16:31+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "ghuntley",
+   "status": "skipped",
+   "title": "from Luddites to AI: the Overton Window of disruption",
+   "url": "https://ghuntley.com/overton/"
+  },
   "https://ghuntley.com/patch/": {
    "attempts": 1,
    "digested_at": "2026-12-12T16:19:26+00:00",
@@ -1553,6 +1654,17 @@
    "title": "patch the planet",
    "url": "https://ghuntley.com/patch/",
    "words": 543
+  },
+  "https://ghuntley.com/play/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2025-06-04T09:33:28+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "ghuntley",
+   "status": "skipped",
+   "title": "deliberate intentional practice",
+   "url": "https://ghuntley.com/play/"
   },
   "https://ghuntley.com/ralph/": {
    "attempts": 1,
@@ -1671,6 +1783,17 @@
    "url": "https://ghuntley.com/unikernels/",
    "words": 1083
   },
+  "https://ghuntley.com/vt100/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2025-06-26T00:45:42+00:00",
+   "reason": "older than the window",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "ghuntley",
+   "status": "skipped",
+   "title": "AI coding tools are perhaps our new terminal emulators",
+   "url": "https://ghuntley.com/vt100/"
+  },
   "https://github.com/addyosmani/agent-skills/releases/tag/0.6.20": {
    "attempts": 1,
    "file": "items/addy-osmani/2026-12-19-agent-skills-0-6-20-04b805.md",
@@ -1683,6 +1806,18 @@
    "title": "Agent Skills 0.6.20",
    "url": "https://github.com/addyosmani/agent-skills/releases/tag/0.6.20",
    "words": 435
+  },
+  "https://github.com/addyosmani/agent-skills/releases/tag/0.6.21": {
+   "attempts": 1,
+   "file": "items/addy-osmani/2026-12-22-agent-skills-0-6-21-dea720.md",
+   "kind": "post",
+   "published": "2026-12-22T22:03:10+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "addy-osmani",
+   "status": "pending",
+   "title": "Agent Skills 0.6.21",
+   "url": "https://github.com/addyosmani/agent-skills/releases/tag/0.6.21",
+   "words": 366
   },
   "https://github.com/blader/humanizer/releases/tag/v4.1.0": {
    "attempts": 1,
@@ -1736,6 +1871,18 @@
    "url": "https://github.com/blader/humanizer/releases/tag/v5.0.2",
    "words": 37
   },
+  "https://github.com/earendil-works/pi/releases/tag/pi-roam-pre-reset": {
+   "attempts": 1,
+   "file": "items/mario-zechner/2026-12-21-pi-roam-pre-reset-f99e6e.md",
+   "kind": "post",
+   "published": "2026-12-21T12:02:24+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "mario-zechner",
+   "status": "pending",
+   "title": "pi-roam-pre-reset",
+   "url": "https://github.com/earendil-works/pi/releases/tag/pi-roam-pre-reset",
+   "words": 124
+  },
   "https://github.com/earendil-works/pi/releases/tag/v1.10.0": {
    "attempts": 1,
    "file": "items/mario-zechner/2026-12-11-v1-10-0-dfb0a2.md",
@@ -1748,6 +1895,30 @@
    "title": "v1.10.0",
    "url": "https://github.com/earendil-works/pi/releases/tag/v1.10.0",
    "words": 741
+  },
+  "https://github.com/earendil-works/pi/releases/tag/v1.11.0": {
+   "attempts": 1,
+   "file": "items/mario-zechner/2026-12-21-v1-11-0-356507.md",
+   "kind": "post",
+   "published": "2026-12-21T22:24:09+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "mario-zechner",
+   "status": "pending",
+   "title": "v1.11.0",
+   "url": "https://github.com/earendil-works/pi/releases/tag/v1.11.0",
+   "words": 2118
+  },
+  "https://github.com/earendil-works/pi/releases/tag/v1.12.0": {
+   "attempts": 1,
+   "file": "items/mario-zechner/2026-12-25-v1-12-0-49d3b0.md",
+   "kind": "post",
+   "published": "2026-12-25T18:51:28+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "mario-zechner",
+   "status": "pending",
+   "title": "v1.12.0",
+   "url": "https://github.com/earendil-works/pi/releases/tag/v1.12.0",
+   "words": 180
   },
   "https://github.com/earendil-works/pi/releases/tag/v1.9.0": {
    "attempts": 1,
@@ -1787,6 +1958,18 @@
    "title": "v0.20.0",
    "url": "https://github.com/mattpocock/sandcastle/releases/tag/v0.20.0",
    "words": 2353
+  },
+  "https://github.com/mattpocock/sandcastle/releases/tag/v0.21.0": {
+   "attempts": 1,
+   "file": "items/matt-pocock/2026-12-28-v0-21-0-8bd4e1.md",
+   "kind": "post",
+   "published": "2026-12-28T07:17:27+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "matt-pocock",
+   "status": "pending",
+   "title": "v0.21.0",
+   "url": "https://github.com/mattpocock/sandcastle/releases/tag/v0.21.0",
+   "words": 977
   },
   "https://github.com/mattpocock/skills": {
    "attempts": 1,
@@ -2159,6 +2342,42 @@
    "title": "Why Don't My Agents Break Containment?",
    "url": "https://harper.blog/2026/09/22/break-away/",
    "words": 1314
+  },
+  "https://hugobowne.substack.com/p/attention-surfaces-not-decision-inboxes": {
+   "attempts": 1,
+   "file": "items/hugo-bowne-anderson/2026-12-24-attention-surfaces-not-decision-inboxes-agentic-ux-beyond-ch-6fafcc.md",
+   "kind": "post",
+   "published": "2026-12-24T04:02:53+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "hugo-bowne-anderson",
+   "status": "pending",
+   "title": "Attention Surfaces, Not Decision Inboxes: Agentic UX Beyond Chat",
+   "url": "https://hugobowne.substack.com/p/attention-surfaces-not-decision-inboxes",
+   "words": 1312
+  },
+  "https://hugobowne.substack.com/p/the-industrial-benchmark-complex": {
+   "attempts": 1,
+   "file": "items/hugo-bowne-anderson/2026-12-22-the-industrial-benchmark-complex-and-data-science-for-ai-b711fc.md",
+   "kind": "post",
+   "published": "2026-12-22T08:58:27+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "hugo-bowne-anderson",
+   "status": "pending",
+   "title": "The Industrial Benchmark Complex and Data Science for AI",
+   "url": "https://hugobowne.substack.com/p/the-industrial-benchmark-complex",
+   "words": 873
+  },
+  "https://hugobowne.substack.com/p/the-state-of-ai-in-2026-what-mattered": {
+   "attempts": 1,
+   "file": "items/hugo-bowne-anderson/2026-12-27-the-state-of-ai-in-2026-what-mattered-most-and-what-it-means-82dfde.md",
+   "kind": "post",
+   "published": "2026-12-27T02:29:01+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "hugo-bowne-anderson",
+   "status": "pending",
+   "title": "The State of AI in 2026: What Mattered Most and What It Means for 2027",
+   "url": "https://hugobowne.substack.com/p/the-state-of-ai-in-2026-what-mattered",
+   "words": 5296
   },
   "https://hugobowne.substack.com/p/verification-driven-development-how": {
    "attempts": 1,
@@ -2641,6 +2860,117 @@
    "title": "🔥 Never really took the time to make a proper…",
    "url": "https://justin.searls.co/takes/2026-12-20-17h23m52s/"
   },
+  "https://justin.searls.co/takes/2026-12-21-10h14m15s/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-21T15:14:15+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "justin-searls",
+   "status": "skipped",
+   "title": "🔥 Don't forget to read the entire sample LinkedIn…",
+   "url": "https://justin.searls.co/takes/2026-12-21-10h14m15s/"
+  },
+  "https://justin.searls.co/takes/2026-12-23-09h34m25s/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-23T14:34:25+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "justin-searls",
+   "status": "skipped",
+   "title": "🔥 Pro-tip: Passwords in macOS 27.3 finally lets…",
+   "url": "https://justin.searls.co/takes/2026-12-23-09h34m25s/"
+  },
+  "https://justin.searls.co/takes/2026-12-24-19h24m40s/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-25T00:24:40+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "justin-searls",
+   "status": "skipped",
+   "title": "🔥 Least favorite thing about iPhone Duo is how…",
+   "url": "https://justin.searls.co/takes/2026-12-24-19h24m40s/"
+  },
+  "https://justin.searls.co/takes/2026-12-25-15h11m50s/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-25T20:11:50+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "justin-searls",
+   "status": "skipped",
+   "title": "🔥 My brother Jeremy made me a Detroit-themed SNES…",
+   "url": "https://justin.searls.co/takes/2026-12-25-15h11m50s/"
+  },
+  "https://justin.searls.co/takes/2026-12-25-15h50m22s/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-25T20:50:22+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "justin-searls",
+   "status": "skipped",
+   "title": "🔥 For those asking if Super Searls Bros. is…",
+   "url": "https://justin.searls.co/takes/2026-12-25-15h50m22s/"
+  },
+  "https://justin.searls.co/takes/2026-12-25-23h36m21s/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-26T04:36:21+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "justin-searls",
+   "status": "skipped",
+   "title": "🔥 Want to play Super Searls Bros for yourself?…",
+   "url": "https://justin.searls.co/takes/2026-12-25-23h36m21s/"
+  },
+  "https://justin.searls.co/takes/2026-12-26-10h06m14s/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-26T15:06:14+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "justin-searls",
+   "status": "skipped",
+   "title": "🔥 btw the emulator on my site at /tv supports VR…",
+   "url": "https://justin.searls.co/takes/2026-12-26-10h06m14s/"
+  },
+  "https://justin.searls.co/takes/2026-12-26-20h08m10s/": {
+   "attempts": 1,
+   "file": "items/justin-searls/2026-12-27-the-new-harry-potter-is-an-excellent-use-of-ai-5346f3.md",
+   "kind": "post",
+   "published": "2026-12-27T01:08:10+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "justin-searls",
+   "status": "pending",
+   "title": "🔥 The new Harry Potter is an excellent use of AI.…",
+   "url": "https://justin.searls.co/takes/2026-12-26-20h08m10s/",
+   "words": 155
+  },
+  "https://justin.searls.co/takes/2026-12-26-23h43m45s/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-27T04:43:45+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "justin-searls",
+   "status": "skipped",
+   "title": "🔥 Seen any good slop lately?",
+   "url": "https://justin.searls.co/takes/2026-12-26-23h43m45s/"
+  },
+  "https://justin.searls.co/takes/2026-12-27-11h00m57s/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-27T16:00:57+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "justin-searls",
+   "status": "skipped",
+   "title": "🔥 My home page's /tv room now supports free P2P…",
+   "url": "https://justin.searls.co/takes/2026-12-27-11h00m57s/"
+  },
   "https://lucumr.pocoo.org/2025/11/21/agents-are-hard/": {
    "attempts": 1,
    "digested_at": "2026-12-12T16:19:26+00:00",
@@ -2755,6 +3085,18 @@
    "title": "A Language For Nobody",
    "url": "https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/",
    "words": 1426
+  },
+  "https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/": {
+   "attempts": 1,
+   "file": "items/armin-ronacher/2026-12-27-endings-and-beginnings-b14445.md",
+   "kind": "post",
+   "published": "2026-12-27T00:00:00+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "armin-ronacher",
+   "status": "pending",
+   "title": "Endings and Beginnings",
+   "url": "https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/",
+   "words": 2466
   },
   "https://lucumr.pocoo.org/2026/6/23/the-coming-loop/": {
    "attempts": 1,
@@ -3282,6 +3624,18 @@
    "title": "A Terminal Protocol for Program Status (OSC 7501)",
    "url": "https://mitchellh.com/writing/program-status-osc7501"
   },
+  "https://newsletter.kentbeck.com/p/genie-session-recap-using-googles": {
+   "attempts": 1,
+   "file": "items/kent-beck/2026-12-22-genie-session-recap-using-google-s-antigravity-to-search-for-91c832.md",
+   "kind": "post",
+   "published": "2026-12-22T02:47:32+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "kent-beck",
+   "status": "pending",
+   "title": "Genie Session Recap: Using Google’s Antigravity to Search for Beauty",
+   "url": "https://newsletter.kentbeck.com/p/genie-session-recap-using-googles",
+   "words": 533
+  },
   "https://newsletter.kentbeck.com/p/human-need-beauty": {
    "attempts": 1,
    "kind": "post",
@@ -3316,6 +3670,17 @@
    "title": "Human Need: Mastery",
    "url": "https://newsletter.kentbeck.com/p/human-need-mastery",
    "words": 483
+  },
+  "https://newsletter.kentbeck.com/p/human-need-significance": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-22T14:22:28+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "kent-beck",
+   "status": "skipped",
+   "title": "Human Need: Significance",
+   "url": "https://newsletter.kentbeck.com/p/human-need-significance"
   },
   "https://newsletter.kentbeck.com/p/human-needs-genie-needs": {
    "attempts": 1,
@@ -3391,6 +3756,18 @@
    "url": "https://newsletter.pragmaticengineer.com/p/building-ai-agents-with-angie-jones",
    "words": 1655
   },
+  "https://newsletter.pragmaticengineer.com/p/essay-challenge-part-2": {
+   "attempts": 1,
+   "file": "items/gergely-orosz/2026-12-22-the-pragmatic-engineer-essay-challenge-category-winners-and-06640b.md",
+   "kind": "post",
+   "published": "2026-12-22T15:35:03+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "gergely-orosz",
+   "status": "pending",
+   "title": "The Pragmatic Engineer essay challenge: category winners and essays worth reading (Part 2)",
+   "url": "https://newsletter.pragmaticengineer.com/p/essay-challenge-part-2",
+   "words": 5588
+  },
   "https://newsletter.pragmaticengineer.com/p/exact-deepdive": {
    "attempts": 1,
    "file": "items/gergely-orosz/2026-12-15-one-dev-a-new-language-three-months-the-story-of-exact-2ec4fe.md",
@@ -3403,6 +3780,18 @@
    "title": "One dev, a new language, three months: the story of Exact",
    "url": "https://newsletter.pragmaticengineer.com/p/exact-deepdive",
    "words": 3318
+  },
+  "https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-in-2026": {
+   "attempts": 1,
+   "file": "items/gergely-orosz/2026-12-23-the-pragmatic-engineer-in-2026-f825cd.md",
+   "kind": "post",
+   "published": "2026-12-23T13:02:41+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "gergely-orosz",
+   "status": "pending",
+   "title": "The Pragmatic Engineer in 2026",
+   "url": "https://newsletter.pragmaticengineer.com/p/the-pragmatic-engineer-in-2026",
+   "words": 2984
   },
   "https://newsletter.pragmaticengineer.com/p/the-pulse-anthropic-and-microsoft": {
    "attempts": 1,
@@ -3635,6 +4024,42 @@
    "title": "Quoting Maciej Cegłowski",
    "url": "https://simonwillison.net/2026/Dec/19/maciej-ceglowski/",
    "words": 103
+  },
+  "https://simonwillison.net/2026/Dec/23/boris-cherny/": {
+   "attempts": 1,
+   "file": "items/simon-willison/2026-12-23-quoting-boris-cherny-1fee6f.md",
+   "kind": "post",
+   "published": "2026-12-23T10:29:47+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "simon-willison",
+   "status": "pending",
+   "title": "Quoting Boris Cherny",
+   "url": "https://simonwillison.net/2026/Dec/23/boris-cherny/",
+   "words": 124
+  },
+  "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/": {
+   "attempts": 1,
+   "file": "items/simon-willison/2026-12-27-endings-and-beginnings-c131aa.md",
+   "kind": "post",
+   "published": "2026-12-27T11:54:04+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "simon-willison",
+   "status": "pending",
+   "title": "Endings and Beginnings",
+   "url": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
+   "words": 282
+  },
+  "https://simonwillison.net/2026/Dec/27/hn-51072289/": {
+   "attempts": 1,
+   "file": "items/simon-willison/2026-12-27-you-can-t-force-people-to-fix-things-an-interview-with-colin-1f4213.md",
+   "kind": "post",
+   "published": "2026-12-27T10:05:56+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "simon-willison",
+   "status": "pending",
+   "title": "You Can't Force People to Fix Things: An Interview with Colin Percival",
+   "url": "https://simonwillison.net/2026/Dec/27/hn-51072289/",
+   "words": 123
   },
   "https://simonwillison.net/2026/Dec/8/earshot/": {
    "attempts": 1,
@@ -4187,6 +4612,181 @@
    "title": "Using Parseable with Datasette for OpenTelemetry traces",
    "url": "https://til.simonwillison.net/datasette/datasette-parseable-opentelemetry"
   },
+  "https://www.aihero.dev/5-agent-skills-i-use-every-day": {
+   "attempts": 1,
+   "file": "items/matt-pocock/2026-12-21-5-agent-skills-i-use-every-day-056774.md",
+   "kind": "post",
+   "published": "2026-12-21T16:08:39+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "matt-pocock",
+   "status": "pending",
+   "title": "5 Agent Skills I Use Every Day",
+   "url": "https://www.aihero.dev/5-agent-skills-i-use-every-day",
+   "words": 1283
+  },
+  "https://www.aihero.dev/creating-the-perfect-claude-code-status-line": {
+   "attempts": 1,
+   "file": "items/matt-pocock/2026-12-21-creating-the-perfect-claude-code-status-line-e04f7d.md",
+   "kind": "post",
+   "published": "2026-12-21T16:08:39+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "matt-pocock",
+   "status": "pending",
+   "title": "Creating The Perfect Claude Code Status Line",
+   "url": "https://www.aihero.dev/creating-the-perfect-claude-code-status-line",
+   "words": 913
+  },
+  "https://www.aihero.dev/getting-started-with-ralph": {
+   "attempts": 1,
+   "file": "items/matt-pocock/2026-12-21-getting-started-with-ralph-7f6ee7.md",
+   "kind": "post",
+   "published": "2026-12-21T16:08:39+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "matt-pocock",
+   "status": "pending",
+   "title": "Getting Started With Ralph",
+   "url": "https://www.aihero.dev/getting-started-with-ralph",
+   "words": 1034
+  },
+  "https://www.aihero.dev/how-to-choose-an-llm": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-21T16:08:39+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "matt-pocock",
+   "status": "skipped",
+   "title": "5 Questions To Ask Before Choosing An LLM",
+   "url": "https://www.aihero.dev/how-to-choose-an-llm"
+  },
+  "https://www.aihero.dev/how-to-improve-your-llm-powered-app": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-21T16:08:39+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "matt-pocock",
+   "status": "skipped",
+   "title": "17 Techniques For Improving Your LLM-Powered App",
+   "url": "https://www.aihero.dev/how-to-improve-your-llm-powered-app"
+  },
+  "https://www.aihero.dev/my-agents-md-file-for-building-plans-you-actually-read": {
+   "attempts": 1,
+   "file": "items/matt-pocock/2026-12-21-my-agents-md-file-for-building-plans-you-actually-read-12a7f9.md",
+   "kind": "post",
+   "published": "2026-12-21T16:08:40+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "matt-pocock",
+   "status": "pending",
+   "title": "My AGENTS.md file for building plans you actually read",
+   "url": "https://www.aihero.dev/my-agents-md-file-for-building-plans-you-actually-read",
+   "words": 463
+  },
+  "https://www.aihero.dev/my-claude-code-cohort-a-teaser": {
+   "attempts": 1,
+   "file": "items/matt-pocock/2026-12-21-my-claude-code-cohort-a-teaser-bd73f8.md",
+   "kind": "post",
+   "published": "2026-12-21T16:08:40+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "matt-pocock",
+   "status": "pending",
+   "title": "My Claude Code Cohort - A Teaser",
+   "url": "https://www.aihero.dev/my-claude-code-cohort-a-teaser",
+   "words": 830
+  },
+  "https://www.aihero.dev/never-run-claude-init": {
+   "attempts": 1,
+   "file": "items/matt-pocock/2026-12-21-never-run-claude-init-4c8085.md",
+   "kind": "post",
+   "published": "2026-12-21T16:08:40+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "matt-pocock",
+   "status": "pending",
+   "title": "Never Run Claude /init",
+   "url": "https://www.aihero.dev/never-run-claude-init",
+   "words": 883
+  },
+  "https://www.aihero.dev/real-world-feature-build-with-claude-code": {
+   "attempts": 1,
+   "file": "items/matt-pocock/2026-12-21-real-world-feature-build-with-claude-code-every-step-explain-2afaa0.md",
+   "kind": "post",
+   "published": "2026-12-21T16:08:40+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "matt-pocock",
+   "status": "pending",
+   "title": "Real-world feature build with Claude Code: every step explained",
+   "url": "https://www.aihero.dev/real-world-feature-build-with-claude-code",
+   "words": 277
+  },
+  "https://www.aihero.dev/skill-test-driven-development-claude-code": {
+   "attempts": 1,
+   "file": "items/matt-pocock/2026-12-21-my-skill-makes-claude-code-great-at-tdd-70281a.md",
+   "kind": "post",
+   "published": "2026-12-21T16:08:41+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "matt-pocock",
+   "status": "pending",
+   "title": "My Skill Makes Claude Code GREAT At TDD",
+   "url": "https://www.aihero.dev/skill-test-driven-development-claude-code",
+   "words": 1085
+  },
+  "https://www.aihero.dev/things-people-get-wrong-with-grill-me-and-grill-with-docs": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-21T16:08:42+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "matt-pocock",
+   "status": "skipped",
+   "title": "9 Things People Get Wrong With /grill-me and /grill-with-docs",
+   "url": "https://www.aihero.dev/things-people-get-wrong-with-grill-me-and-grill-with-docs"
+  },
+  "https://www.aihero.dev/tips-for-ai-coding-with-ralph-wiggum": {
+   "attempts": 1,
+   "file": "items/matt-pocock/2026-12-21-11-tips-for-ai-coding-with-ralph-wiggum-440a70.md",
+   "kind": "post",
+   "published": "2026-12-21T16:08:42+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "matt-pocock",
+   "status": "pending",
+   "title": "11 Tips For AI Coding With Ralph Wiggum",
+   "url": "https://www.aihero.dev/tips-for-ai-coding-with-ralph-wiggum",
+   "words": 3697
+  },
+  "https://www.aihero.dev/tracer-bullets": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-21T16:08:42+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "matt-pocock",
+   "status": "skipped",
+   "title": "Tracer Bullets: Keeping AI Slop Under Control",
+   "url": "https://www.aihero.dev/tracer-bullets"
+  },
+  "https://www.aihero.dev/what-are-evals": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-21T16:08:43+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "matt-pocock",
+   "status": "skipped",
+   "title": "Your App Is Only As Good As Its Evals",
+   "url": "https://www.aihero.dev/what-are-evals"
+  },
+  "https://www.aihero.dev/why-the-anthropic-ralph-plugin-sucks": {
+   "attempts": 1,
+   "file": "items/matt-pocock/2026-12-21-why-the-anthropic-ralph-plugin-sucks-use-a-bash-loop-instead-60344c.md",
+   "kind": "post",
+   "published": "2026-12-21T16:08:43+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "matt-pocock",
+   "status": "pending",
+   "title": "Why the Anthropic Ralph plugin sucks (use a bash loop instead)",
+   "url": "https://www.aihero.dev/why-the-anthropic-ralph-plugin-sucks",
+   "words": 767
+  },
   "https://www.dbreunig.com/2026/10/14/context-inertia.html": {
    "attempts": 1,
    "file": "items/drew-breunig/2026-10-14-context-inertia-when-agents-won-t-let-go-a147f8.md",
@@ -4397,6 +4997,18 @@
    "title": "Commoditizing the Petaflop — with George Hotz of the tiny corp — Latent Space",
    "url": "https://www.latent.space/p/geohot/"
   },
+  "https://www.latent.space/p/goodfire-2/": {
+   "attempts": 1,
+   "file": "items/swyx/2026-12-26-do-ai-models-know-when-they-re-cheating-daniel-balsam-goodfi-e38d19.md",
+   "kind": "post",
+   "published": "2026-12-26T23:44:20+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "swyx",
+   "status": "pending",
+   "title": "Do AI Models Know When They’re Cheating? — Daniel Balsam, Goodfire CTO — Latent Space",
+   "url": "https://www.latent.space/p/goodfire-2/",
+   "words": 628
+  },
   "https://www.latent.space/p/gpt5-codex/": {
    "attempts": 1,
    "kind": "post",
@@ -4407,6 +5019,18 @@
    "status": "skipped",
    "title": "How GPT5 + Codex took over Agentic Coding — ft. Greg Brockman, OpenAI — Latent Space",
    "url": "https://www.latent.space/p/gpt5-codex/"
+  },
+  "https://www.latent.space/p/greptile/": {
+   "attempts": 1,
+   "file": "items/swyx/2026-12-24-the-death-of-human-code-review-greptile-ceo-daksh-gupta-late-10742b.md",
+   "kind": "post",
+   "published": "2026-12-24T19:22:22+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "swyx",
+   "status": "pending",
+   "title": "The Death of Human Code Review? — Greptile CEO Daksh Gupta — Latent Space",
+   "url": "https://www.latent.space/p/greptile/",
+   "words": 431
   },
   "https://www.latent.space/p/harbor/": {
    "attempts": 1,
@@ -4420,6 +5044,18 @@
    "title": "How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest — Latent Space",
    "url": "https://www.latent.space/p/harbor/",
    "words": 490
+  },
+  "https://www.latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator/": {
+   "attempts": 1,
+   "file": "items/swyx/2026-12-21-how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-c-e14ee8.md",
+   "kind": "post",
+   "published": "2026-12-21T19:58:55+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "swyx",
+   "status": "pending",
+   "title": "How Y Combinator Reinvented Itself for AI | Jared Friedman, Y Combinator — Latent Space",
+   "url": "https://www.latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator/",
+   "words": 16688
   },
   "https://www.latent.space/p/how_anthropic_ships_the_1_llm_in_the_world_safely_separating_the_brain_from_the_hands/": {
    "attempts": 1,
@@ -4588,6 +5224,18 @@
    "title": "Scaling Test Time Compute to Multi-Agent Civilizations: Noam Brown — Latent Space",
    "url": "https://www.latent.space/p/noam-brown/"
   },
+  "https://www.latent.space/p/openai-agentic-modes/": {
+   "attempts": 1,
+   "file": "items/swyx/2026-12-23-openai-best-practices-for-persistent-mode-skydive-and-dots-l-d4bafb.md",
+   "kind": "post",
+   "published": "2026-12-23T15:00:00+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "swyx",
+   "status": "pending",
+   "title": "OpenAI Best Practices for Persistent Mode, Skydive and Dots — Latent Space",
+   "url": "https://www.latent.space/p/openai-agentic-modes/",
+   "words": 1531
+  },
   "https://www.latent.space/p/pmarca/": {
    "attempts": 1,
    "kind": "post",
@@ -4672,6 +5320,18 @@
    "title": "Why LLMs May Get the Scientific Method Before They Get Biology — Sri Kosuri, Octant — Latent Space",
    "url": "https://www.latent.space/p/why_llms_may_get_the_scientific_method_before_they_get_biology_sri_kosuri_octant/"
   },
+  "https://www.latent.space/p/yc-ai/": {
+   "attempts": 1,
+   "file": "items/swyx/2026-12-21-how-y-combinator-reinvented-itself-for-ai-jared-friedman-for-cb97b6.md",
+   "kind": "post",
+   "published": "2026-12-21T16:00:00+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "swyx",
+   "status": "pending",
+   "title": "How Y Combinator Reinvented Itself for AI — Jared Friedman | Forward Deployed — Latent Space",
+   "url": "https://www.latent.space/p/yc-ai/",
+   "words": 218
+  },
   "https://www.latent.space/p/your_brain_is_not_ram_your_personality_is_in_the_wetware_viren_jain_google_research/": {
    "attempts": 1,
    "kind": "post",
@@ -4720,6 +5380,30 @@
    "url": "https://github.com/EveryInc/compound-engineering-plugin/compare/fc5b828b43fb...2797c4f322fd",
    "words": 9920
   },
+  "repo:https://github.com/EveryInc/compound-engineering-plugin@968d5ad445a5f8d4844f3174a0834606cf334373": {
+   "attempts": 1,
+   "file": "items/compound-engineering/2026-12-28-everyinc-compound-engineering-plugin-51-commits-to-skills-ag-42219b.md",
+   "kind": "repo changes",
+   "published": "2026-12-28T06:59:55+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "compound-engineering",
+   "status": "pending",
+   "title": "EveryInc/compound-engineering-plugin: 51 commits to skills/, .agents/skills/, docs/solutions/skill-design/",
+   "url": "https://github.com/EveryInc/compound-engineering-plugin/compare/0f34f50bb635...968d5ad445a5",
+   "words": 10506
+  },
+  "repo:https://github.com/Fission-AI/OpenSpec@a3a5b0425e0499d126e8bd320d6cbca0e59a645b": {
+   "attempts": 1,
+   "file": "items/openspec/2026-12-28-fission-ai-openspec-6-commits-to-skills-agents-skills-b42fdd.md",
+   "kind": "repo changes",
+   "published": "2026-12-28T06:09:44+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "openspec",
+   "status": "pending",
+   "title": "Fission-AI/OpenSpec: 6 commits to skills/, .agents/skills/",
+   "url": "https://github.com/Fission-AI/OpenSpec/compare/b63cc4fb9a9c...a3a5b0425e04",
+   "words": 9114
+  },
   "repo:https://github.com/Fission-AI/OpenSpec@b63cc4fb9a9c57b3685d2189113107eefca8ffcb": {
    "attempts": 1,
    "file": "items/openspec/2026-12-19-fission-ai-openspec-5-commits-to-skills-agents-skills-224fcf.md",
@@ -4746,6 +5430,30 @@
    "url": "https://github.com/addyosmani/agent-skills/compare/57d90c8b288b...6d9652ef3c1d",
    "words": 2872
   },
+  "repo:https://github.com/addyosmani/agent-skills@702dac3bb2282d8c88c003acb15070e21331cd08": {
+   "attempts": 1,
+   "file": "items/addy-osmani/2026-12-22-addyosmani-agent-skills-8-commits-to-skills-agents-claude-6b6ee8.md",
+   "kind": "repo changes",
+   "published": "2026-12-22T22:03:08+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "addy-osmani",
+   "status": "pending",
+   "title": "addyosmani/agent-skills: 8 commits to skills/, agents/, .claude/",
+   "url": "https://github.com/addyosmani/agent-skills/compare/6d9652ef3c1d...702dac3bb228",
+   "words": 1542
+  },
+  "repo:https://github.com/anthropics/skills@719bc4d770751e89b8937629f83a2f87bcdef070": {
+   "attempts": 1,
+   "file": "items/anthropic-skills/2026-12-22-anthropics-skills-1-commit-to-skills-a1f11e.md",
+   "kind": "repo changes",
+   "published": "2026-12-22T19:49:57+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "anthropic-skills",
+   "status": "pending",
+   "title": "anthropics/skills: 1 commit to skills/",
+   "url": "https://github.com/anthropics/skills/compare/c82f95bc9d46...719bc4d77075",
+   "words": 9432
+  },
   "repo:https://github.com/blader/humanizer@772ddef05eaca885ea74a24eb3ff56c96a200a3b": {
    "attempts": 1,
    "file": "items/humanizer/2026-12-19-blader-humanizer-23-commits-to-the-repository-8501fd.md",
@@ -4758,6 +5466,18 @@
    "title": "blader/humanizer: 23 commits to the repository",
    "url": "https://github.com/blader/humanizer/compare/a32f24407364...772ddef05eac",
    "words": 10081
+  },
+  "repo:https://github.com/garrytan/gstack@126c6751e6440617cd1bc82ec811ef0270712652": {
+   "attempts": 1,
+   "file": "items/garry-tan/2026-12-28-garrytan-gstack-50-commits-to-skill-md-tmpl-4975cd.md",
+   "kind": "repo changes",
+   "published": "2026-12-28T09:54:49+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "garry-tan",
+   "status": "pending",
+   "title": "garrytan/gstack: 50 commits to *SKILL.md.tmpl",
+   "url": "https://github.com/garrytan/gstack/compare/e22938fe217e...126c6751e644",
+   "words": 10585
   },
   "repo:https://github.com/garrytan/gstack@a9845eba4c356beb414f5c0f288c6ba26cf3c6bc": {
    "attempts": 1,
@@ -4797,6 +5517,18 @@
    "url": "https://github.com/mattpocock/skills/compare/f72828b19631...6634aff3416b",
    "words": 8842
   },
+  "repo:https://github.com/mattpocock/skills@a4351dd7ce7ab86cc94a183efb05abaccbae2470": {
+   "attempts": 1,
+   "file": "items/matt-pocock/2026-12-27-mattpocock-skills-7-commits-to-the-repository-a1b447.md",
+   "kind": "repo changes",
+   "published": "2026-12-27T21:33:39+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "matt-pocock",
+   "status": "pending",
+   "title": "mattpocock/skills: 7 commits to the repository",
+   "url": "https://github.com/mattpocock/skills/compare/6634aff3416b...a4351dd7ce7a",
+   "words": 2631
+  },
   "repo:https://github.com/obra/superpowers@522986dabe61efd8bee711a6ffe30df679cf6195": {
    "attempts": 1,
    "file": "items/jesse-vincent/2026-12-12-obra-superpowers-1-commit-to-skills-222bb7.md",
@@ -4823,6 +5555,18 @@
    "url": "https://github.com/openai/codex/compare/4a7cc49a2350...0519eb6b0480",
    "words": 6826
   },
+  "repo:https://github.com/openai/codex@8eb11e410dab255ba2cb9ab4545b73e4805a3e1a": {
+   "attempts": 1,
+   "file": "items/openai-codex/2026-12-28-openai-codex-1-commit-to-codex-rs-skills-src-assets-samples-1dd8dc.md",
+   "kind": "repo changes",
+   "published": "2026-12-28T05:45:05+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "openai-codex",
+   "status": "pending",
+   "title": "openai/codex: 1 commit to codex-rs/skills/src/assets/samples/, codex-rs/prompts/, codex-rs/core/templates/",
+   "url": "https://github.com/openai/codex/compare/e22a98b11ee8...8eb11e410dab",
+   "words": 160
+  },
   "repo:https://github.com/openai/codex@e22a98b11ee838bdd41c04d6ac397336e9df9f69": {
    "attempts": 1,
    "file": "items/openai-codex/2026-12-21-openai-codex-1-commit-to-codex-rs-skills-src-assets-samples-1865d2.md",
@@ -4834,6 +5578,18 @@
    "title": "openai/codex: 1 commit to codex-rs/skills/src/assets/samples/, codex-rs/prompts/, codex-rs/core/templates/",
    "url": "https://github.com/openai/codex/compare/0519eb6b0480...e22a98b11ee8",
    "words": 76
+  },
+  "repo:https://github.com/steipete/agent-scripts@77fc218f56e3bedcbb881d2bab529d34e83a0267": {
+   "attempts": 1,
+   "file": "items/steipete/2026-12-27-steipete-agent-scripts-4-commits-to-skills-agents-md-e899e8.md",
+   "kind": "repo changes",
+   "published": "2026-12-27T00:25:18+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "steipete",
+   "status": "pending",
+   "title": "steipete/agent-scripts: 4 commits to skills/, AGENTS.MD",
+   "url": "https://github.com/steipete/agent-scripts/compare/ee5f52261134...77fc218f56e3",
+   "words": 6541
   },
   "repo:https://github.com/steipete/agent-scripts@ee5f52261134b24267290a093c390674bc7c03ff": {
    "attempts": 1,
@@ -4924,6 +5680,18 @@
    "url": "https://www.youtube.com/watch?v=-pgxbOjHsNA",
    "words": 3586
   },
+  "yt:-qR0XiuQCDo": {
+   "attempts": 1,
+   "file": "items/swyx/2026-12-24-the-death-of-human-code-review-greptile-ceo-daksh-gupta-e7730a.md",
+   "kind": "video",
+   "published": "2026-12-24T19:22:18+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "swyx",
+   "status": "pending",
+   "title": "The Death of Human Code Review? — Greptile CEO Daksh Gupta",
+   "url": "https://www.youtube.com/watch?v=-qR0XiuQCDo",
+   "words": 21754
+  },
   "yt:1KedACPCONk": {
    "attempts": 1,
    "digested_at": "2026-12-12T16:19:26+00:00",
@@ -4937,6 +5705,18 @@
    "title": "The Rise of the Agent Workforce: Rethinking Agent Infrastructure — Ankit Mathur, Databricks",
    "url": "https://www.youtube.com/watch?v=1KedACPCONk",
    "words": 3433
+  },
+  "yt:1O_OzyG6AuQ": {
+   "attempts": 1,
+   "file": "items/theo/2026-12-27-anthropic-is-being-weird-again-6e661e.md",
+   "kind": "video",
+   "published": "2026-12-27T13:00:18+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "theo",
+   "status": "pending",
+   "title": "Anthropic is being weird again...",
+   "url": "https://www.youtube.com/watch?v=1O_OzyG6AuQ",
+   "words": 5193
   },
   "yt:1v7ldJiyH-Y": {
    "attempts": 1,
@@ -5015,6 +5795,18 @@
    "url": "https://www.youtube.com/watch?v=3b0U4_02bAE",
    "words": 6766
   },
+  "yt:4I3xRJ5xwtA": {
+   "attempts": 1,
+   "file": "items/theo/2026-12-21-it-finally-happened-a1d088.md",
+   "kind": "video",
+   "published": "2026-12-21T18:43:19+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "theo",
+   "status": "pending",
+   "title": "It finally happened...",
+   "url": "https://www.youtube.com/watch?v=4I3xRJ5xwtA",
+   "words": 4828
+  },
   "yt:4P4T9fvAsmA": {
    "attempts": 1,
    "digested_at": "2026-12-12T16:19:26+00:00",
@@ -5089,6 +5881,18 @@
    "title": "Build Your First Kiro Crew App — Arundeep Nagaraj & Dan Kiuna, AWS",
    "url": "https://www.youtube.com/watch?v=5jxA7FRxFso",
    "words": 6645
+  },
+  "yt:5vi4xNwRLQo": {
+   "attempts": 1,
+   "file": "items/matt-shumer/2026-12-21-so-i-ve-had-claude-opus-5-6-for-a-while-now-b9f053.md",
+   "kind": "video",
+   "published": "2026-12-21T19:39:01+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "matt-shumer",
+   "status": "pending",
+   "title": "So I've Had Claude Opus 5.6 for a While Now...",
+   "url": "https://www.youtube.com/watch?v=5vi4xNwRLQo",
+   "words": 1410
   },
   "yt:7XC1A1TXMok": {
    "attempts": 1,
@@ -5317,6 +6121,17 @@
    "url": "https://www.youtube.com/watch?v=CEvIs9y1uog",
    "words": 2655
   },
+  "yt:CFDid-L4ZOE": {
+   "attempts": 1,
+   "kind": "video",
+   "published": "2026-12-26T15:00:23+00:00",
+   "reason": "a YouTube Short",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "swyx",
+   "status": "skipped",
+   "title": "Eight Claude Code Sessions, One Conversation",
+   "url": "https://www.youtube.com/shorts/CFDid-L4ZOE"
+  },
   "yt:D8PikZ1KhUo": {
    "attempts": 1,
    "digested_at": "2026-12-12T16:19:26+00:00",
@@ -5329,6 +6144,17 @@
    "title": "If you have a Claude sub, watch this",
    "url": "https://www.youtube.com/watch?v=D8PikZ1KhUo",
    "words": 14285
+  },
+  "yt:DMhL3UD7x5I": {
+   "attempts": 1,
+   "kind": "video",
+   "published": "2026-12-27T03:00:30+00:00",
+   "reason": "a YouTube Short",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "swyx",
+   "status": "skipped",
+   "title": "When Coding Agents Became an Everyday Tool",
+   "url": "https://www.youtube.com/shorts/DMhL3UD7x5I"
   },
   "yt:DNDYYHsypZg": {
    "attempts": 1,
@@ -5380,6 +6206,17 @@
    "title": "I think they mean it this time",
    "url": "https://www.youtube.com/watch?v=DlNTmbARUTA"
   },
+  "yt:EBOcP1_LBjQ": {
+   "attempts": 1,
+   "kind": "video",
+   "published": "2026-12-28T03:00:38+00:00",
+   "reason": "a YouTube Short",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "swyx",
+   "status": "skipped",
+   "title": "Who Reviews Hundreds of Pull Requests a Day?",
+   "url": "https://www.youtube.com/shorts/EBOcP1_LBjQ"
+  },
   "yt:ENfIOhcxbWg": {
    "attempts": 1,
    "file": "items/swyx/2026-12-17-build-a-personal-agent-with-exa-search-jakub-hojsan-exa-5ae31e.md",
@@ -5424,6 +6261,18 @@
    "status": "skipped",
    "title": "the hard truth about token spend",
    "url": "https://www.youtube.com/watch?v=FHGfSjDGUIw"
+  },
+  "yt:FNYRLqo2o64": {
+   "attempts": 1,
+   "file": "items/indydevdan/2026-12-21-gpt-6-3-astra-vs-fable-5-2-vs-deepseek-who-s-better-at-runes-b31824.md",
+   "kind": "video",
+   "published": "2026-12-21T14:00:39+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "indydevdan",
+   "status": "pending",
+   "title": "GPT 6.3 Astra vs Fable 5.2 vs DeepSeek: Who's BETTER At RuneScape?",
+   "url": "https://www.youtube.com/watch?v=FNYRLqo2o64",
+   "words": 6396
   },
   "yt:FsDUOUV9Vs8": {
    "attempts": 1,
@@ -5588,6 +6437,18 @@
    "title": "Judgement Is the Last Job — Ishaan Dey, Google DeepMind",
    "url": "https://www.youtube.com/watch?v=JNcLmpm7Gds",
    "words": 2378
+  },
+  "yt:Jb9useQG_TE": {
+   "attempts": 1,
+   "file": "items/swyx/2026-12-21-how-y-combinator-reinvented-itself-for-ai-jared-friedman-for-dec264.md",
+   "kind": "video",
+   "published": "2026-12-21T16:00:18+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "swyx",
+   "status": "pending",
+   "title": "How Y Combinator Reinvented Itself for AI — Jared Friedman | Forward Deployed",
+   "url": "https://www.youtube.com/watch?v=Jb9useQG_TE",
+   "words": 14490
   },
   "yt:JoqqJkYt--E": {
    "attempts": 1,
@@ -6137,6 +6998,18 @@
    "title": "Neon Changed My Criteria for Frontier Models",
    "url": "https://www.youtube.com/shorts/eyyFQYk_mvA"
   },
+  "yt:ezKv7ToxU60": {
+   "attempts": 1,
+   "file": "items/theo/2026-12-22-opus-is-back-on-top-a7939b.md",
+   "kind": "video",
+   "published": "2026-12-22T06:33:49+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "theo",
+   "status": "pending",
+   "title": "Opus is back on top?",
+   "url": "https://www.youtube.com/watch?v=ezKv7ToxU60",
+   "words": 8247
+  },
   "yt:f2myfCwnxg4": {
    "attempts": 1,
    "file": "items/armin-ronacher/2026-12-10-state-of-agentic-coding-13-with-david-armin-and-ben-2c2041.md",
@@ -6197,6 +7070,18 @@
    "title": "I think I'm addicted to Neon",
    "url": "https://www.youtube.com/watch?v=fpjDwg-1ATA",
    "words": 2960
+  },
+  "yt:ftEec0Ein6E": {
+   "attempts": 1,
+   "file": "items/swyx/2026-12-26-do-ai-models-know-when-they-re-cheating-daniel-balsam-goodfi-a1af28.md",
+   "kind": "video",
+   "published": "2026-12-26T23:22:00+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "swyx",
+   "status": "pending",
+   "title": "Do AI Models Know When They’re Cheating? — Daniel Balsam, Goodfire CTO",
+   "url": "https://www.youtube.com/watch?v=ftEec0Ein6E",
+   "words": 17761
   },
   "yt:hWe-j78vNpc": {
    "attempts": 1,
@@ -6333,6 +7218,17 @@
    "title": "My new favorite model.",
    "url": "https://www.youtube.com/watch?v=jgGyX7MPPVg",
    "words": 8297
+  },
+  "yt:jz0tnXM9a0I": {
+   "attempts": 1,
+   "kind": "video",
+   "published": "2026-12-27T15:00:11+00:00",
+   "reason": "a YouTube Short",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "swyx",
+   "status": "skipped",
+   "title": "One Bash Tool Can Replace a Stack of Agent Tools",
+   "url": "https://www.youtube.com/shorts/jz0tnXM9a0I"
   },
   "yt:k2zgcTDq4aQ": {
    "attempts": 1,
@@ -6554,6 +7450,18 @@
    "url": "https://www.youtube.com/watch?v=vRS2leJLAI0",
    "words": 3704
   },
+  "yt:vndWIXZtD1A": {
+   "attempts": 1,
+   "file": "items/theo/2026-12-24-if-you-have-a-claude-sub-watch-this-5f5d2c.md",
+   "kind": "video",
+   "published": "2026-12-24T16:46:30+00:00",
+   "seen_at": "2026-12-28T10:00:04+00:00",
+   "source": "theo",
+   "status": "pending",
+   "title": "If you have a Claude sub, watch this",
+   "url": "https://www.youtube.com/watch?v=vndWIXZtD1A",
+   "words": 8570
+  },
   "yt:vu8X3YroB-w": {
    "attempts": 1,
    "digested_at": "2026-12-12T16:19:26+00:00",
@@ -6646,55 +7554,55 @@
  },
  "repos": {
   "https://github.com/EveryInc/compound-engineering-plugin": {
-   "checked_at": "2026-12-21T10:00:07+00:00",
-   "head": "0f34f50bb6353d0f880ab84d94e88ef4691e6536"
+   "checked_at": "2026-12-28T10:00:04+00:00",
+   "head": "968d5ad445a5f8d4844f3174a0834606cf334373"
   },
   "https://github.com/Fission-AI/OpenSpec": {
-   "checked_at": "2026-12-21T10:00:07+00:00",
-   "head": "b63cc4fb9a9c57b3685d2189113107eefca8ffcb"
+   "checked_at": "2026-12-28T10:00:04+00:00",
+   "head": "a3a5b0425e0499d126e8bd320d6cbca0e59a645b"
   },
   "https://github.com/addyosmani/agent-skills": {
-   "checked_at": "2026-12-21T10:00:07+00:00",
-   "head": "6d9652ef3c1d10676d2bd61284e66c86cd3c6b41"
+   "checked_at": "2026-12-28T10:00:04+00:00",
+   "head": "702dac3bb2282d8c88c003acb15070e21331cd08"
   },
   "https://github.com/anthropics/skills": {
-   "checked_at": "2026-12-21T10:00:07+00:00",
-   "head": "c82f95bc9d46711013adb11f692bcd915f559ce0"
+   "checked_at": "2026-12-28T10:00:04+00:00",
+   "head": "719bc4d770751e89b8937629f83a2f87bcdef070"
   },
   "https://github.com/blader/humanizer": {
-   "checked_at": "2026-12-21T10:00:07+00:00",
+   "checked_at": "2026-12-28T10:00:04+00:00",
    "head": "772ddef05eaca885ea74a24eb3ff56c96a200a3b"
   },
   "https://github.com/garrytan/gstack": {
-   "checked_at": "2026-12-21T10:00:07+00:00",
-   "head": "e22938fe217e8f93fc5de0ad1d67467af4166b36"
+   "checked_at": "2026-12-28T10:00:04+00:00",
+   "head": "126c6751e6440617cd1bc82ec811ef0270712652"
   },
   "https://github.com/mattpocock/skills": {
-   "checked_at": "2026-12-21T10:00:07+00:00",
-   "head": "6634aff3416b6cd9cc6ac825ab68349096ff35eb"
+   "checked_at": "2026-12-28T10:00:04+00:00",
+   "head": "a4351dd7ce7ab86cc94a183efb05abaccbae2470"
   },
   "https://github.com/mitsuhiko/agent-stuff": {
-   "checked_at": "2026-12-21T10:00:07+00:00",
+   "checked_at": "2026-12-28T10:00:04+00:00",
    "head": "0865c849befd2021490679f96a8dee58c84ac857"
   },
   "https://github.com/obra/superpowers": {
-   "checked_at": "2026-12-21T10:00:07+00:00",
+   "checked_at": "2026-12-28T10:00:04+00:00",
    "head": "522986dabe61efd8bee711a6ffe30df679cf6195"
   },
   "https://github.com/openai/codex": {
-   "checked_at": "2026-12-21T10:00:07+00:00",
-   "head": "e22a98b11ee838bdd41c04d6ac397336e9df9f69"
+   "checked_at": "2026-12-28T10:00:04+00:00",
+   "head": "8eb11e410dab255ba2cb9ab4545b73e4805a3e1a"
   },
   "https://github.com/steipete/agent-scripts": {
-   "checked_at": "2026-12-21T10:00:07+00:00",
-   "head": "ee5f52261134b24267290a093c390674bc7c03ff"
+   "checked_at": "2026-12-28T10:00:04+00:00",
+   "head": "77fc218f56e3bedcbb881d2bab529d34e83a0267"
   },
   "https://github.com/t3dotgg/tstack": {
-   "checked_at": "2026-12-21T10:00:07+00:00",
+   "checked_at": "2026-12-28T10:00:04+00:00",
    "head": "b4260d887cf22bd26617cdf86847138577d46414"
   },
   "https://github.com/vercel-labs/agent-skills": {
-   "checked_at": "2026-12-21T10:00:07+00:00",
+   "checked_at": "2026-12-28T10:00:04+00:00",
    "head": "18e8440f8e9eebe072fe1617bf19af957e942a97"
   }
  },
