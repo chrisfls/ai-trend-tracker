@@ -43,6 +43,7 @@ Each name links to the skill's instructions.
 - `state.json`: every item the tracker has decided on, and its status.
 - `scripts/ai-trend-tracker`: fetches, lists, indexes and publishes. Its header documents its commands. It needs python3 and curl, git for repositories, yt-dlp for videos, and gh to publish.
 - `tests/`: tests of what the script takes from X and Bluesky. Run them with `python3 -m unittest discover tests`.
+- `evals/`: tests of the skills, whose results are in `evals.jsonl`.
 - `scripts/run-weekly`: the whole week unattended, for a scheduler such as cron or launchd: fetch, note each item with Claude Code, and publish the newsletter. Its header says what it needs.
 
 `items/` caches the text of each post and the transcript of each video. They are other people's work, so Git ignores them, and each user keeps their own cache.
