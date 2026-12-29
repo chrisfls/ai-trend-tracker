@@ -1,2 +1,4 @@
 items/
 .cache/
+__pycache__/
+evals/results/
