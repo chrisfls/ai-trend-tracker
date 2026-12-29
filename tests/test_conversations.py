@@ -35,6 +35,7 @@ class FetchConversations(unittest.TestCase):
         loader.exec_module(self.tracker)
         now = self.tracker.NOW
         self.monday = (now - timedelta(days=now.weekday())).replace(hour=0, minute=0, second=0, microsecond=0)
+        self.tracker.NOW = self.monday + timedelta(days=1)  # late in a week, fetch no longer reads the week before the last
         self.posts, self.hidden, self.troubles, self.pauses = {}, set(), {}, []
 
     def follow(self, sources):
