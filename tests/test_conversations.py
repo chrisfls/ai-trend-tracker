@@ -72,7 +72,9 @@ class FetchConversations(unittest.TestCase):
         if trouble == "404":
             raise self.tracker.FetchError("the requested URL returned error: 404")
         if trouble == "empty page":
-            return b'{"results": [], "cursor": {"bottom": "next"}}'
+            return b'{"results": [], "cursor": {"bottom": "after"}}'
+        if query.get("cursor") == ["after"]:  # going on from an empty page misses the posts that it lacked
+            return b'{"results": []}'
         if name in ("statuses", "app.bsky.feed.getAuthorFeed"):
             mine = sorted((post for post in self.posts.values() if post["handle"].lower() == handle.lower()),
                           key=lambda post: post["at"], reverse=True)
