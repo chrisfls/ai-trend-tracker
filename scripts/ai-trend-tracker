@@ -75,11 +75,14 @@ articles in full, the posts they answer and quote, and the 15 most liked other r
 takes:
   - each conversation in which two or more sources take part, by posting, replying or being
     quoted. Its item in state.json names the others under "with".
-  - from each source, the 2 other conversations of each week with the most replies, 5 or more.
-A post of under 8 words, links and mentions aside, does not count, nor is it kept. A
-conversation waits until its week, Monday to Sunday in UTC, has ended, so that its replies are
-in. The posts of a conversation between sources, or else the source's own post, must match the
-keyword group coding-agents, unless the feed's "keywords" names others or its "filter" is
+  - from each source, the 2 other conversations of each week with the most replies, 5 or more,
+    except those that start with a text that its blog has too, or its account on the other
+    network.
+A post of under 8 words, links and mentions aside, does not count, and is kept only when a
+post that is kept answers it. A conversation waits until its week, Monday to Sunday in UTC,
+has ended, so that its replies are in. It is taken once, so what people add after that is left
+out. The posts of a conversation between sources, or else the source's own post, must match
+the keyword group coding-agents, unless the feed's "keywords" names others or its "filter" is
 false. X is read through FxTwitter, a free service that needs no account. It fails for some
 accounts for minutes at a time, so fetch tries those again after 1, 2 and 4 minutes, and the
 next fetch takes what is still missing.
@@ -208,7 +211,8 @@ def parse_date(value: str | None) -> datetime | None:
         return None
     moment = None
     try:
-        moment = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        # Bluesky's dates have up to 9 decimals, and Python 3.9 reads only 3 or 6.
+        moment = datetime.fromisoformat(re.sub(r"\.\d+", "", value.replace("Z", "+00:00")))
     except ValueError:
         try:
             moment = parsedate_to_datetime(value)
@@ -962,10 +966,18 @@ class Conversation:
 
     @property
     def title(self) -> str:
-        """Its first line of some length, naming the author when someone else started it."""
-        text = self.root.title or re.sub(r"^(@[\w.-]+\s+)+", "", self.root.text)
+        """The first line of some length of its first post, or of the focus when that one says
+        too little, naming the author when it is someone else."""
+        post = self.root if self.root.says_enough else self.focus
+        text = post.title or re.sub(r"^(@[\w.-]+\s+)+", "", post.text)
         title = short_title(next((line for line in text.splitlines() if count_words(line) >= 5), text))
-        return title if self.root.account == self.focus.account else f"Re @{self.root.handle}: {title}"
+        return title if post.account == self.focus.account else f"Re @{post.handle}: {title}"
+
+    @property
+    def item(self) -> dict:
+        item = {"source": self.source["name"], "kind": "conversation", "title": self.title, "url": self.focus.url,
+                "published": iso(self.focus.published)}
+        return {**item, "with": self.others} if self.others else item
 
 
 def count_words(text: str) -> int:
@@ -977,7 +989,8 @@ def read_json(url: str) -> dict:
     """An API's answer, asked for up to 3 times, because FxTwitter fails now and then."""
     for wait in (2, 2, 0):
         try:
-            return json.loads(http_get(url))
+            # A cut text can end in half an emoji, which no file can hold: a "?" takes its place.
+            return json.loads(json.dumps(json.loads(http_get(url)), ensure_ascii=False).encode("utf-8", "replace"))
         except (FetchError, ValueError) as caught:
             error = str(caught)
         time.sleep(wait)
@@ -1107,79 +1120,118 @@ def followed_accounts(registry: dict) -> dict[tuple[str, str], tuple[dict, dict]
             for source in registry["sources"] for feed in source["feeds"] if feed.get("kind") in NETWORKS}
 
 
-def find_conversations(registry: dict, accounts: list[Account], since: datetime, until: datetime) -> list[Conversation]:
-    """The conversations that the accounts posted in from since to until, on the topics their feeds keep."""
-    followed, read = followed_accounts(registry), {account.id for account in accounts}
-    posts = {post.id: post for account in accounts for post in account.posts}
+def posts_between(accounts: list[Account], posts: dict[str, Post], since: datetime, until: datetime) -> list[Post]:
+    """What the accounts posted from since to until."""
+    read = {account.id for account in accounts}
+    return [post for post in posts.values() if post.account in read and since <= post.published < until]
+
+
+def line_above(post: Post, posts: dict[str, Post]) -> list[Post]:
+    """A post, the one it answers, and so on, as far as posts holds them."""
+    line = [post]
+    while line[-1].parent in posts:
+        line.append(posts[line[-1].parent])
+    return line
+
+
+def read_beginnings(posts: dict[str, Post], replies: list[Post]) -> list[str]:
+    """Add to posts those above the replies that the accounts' pages leave out, as they do in a
+    long conversation. Returns the errors."""
+    firsts = {post.id: post for post in (line_above(reply, posts)[-1] for reply in replies) if post.parent}
+    errors = []
+
+    def read(post: Post) -> list[Post]:
+        try:
+            return read_posts(CONVERSATION_READERS[post.network], post)
+        except FetchError as error:
+            errors.append(str(error))
+            return []
+
+    with ThreadPoolExecutor(READERS) as readers:
+        for found in readers.map(read, firsts.values()):
+            for post in found:
+                posts.setdefault(post.id, post)
+    return errors
+
+
+def on_topic(registry: dict, feed: dict, posts: list[Post]) -> bool:
+    """Whether any of the posts is on the topics that the feed keeps."""
+    topics = keyword_pattern(registry, {"keywords": ["coding-agents"], **feed})
+    return not feed.get("filter", True) or any(topics.search(f"{post.title}\n{post.text}") for post in posts)
+
+
+def find_conversations(registry: dict, posts: dict[str, Post], own: list[Post]) -> list[Conversation]:
+    """The conversations that these posts of the followed accounts are in, on the topics that their feeds keep."""
+    followed = followed_accounts(registry)
     threads: dict[str, dict[str, Post]] = defaultdict(dict)
-    own: dict[str, list[Post]] = defaultdict(list)
-    for post in posts.values():
-        if post.account in read and since <= post.published < until:
-            line = [post]
-            while line[-1].parent in posts:
-                line.append(posts[line[-1].parent])
-            threads[line[-1].id].update((above.id, above) for above in line)
-            own[line[-1].id].append(post)
+    said: dict[str, list[Post]] = defaultdict(list)
+    for post in own:
+        line = line_above(post, posts)
+        threads[line[-1].id].update((above.id, above) for above in line)
+        said[line[-1].id].append(post)
     found = []
     for root, thread in threads.items():
-        focus = max(own[root], key=lambda post: post.replies)
-        source, feed = followed[focus.account]
-        said = [posts[root], *own[root]]
-        said += [post.quoted for post in said if post.quoted]
-        people = {followed[post.account][0]["name"] for post in [*thread.values(), *said]
+        telling = sorted((post for post in said[root] if post.says_enough), key=lambda post: post.replies, reverse=True)
+        context = [posts[root], *said[root]]
+        context += [post.quoted for post in context if post.quoted]
+        people = {followed[post.account][0]["name"] for post in [*thread.values(), *context]
                   if post.account in followed and post.says_enough}
-        others = sorted(people - {source["name"]}) if len(people) > 1 else []
-        text = "\n".join(f"{post.title}\n{post.text}" for post in (said if others else [focus]))
-        topics = keyword_pattern(registry, {"keywords": ["coding-agents"], **feed})
-        if not feed.get("filter", True) or topics.search(text):
-            found.append(Conversation(source, focus, posts[root], thread, others))
+        for post in telling:
+            source, feed = followed[post.account]
+            if on_topic(registry, feed, context if len(people) > 1 else [post]):
+                found.append(Conversation(source, post, posts[root], thread, sorted(people - {source["name"]})))
+                break
     return found
+
+
+def same_text(one: str, other: str) -> bool:
+    """Whether two titles come from the same text. Blogs decorate theirs, and cut them."""
+    short, long = sorted((one, other), key=len)
+    plain = lambda title: " ".join(re.sub(r"[^\w\s]", "", title.lower()).split())
+    return plain(long).startswith(plain(short)) if short.endswith("…") else plain(long) == plain(short)
 
 
 def choose_conversations(found: list[Conversation], state: dict) -> list[Conversation]:
     """Those between sources, and each source's own with the most replies each week, less what earlier runs took."""
-    week = lambda moment: moment.isocalendar()[:2]
-    opening = lambda title: tuple(re.sub(r"[^\w\s]", "", title.lower()).split()[:6])  # blogs cut and decorate titles
-    taken, titles, openings, chosen = Counter(), set(), set(), []
+    week = lambda item: parse_date(item["published"]).isocalendar()[:2]
+    had, chosen = defaultdict(list), []
     for item in state["items"].values():
-        if item["status"] == "failed":
+        if item["status"] in ("pending", "digested"):
+            had[item["source"]].append(item)
+    for conversation in sorted(found, key=lambda conversation: (not conversation.others, -conversation.focus.replies)):
+        if not is_open(state, conversation.root.url):
             continue
-        if item["kind"] != "conversation":
-            openings.add((item["source"], opening(item["title"])))
-            continue
-        titles.add((item["source"], item["title"]))
-        if not item.get("with"):
-            taken[item["source"], week(parse_date(item["published"]))] += 1
-    for conversation in sorted(found, key=lambda conversation: conversation.focus.replies, reverse=True):
-        focus, name, title = conversation.focus, conversation.source["name"], conversation.title
-        # People post the same text on both networks, so a title counts once.
-        if not is_open(state, conversation.root.url) or (name, title) in titles:
-            continue
+        item, known = conversation.item, had[conversation.source["name"]]
         if not conversation.others:
-            if (focus.replies < MIN_REPLIES or not focus.says_enough or (name, opening(title)) in openings
-                    or taken[name, week(focus.published)] >= WEEKLY_CONVERSATIONS):
+            # People post the same text on both networks and on their blogs, and some ask the same question every week.
+            same_week = [each for each in known if each["kind"] == "conversation" and week(each) == week(item)]
+            texts = [each["title"] for each in known if each["kind"] != "conversation" or each in same_week]
+            if (conversation.focus.replies < MIN_REPLIES or any(same_text(item["title"], text) for text in texts)
+                    or sum("with" not in each for each in same_week) >= WEEKLY_CONVERSATIONS):
                 continue
-            taken[name, week(focus.published)] += 1
-        titles.add((name, title))
+        known.append(item)
         chosen.append(conversation)
     return chosen
 
 
 def post_text(post: Post, above: Post | None, followed: dict) -> str:
-    """A post as Markdown, with the post it quotes."""
-    def shown(post: Post) -> tuple[str, str]:
+    """A post as Markdown, with the post it quotes. The text of someone not followed stands in a
+    quote, so that no line of it passes for a heading that names someone followed."""
+    in_quote = lambda text: textwrap.indent(text, "> ", lambda line: True)
+
+    def shown(post: Post) -> tuple[str, str, str]:
         counts = f"{post.likes:,} likes, {post.replies:,} replies"
         text = f"Article: {post.title}\n\n{post.text}" if post.title else post.text
         if post.account in followed:
-            return f"@{post.handle} ({post.name}, followed)", f"{counts}, {post.published.date()}, {post.url}\n\n{text}"
-        return f"@{post.handle}", f"{counts}\n\n{text[:REPLY_CHARS]}{'…' if len(text) > REPLY_CHARS else ''}"
+            return f"@{post.handle} ({post.name}, followed)", f"{counts}, {post.published.date()}, {post.url}", text
+        return f"@{post.handle}", counts, f"{text[:REPLY_CHARS]}{'…' if len(text) > REPLY_CHARS else ''}"
 
-    who, text = shown(post)
-    lines = [f"## {who}" + (f" to @{above.handle}" if above else ""), "", text]
+    who, counts, text = shown(post)
+    parts = [f"## {who}" + (f" to @{above.handle}" if above else ""), counts, text if post.account in followed else in_quote(text)]
     if post.quoted:
-        who, text = shown(post.quoted)
-        lines += ["", textwrap.indent(f"Quoting {who}: {text}", "> ", lambda line: True)]
-    return "\n".join(lines)
+        who, counts, text = shown(post.quoted)
+        parts += [f"Quoting {who}: {counts}", in_quote(text)]
+    return "\n\n".join(parts)
 
 
 def conversation_text(posts: dict[str, Post], focus: Post, followed: dict) -> str:
@@ -1203,16 +1255,10 @@ def conversation_text(posts: dict[str, Post], focus: Post, followed: dict) -> st
     return "\n\n".join(texts)
 
 
-def take_conversation(registry: dict, state: dict, conversation: Conversation, item: dict) -> None:
-    """Read a conversation, and cache it unless another item holds it."""
+def take_conversation(registry: dict, conversation: Conversation, item: dict) -> None:
+    """Read a conversation, and cache it."""
     start = conversation.root if conversation.others else conversation.focus
     posts = conversation.posts | {post.id: post for post in read_posts(CONVERSATION_READERS[start.network], start)}
-    root = conversation.root  # the first post that the accounts show, which may answer an earlier one
-    while root.parent in posts:
-        root = posts[root.parent]
-    if root.url != item["key"] and root.url in state["items"]:
-        item.update(status="skipped", reason="in another item")
-        return
     focus = posts[conversation.focus.id]  # whole, where the account's page gives only the opening of an article
     write_item(conversation.source, item["key"], item, conversation_text(posts, focus, followed_accounts(registry)))
 
@@ -1235,13 +1281,14 @@ def poll_conversations(registry: dict, accounts: list[Account], state: dict, sin
         failed = [account.error and not account.posts for account in accounts if account.feed["kind"] == kind]
         if failed and all(failed):
             unread.append(network)
-    for conversation in choose_conversations(find_conversations(registry, accounts, since, monday), state):
-        item = {"source": conversation.source["name"], "kind": "conversation", "title": conversation.title,
-                "url": conversation.focus.url, "published": iso(conversation.focus.published)}
-        if conversation.others:
-            item["with"] = conversation.others
-        decide(state, conversation.root.url, item,
-               lambda item, conversation=conversation: take_conversation(registry, state, conversation, item), counts, notes)
+    posts = {post.id: post for account in accounts for post in account.posts}
+    errors = read_beginnings(posts, [post for post in posts_between(accounts, posts, since, monday) if post.says_enough])
+    if errors:
+        notes.append(f"conversations whose beginning could not be read: {len(errors)}, the last because: {errors[-1]}")
+    found = find_conversations(registry, posts, posts_between(accounts, posts, since, monday))
+    for conversation in choose_conversations(found, state):
+        decide(state, conversation.root.url, conversation.item,
+               lambda item, conversation=conversation: take_conversation(registry, conversation, item), counts, notes)
     return counts, notes, unread
 
 
@@ -1272,7 +1319,7 @@ def cmd_fetch(args) -> int:
     counts, notes, unread = poll_conversations(registry, accounts, state, accounts_since)
     feeds += counts["feeds read"] + counts["feed errors"]
     failed_feeds += counts["feed errors"]
-    print(f"conversations: {counts['pending']} pending, {counts['skipped']} skipped, {counts['failed']} failed;"
+    print(f"conversations: {counts['pending']} pending, {counts['failed']} failed;"
           f" read {counts['feeds read']} of {counts['feeds read'] + counts['feed errors']} accounts")
     for note in notes:
         print(f"  {note}")

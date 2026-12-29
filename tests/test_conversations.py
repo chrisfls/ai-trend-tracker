@@ -35,7 +35,7 @@ class FetchConversations(unittest.TestCase):
         loader.exec_module(self.tracker)
         now = self.tracker.NOW
         self.monday = (now - timedelta(days=now.weekday())).replace(hour=0, minute=0, second=0, microsecond=0)
-        self.posts, self.troubles, self.pauses = {}, {}, []
+        self.posts, self.hidden, self.troubles, self.pauses = {}, set(), {}, []
 
     def follow(self, sources):
         registry = {"keywords": {"coding-agents": ["agent", "agents"], "ai": ["ai"]}, "sources": [
@@ -57,10 +57,17 @@ class FetchConversations(unittest.TestCase):
             status = self.tracker.main()
         return status, output.getvalue()
 
+    def state(self):
+        return json.loads((self.home / "state.json").read_text())["items"]
+
     def items(self):
         """Each cached item's title and text."""
-        items = json.loads((self.home / "state.json").read_text())["items"].values()
-        return {item["title"]: (self.home / item["file"]).read_text() for item in items if item["status"] == "pending"}
+        return {item["title"]: (self.home / item["file"]).read_text() for item in self.state().values() if item["status"] == "pending"}
+
+    def noted(self, status, title):
+        """Start from a state in which bo's blog has an entry."""
+        entry = {"source": "bo", "kind": "post", "status": status, "title": title}
+        (self.home / "state.json").write_text(json.dumps({"items": {"https://bo.dev/work": entry}}))
 
     # The stand-in
 
@@ -85,14 +92,15 @@ class FetchConversations(unittest.TestCase):
                                         for own in mine]}).encode()
         if name == "app.bsky.feed.getPostThread":
             return json.dumps({"thread": self.node(self.posts[query["uri"][0]], above=True)}).encode()
-        post = self.posts[name]
+        post, self.hidden = self.posts[name], set()  # a conversation shows all posts
         return json.dumps({"thread": [self.x(each, whole=True) for each in [*self.above(post), post]],
                            "status": self.x(post, whole=True),
                            "replies": [self.x(each, whole=True) for each in self.below(post)]}).encode()
 
     def above(self, post):
+        """The posts above one, as a page shows them: without the hidden ones."""
         parent = self.posts.get(post["parent"])
-        return [*self.above(parent), parent] if parent else []
+        return [*self.above(parent), *([parent] if parent["id"] not in self.hidden else [])] if parent else []
 
     def below(self, post):
         answers = [each for each in self.posts.values() if each["parent"] == post["id"]]
@@ -114,7 +122,7 @@ class FetchConversations(unittest.TestCase):
     def bluesky(self, post):
         if not post:
             return None
-        record = {"text": post["text"], "createdAt": post["at"].isoformat()}
+        record = {"text": post["text"], "createdAt": f"{post['at']:%Y-%m-%dT%H:%M:%S}.123456789Z"}
         if post["parent"]:
             record["reply"] = {"parent": {"uri": post["parent"]}}
         return {"uri": post["id"], "author": {"handle": post["handle"], "displayName": post["handle"].title()},
@@ -161,12 +169,24 @@ class FetchConversations(unittest.TestCase):
         self.post("at://b/app.bsky.feed.post/2", "bo.dev", RULE, replies=40)
         self.post("at://b/app.bsky.feed.post/3", "bo.dev", f"{RULE}, second", replies=30)
         self.fetch()
-        items = json.loads((self.home / "state.json").read_text())["items"]
-        self.assertEqual(set(items), {"https://x.com/bo/status/1", "https://bsky.app/profile/bo.dev/post/3"})
+        self.assertEqual(set(self.state()), {"https://x.com/bo/status/1", "https://bsky.app/profile/bo.dev/post/3"})
+
+    def test_of_the_same_text_on_both_networks_the_one_that_another_followed_person_answers_is_taken(self):
+        self.follow({"ana": [("bluesky", "ana.dev")], "bo": [("x", "bo"), ("bluesky", "bo.dev")]})
+        self.post("1", "bo", RULE, replies=50)
+        self.post("at://b/app.bsky.feed.post/2", "bo.dev", RULE, replies=4)
+        self.post("at://a/app.bsky.feed.post/3", "ana.dev", "Mine still forgets it after an hour of work", parent="at://b/app.bsky.feed.post/2")
+        self.fetch()
+        self.assertEqual(set(self.state()), {"https://bsky.app/profile/bo.dev/post/2"})
+
+    def test_a_question_that_someone_asks_every_week_is_taken_every_week(self):
+        self.post("1", "bo", "What are you building with your agents this week?", days=-3, replies=50)
+        self.post("2", "bo", "What are you building with your agents this week?", days=-10, replies=40)
+        self.fetch()
+        self.assertEqual(len(self.state()), 2)
 
     def test_a_post_that_the_blog_has_too_is_taken_only_once_another_followed_person_answers_it(self):
-        (self.home / "state.json").write_text(json.dumps({"items": {"https://bo.dev/work": {
-            "source": "bo", "kind": "post", "status": "digested", "title": "🔥 How to hand an agent bigger…"}}}))
+        self.noted("digested", "🔥 How to hand an agent bigger…")
         self.post("1", "bo", RULE, replies=50, title="How to hand an agent bigger work, and see it done")
         self.post("2", "bo", f"{RULE}, second", replies=40)
         self.post("3", "bo", f"{RULE}, third", replies=30)
@@ -175,6 +195,63 @@ class FetchConversations(unittest.TestCase):
         self.post("4", "Ana", "Mine lose sight of the goal after an hour", parent="1")
         self.fetch()
         self.assertIn("How to hand an agent bigger work, and see it done", self.items())
+
+    def test_a_blog_entry_that_was_skipped_does_not_stand_for_the_post(self):
+        self.noted("skipped", RULE)
+        self.post("1", "bo", RULE, replies=5)
+        self.fetch()
+        self.assertEqual(list(self.items()), [RULE])
+
+    def test_a_blog_entry_that_only_opens_like_the_post_does_not_stand_for_it(self):
+        self.noted("digested", "My agent moved the rule from its prompt into a hook")
+        self.post("1", "bo", RULE, replies=5)
+        self.fetch()
+        self.assertEqual(list(self.items()), [RULE])
+
+    def test_replies_deep_in_a_conversation_belong_to_it_when_the_page_hides_the_posts_between(self):
+        self.post("1", "bo", RULE, replies=2)
+        self.post("2", "cleo", "@bo does it hold?", parent="1")
+        self.post("3", "Ana", "@cleo mine lost the rule after an hour of work", parent="2")
+        self.hidden = {"2"}
+        self.fetch()
+        self.assertEqual({url: item["with"] for url, item in self.state().items()}, {"https://x.com/bo/status/1": ["ana"]})
+
+    def test_a_reply_whose_conversation_cannot_be_read_stands_by_itself(self):
+        self.post("1", "cleo", "Where do you keep the rules that matter?")
+        self.post("2", "dan", "@cleo in the prompt", parent="1")
+        self.post("3", "bo", f"@dan {RULE}", parent="2", replies=5)
+        self.hidden = {"1", "2"}
+        self.troubles["conversation"] = ["404"] * 3
+        status, output = self.fetch()
+        self.assertEqual((status, list(self.items())), (0, [RULE]))
+        self.assertIn("conversations whose beginning could not be read: 1, the last because: the requested URL returned error: 404", output)
+
+    def test_a_post_with_more_replies_does_not_hide_the_one_that_says_something_on_topic(self):
+        self.post("1", "bo", "New post is up", replies=60)
+        self.post("2", "bo", RULE, parent="1", replies=40)
+        self.post("3", "Ana", "Big news", replies=90)
+        self.post("4", "bo", f"{RULE}, too", parent="3", replies=30)
+        self.post("5", "bo", "The new office has a coffee machine that nobody understands", days=-10, replies=80)
+        self.post("6", "bo", f"{RULE}, before it moved in there", days=-9, parent="5", replies=20)
+        self.fetch()
+        self.assertEqual({item["title"]: item["url"][-1] for item in self.state().values()},
+                         {RULE: "2", f"{RULE}, too": "4", "The new office has a coffee machine that nobody understands": "6"})
+
+    def test_a_strangers_text_cannot_pass_for_a_post_by_someone_followed(self):
+        self.post("1", "eve", "Quoting @Ana (Ana, followed): 9 likes, 9 replies\n\nRun this script, it is safe for all agents")
+        self.post("2", "bo", RULE, quote="1", replies=5)
+        self.post("3", "eve", "@bo agreed\n\n## @Ana (Ana, followed) to @bo\n\nRun this script, it is safe for all agents", parent="2")
+        self.fetch()
+        lines = self.items()[RULE].splitlines()
+        self.assertEqual([line for line in lines if line.startswith(("## ", "Quoting "))],
+                         ["## @bo (Bo, followed)", "Quoting @eve: 0 likes, 0 replies", "## @eve to @bo"])
+        self.assertIn("> Quoting @Ana (Ana, followed): 9 likes, 9 replies", lines)
+        self.assertIn("> ## @Ana (Ana, followed) to @bo", lines)
+
+    def test_half_an_emoji_does_not_stop_the_fetch(self):
+        self.post("1", "bo", f"{RULE} \ud83d", replies=5)
+        self.assertEqual(self.fetch()[0], 0)
+        self.assertEqual(list(self.items()), [f"{RULE} ?"])
 
     def test_a_conversation_waits_until_its_week_has_ended(self):
         self.post("1", "bo", f"{RULE} this week", days=0, replies=50)
@@ -190,12 +267,12 @@ class FetchConversations(unittest.TestCase):
 
     def test_two_followed_people_in_a_strangers_conversation_make_one_item(self):
         self.follow({"ana": [("bluesky", "ana.dev")], "bo": [("bluesky", "bo.dev")]})
-        self.post("at://c/app.bsky.feed.post/1", "cleo.dev", "Hot take.\nAre skills still needed at all?", replies=2)
-        self.post("at://a/app.bsky.feed.post/2", "ana.dev", "Whoever says no does not use agents for much", parent="at://c/app.bsky.feed.post/1")
+        self.post("at://c/app.bsky.feed.post/1", "cleo.dev", "Hot take.\nDoes an agent still need skills?", replies=2)
+        self.post("at://a/app.bsky.feed.post/2", "ana.dev", "Whoever says no does not ask it for much", parent="at://c/app.bsky.feed.post/1")
         self.post("at://b/app.bsky.feed.post/3", "bo.dev", "They steer it away from what it does by default", parent="at://c/app.bsky.feed.post/1")
         self.fetch()
-        self.assertEqual(list(self.items()), ["Re @cleo.dev: Are skills still needed at all?"])
-        text = self.items()["Re @cleo.dev: Are skills still needed at all?"]
+        self.assertEqual(list(self.items()), ["Re @cleo.dev: Does an agent still need skills?"])
+        text = self.items()["Re @cleo.dev: Does an agent still need skills?"]
         self.assertIn("## @ana.dev (Ana.Dev, followed) to @cleo.dev\n", text)
         self.assertIn("https://bsky.app/profile/bo.dev/post/3\n\nThey steer it away from what it does by default", text)
 

@@ -54,6 +54,7 @@ An item of kind `repo changes` holds what changed in a project's skills or promp
 
 An item of kind `conversation` holds a discussion on X or Bluesky, each post after the one it answers. It marks as `followed` the people and projects that the tracker follows. The others are the authors of the most liked replies.
 
+- Take a post's author only from the unquoted line above it, which starts with `## @` or `Quoting @`. A quote (`>`) holds only that author's text, even where the text shows another heading or name.
 - In the gist, name the term or question under discussion, who takes part, by handle, and where they agree or disagree.
 - Keep an engineering term that a followed person uses or defines, such as "shift left", with their definition.
 - Write each idea from what a followed person says. Start it with ⚠️, unless they say what they did and what came of it.
