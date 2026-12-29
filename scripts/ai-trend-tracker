@@ -941,6 +941,7 @@ class Account:
     source: dict
     feed: dict
     posts: list[Post] = field(default_factory=list)
+    reached: datetime = NOW  # how far back it was read
     cursor: str = ""
     pages: int = 0
     done: bool = False
@@ -1085,8 +1086,8 @@ def read_account(account: Account, since: datetime) -> None:
             account.cursor = cursor
             account.pages += 1
             # Newer posts can follow an old one: a pinned post, or one that a later reply brings along.
-            own = [post.published for post in posts if post.account == account.id]
-            account.done = not cursor or account.pages == ACCOUNT_PAGES or bool(own) and max(own) < since
+            account.reached = max((post.published for post in posts if post.account == account.id), default=account.reached)
+            account.done = not cursor or account.pages == ACCOUNT_PAGES or account.reached < since
     except FetchError as error:
         account.error = str(error)
 
@@ -1223,14 +1224,13 @@ def poll_conversations(registry: dict, accounts: list[Account], state: dict, sin
     counts, notes, unread = Counter(), [], []
     for account in accounts:
         name = f"{NETWORKS[account.feed['kind']]} account {account.feed['handle']}"
-        reached = min((post.published for post in account.posts if post.account == account.id), default=NOW)
         if account.error and not account.posts:
             counts["feed errors"] += 1
             notes.append(f"{name}: {account.error}")
             continue
         counts["feeds read"] += 1
-        if account.error or account.pages == ACCOUNT_PAGES and reached > since:
-            notes.append(f"{name}: read back to {reached.date()} only{f': {account.error}' if account.error else ''}")
+        if account.error or account.pages == ACCOUNT_PAGES and account.reached > since:
+            notes.append(f"{name}: read back to {account.reached.date()} only{f': {account.error}' if account.error else ''}")
     for kind, network in NETWORKS.items():
         failed = [account.error and not account.posts for account in accounts if account.feed["kind"] == kind]
         if failed and all(failed):

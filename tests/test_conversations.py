@@ -79,7 +79,8 @@ class FetchConversations(unittest.TestCase):
             mine = sorted((post for post in self.posts.values() if post["handle"].lower() == handle.lower()),
                           key=lambda post: post["at"], reverse=True)
             if name == "statuses":
-                return json.dumps({"results": [self.x(post) for own in mine for post in [*self.above(own), own]]}).encode()
+                return json.dumps({"results": [self.x(post) for own in mine for post in [*self.above(own), own]],
+                                   "cursor": {"bottom": "more"} if trouble == "more pages" else None}).encode()
             return json.dumps({"feed": [{"post": self.bluesky(own), "reply": {"parent": self.bluesky(self.posts.get(own["parent"]))}}
                                         for own in mine]}).encode()
         if name == "app.bsky.feed.getPostThread":
@@ -215,6 +216,14 @@ class FetchConversations(unittest.TestCase):
         self.assertEqual((status, list(self.items())), (0, [RULE]))
         self.assertIn(60, self.pauses)
         self.assertIn("read 2 of 2 accounts", output)
+
+    def test_an_account_that_fails_halfway_says_how_far_back_it_was_read(self):
+        self.post("1", "bo", RULE, days=-300)
+        self.post("2", "bo", f"{RULE}, new", days=-2, replies=5)
+        self.troubles["bo"] = ["more pages"] + ["404"] * 1000
+        status, output = self.fetch()
+        self.assertEqual((status, list(self.items())), (0, [f"{RULE}, new"]))
+        self.assertIn(f"X account bo: read back to {(self.monday - timedelta(days=2)).date()} only", output)
 
     def test_a_network_that_cannot_be_read_fails_the_fetch_after_the_rest_is_done(self):
         self.follow({"ana": [("bluesky", "ana.dev")], "bo": [("x", "bo")]})
