@@ -575,6 +575,18 @@
    "url": "https://ampcode.com/news/many-many-pucks",
    "words": 93
   },
+  "https://ampcode.com/news/one-file-at-a-time": {
+   "attempts": 1,
+   "file": "items/thorsten-ball/2026-12-28-ah-files-328d87.md",
+   "kind": "post",
+   "published": "2026-12-28T00:00:00+00:00",
+   "seen_at": "2026-12-29T03:51:42+00:00",
+   "source": "thorsten-ball",
+   "status": "pending",
+   "title": "Ah, Files.",
+   "url": "https://ampcode.com/news/one-file-at-a-time",
+   "words": 178
+  },
   "https://ampcode.com/news/one-runner-is-now-enough": {
    "attempts": 1,
    "digested_at": "2026-12-12T16:19:26+00:00",
@@ -2984,6 +2996,17 @@
    "title": "🔥 My home page's /tv room now supports free P2P…",
    "url": "https://justin.searls.co/takes/2026-12-27-11h00m57s/"
   },
+  "https://justin.searls.co/takes/2026-12-28-08h41m14s/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-28T13:41:14+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-29T03:51:42+00:00",
+   "source": "justin-searls",
+   "status": "skipped",
+   "title": "🔥 PSA: in macOS 27.3, an unused Zoom plugin for…",
+   "url": "https://justin.searls.co/takes/2026-12-28-08h41m14s/"
+  },
   "https://lucumr.pocoo.org/2025/11/21/agents-are-hard/": {
    "attempts": 1,
    "digested_at": "2026-12-12T16:19:26+00:00",
@@ -3662,6 +3685,17 @@
    "status": "skipped",
    "title": "Human Need: Beauty",
    "url": "https://newsletter.kentbeck.com/p/human-need-beauty"
+  },
+  "https://newsletter.kentbeck.com/p/human-need-economics-orxx-through": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-28T15:42:30+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-29T03:51:42+00:00",
+   "source": "kent-beck",
+   "status": "skipped",
+   "title": "Human Need: Economics OrXX Through Humanity",
+   "url": "https://newsletter.kentbeck.com/p/human-need-economics-orxx-through"
   },
   "https://newsletter.kentbeck.com/p/human-need-flow": {
    "attempts": 1,
@@ -4868,6 +4902,17 @@
    "url": "https://www.latent.space/p/ai-engineer",
    "words": 2368
   },
+  "https://www.latent.space/p/ai-media-2026/": {
+   "attempts": 1,
+   "kind": "post",
+   "published": "2026-12-28T15:00:00+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-29T03:51:42+00:00",
+   "source": "swyx",
+   "status": "skipped",
+   "title": "AI Media in 2026: The Rise of AI Entertainment and Interactive Worlds — Latent Space",
+   "url": "https://www.latent.space/p/ai-media-2026/"
+  },
   "https://www.latent.space/p/aisys/": {
    "attempts": 1,
    "digested_at": "2026-12-12T16:19:26+00:00",
@@ -5404,6 +5449,18 @@
    "url": "https://github.com/EveryInc/compound-engineering-plugin/compare/2797c4f322fd...0f34f50bb635",
    "words": 7293
   },
+  "repo:https://github.com/EveryInc/compound-engineering-plugin@218571a3e063c4d6129809bf177513b24fd4237f": {
+   "attempts": 1,
+   "file": "items/compound-engineering/2026-12-29-everyinc-compound-engineering-plugin-7-commits-to-skills-age-b3b4c3.md",
+   "kind": "repo changes",
+   "published": "2026-12-29T03:07:14+00:00",
+   "seen_at": "2026-12-29T03:51:42+00:00",
+   "source": "compound-engineering",
+   "status": "pending",
+   "title": "EveryInc/compound-engineering-plugin: 7 commits to skills/, .agents/skills/, docs/solutions/skill-design/",
+   "url": "https://github.com/EveryInc/compound-engineering-plugin/compare/968d5ad445a5...218571a3e063",
+   "words": 3012
+  },
   "repo:https://github.com/EveryInc/compound-engineering-plugin@2797c4f322fdd0a11a7f3b1087599fa84442f084": {
    "attempts": 1,
    "file": "items/compound-engineering/2026-12-18-everyinc-compound-engineering-plugin-21-commits-to-skills-ag-b1e433.md",
@@ -5429,6 +5486,18 @@
    "title": "EveryInc/compound-engineering-plugin: 51 commits to skills/, .agents/skills/, docs/solutions/skill-design/",
    "url": "https://github.com/EveryInc/compound-engineering-plugin/compare/0f34f50bb635...968d5ad445a5",
    "words": 10506
+  },
+  "repo:https://github.com/Fission-AI/OpenSpec@59501036257ba732b3e1da7cc93431f65c1fc644": {
+   "attempts": 1,
+   "file": "items/openspec/2026-12-29-fission-ai-openspec-3-commits-to-skills-agents-skills-39de53.md",
+   "kind": "repo changes",
+   "published": "2026-12-29T02:06:48+00:00",
+   "seen_at": "2026-12-29T03:51:42+00:00",
+   "source": "openspec",
+   "status": "pending",
+   "title": "Fission-AI/OpenSpec: 3 commits to skills/, .agents/skills/",
+   "url": "https://github.com/Fission-AI/OpenSpec/compare/a3a5b0425e04...59501036257b",
+   "words": 9044
   },
   "repo:https://github.com/Fission-AI/OpenSpec@a3a5b0425e0499d126e8bd320d6cbca0e59a645b": {
    "attempts": 1,
@@ -5508,6 +5577,18 @@
    "url": "https://github.com/blader/humanizer/compare/a32f24407364...772ddef05eac",
    "words": 10081
   },
+  "repo:https://github.com/blader/humanizer@897c4c2d4ba6af94e842382c0a1df9fea419e121": {
+   "attempts": 1,
+   "file": "items/humanizer/2026-12-28-blader-humanizer-4-commits-to-the-repository-8b1dc3.md",
+   "kind": "repo changes",
+   "published": "2026-12-28T16:21:25+00:00",
+   "seen_at": "2026-12-29T03:51:42+00:00",
+   "source": "humanizer",
+   "status": "pending",
+   "title": "blader/humanizer: 4 commits to the repository",
+   "url": "https://github.com/blader/humanizer/compare/772ddef05eac...897c4c2d4ba6",
+   "words": 1927
+  },
   "repo:https://github.com/garrytan/gstack@126c6751e6440617cd1bc82ec811ef0270712652": {
    "attempts": 1,
    "file": "items/garry-tan/2026-12-28-garrytan-gstack-50-commits-to-skill-md-tmpl-4975cd.md",
@@ -5520,6 +5601,18 @@
    "title": "garrytan/gstack: 50 commits to *SKILL.md.tmpl",
    "url": "https://github.com/garrytan/gstack/compare/e22938fe217e...126c6751e644",
    "words": 10585
+  },
+  "repo:https://github.com/garrytan/gstack@a101be7f5448a6c198a99759072614f1cf7cca74": {
+   "attempts": 1,
+   "file": "items/garry-tan/2026-12-29-garrytan-gstack-6-commits-to-skill-md-tmpl-e0585c.md",
+   "kind": "repo changes",
+   "published": "2026-12-29T03:51:25+00:00",
+   "seen_at": "2026-12-29T03:51:42+00:00",
+   "source": "garry-tan",
+   "status": "pending",
+   "title": "garrytan/gstack: 6 commits to *SKILL.md.tmpl",
+   "url": "https://github.com/garrytan/gstack/compare/126c6751e644...a101be7f5448",
+   "words": 4208
   },
   "repo:https://github.com/garrytan/gstack@a9845eba4c356beb414f5c0f288c6ba26cf3c6bc": {
    "attempts": 1,
@@ -5546,6 +5639,18 @@
    "title": "garrytan/gstack: 5 commits to *SKILL.md.tmpl",
    "url": "https://github.com/garrytan/gstack/compare/a9845eba4c35...e22938fe217e",
    "words": 1640
+  },
+  "repo:https://github.com/mattpocock/skills@558baad362af1352fb24c7998d758ba15ed8d581": {
+   "attempts": 1,
+   "file": "items/matt-pocock/2026-12-28-mattpocock-skills-1-commit-to-the-repository-bdcdc3.md",
+   "kind": "repo changes",
+   "published": "2026-12-28T16:13:12+00:00",
+   "seen_at": "2026-12-29T03:51:42+00:00",
+   "source": "matt-pocock",
+   "status": "pending",
+   "title": "mattpocock/skills: 1 commit to the repository",
+   "url": "https://github.com/mattpocock/skills/compare/a4351dd7ce7a...558baad362af",
+   "words": 1146
   },
   "repo:https://github.com/mattpocock/skills@6634aff3416b6cd9cc6ac825ab68349096ff35eb": {
    "attempts": 1,
@@ -5958,6 +6063,17 @@
    "title": "Which One Should You Use: Fable 5.2 or Opus 5.5",
    "url": "https://www.youtube.com/shorts/7XC1A1TXMok"
   },
+  "yt:86bbfbOkC_Y": {
+   "attempts": 1,
+   "kind": "video",
+   "published": "2026-12-28T15:03:21+00:00",
+   "reason": "off topic",
+   "seen_at": "2026-12-29T03:51:42+00:00",
+   "source": "swyx",
+   "status": "skipped",
+   "title": "AI Engineer Rewind 2026 — 24 Hours of the Best AI Engineering Talks of the Year",
+   "url": "https://www.youtube.com/watch?v=86bbfbOkC_Y"
+  },
   "yt:8BD6w5wELRo": {
    "attempts": 1,
    "digested_at": "2026-12-12T16:19:26+00:00",
@@ -6187,6 +6303,17 @@
    "status": "skipped",
    "title": "Eight Claude Code Sessions, One Conversation",
    "url": "https://www.youtube.com/shorts/CFDid-L4ZOE"
+  },
+  "yt:CT_DhVgO4Y4": {
+   "attempts": 1,
+   "kind": "video",
+   "published": "2026-12-29T03:00:02+00:00",
+   "reason": "a YouTube Short",
+   "seen_at": "2026-12-29T03:51:42+00:00",
+   "source": "swyx",
+   "status": "skipped",
+   "title": "The Agent Made Up an Email. The Judge Approved It.",
+   "url": "https://www.youtube.com/shorts/CT_DhVgO4Y4"
   },
   "yt:D8PikZ1KhUo": {
    "attempts": 1,
@@ -6892,6 +7019,18 @@
    "url": "https://www.youtube.com/watch?v=XR8DKGE-fMM",
    "words": 5797
   },
+  "yt:XZcVa0TcgEE": {
+   "attempts": 1,
+   "file": "items/indydevdan/2026-12-28-gpt-live-1-2-builds-with-me-video-prompts-with-pi-astra-and-142438.md",
+   "kind": "video",
+   "published": "2026-12-28T14:00:33+00:00",
+   "seen_at": "2026-12-29T03:51:42+00:00",
+   "source": "indydevdan",
+   "status": "pending",
+   "title": "GPT-Live-1.2 Builds WITH Me: VIDEO Prompts with Pi, Astra, and Herdr",
+   "url": "https://www.youtube.com/watch?v=XZcVa0TcgEE",
+   "words": 6041
+  },
   "yt:XtykeVoSmP8": {
    "attempts": 1,
    "digested_at": "2026-12-12T16:19:26+00:00",
@@ -7447,6 +7586,17 @@
    "url": "https://www.youtube.com/watch?v=rmvDxxNubIg",
    "words": 4535
   },
+  "yt:sarJmP5fFbw": {
+   "attempts": 1,
+   "kind": "video",
+   "published": "2026-12-28T15:00:18+00:00",
+   "reason": "a YouTube Short",
+   "seen_at": "2026-12-29T03:51:42+00:00",
+   "source": "swyx",
+   "status": "skipped",
+   "title": "Turn Your Last 1,000 Review Comments Into 20 Checks",
+   "url": "https://www.youtube.com/shorts/sarJmP5fFbw"
+  },
   "yt:tc8GNdrhozA": {
    "attempts": 1,
    "kind": "video",
@@ -7627,55 +7777,55 @@
  },
  "repos": {
   "https://github.com/EveryInc/compound-engineering-plugin": {
-   "checked_at": "2026-12-28T10:00:04+00:00",
-   "head": "968d5ad445a5f8d4844f3174a0834606cf334373"
+   "checked_at": "2026-12-29T03:51:42+00:00",
+   "head": "218571a3e063c4d6129809bf177513b24fd4237f"
   },
   "https://github.com/Fission-AI/OpenSpec": {
-   "checked_at": "2026-12-28T10:00:04+00:00",
-   "head": "a3a5b0425e0499d126e8bd320d6cbca0e59a645b"
+   "checked_at": "2026-12-29T03:51:42+00:00",
+   "head": "59501036257ba732b3e1da7cc93431f65c1fc644"
   },
   "https://github.com/addyosmani/agent-skills": {
-   "checked_at": "2026-12-28T10:00:04+00:00",
+   "checked_at": "2026-12-29T03:51:42+00:00",
    "head": "702dac3bb2282d8c88c003acb15070e21331cd08"
   },
   "https://github.com/anthropics/skills": {
-   "checked_at": "2026-12-28T10:00:04+00:00",
+   "checked_at": "2026-12-29T03:51:42+00:00",
    "head": "719bc4d770751e89b8937629f83a2f87bcdef070"
   },
   "https://github.com/blader/humanizer": {
-   "checked_at": "2026-12-28T10:00:04+00:00",
-   "head": "772ddef05eaca885ea74a24eb3ff56c96a200a3b"
+   "checked_at": "2026-12-29T03:51:42+00:00",
+   "head": "897c4c2d4ba6af94e842382c0a1df9fea419e121"
   },
   "https://github.com/garrytan/gstack": {
-   "checked_at": "2026-12-28T10:00:04+00:00",
-   "head": "126c6751e6440617cd1bc82ec811ef0270712652"
+   "checked_at": "2026-12-29T03:51:42+00:00",
+   "head": "a101be7f5448a6c198a99759072614f1cf7cca74"
   },
   "https://github.com/mattpocock/skills": {
-   "checked_at": "2026-12-28T10:00:04+00:00",
-   "head": "a4351dd7ce7ab86cc94a183efb05abaccbae2470"
+   "checked_at": "2026-12-29T03:51:42+00:00",
+   "head": "558baad362af1352fb24c7998d758ba15ed8d581"
   },
   "https://github.com/mitsuhiko/agent-stuff": {
-   "checked_at": "2026-12-28T10:00:04+00:00",
+   "checked_at": "2026-12-29T03:51:42+00:00",
    "head": "0865c849befd2021490679f96a8dee58c84ac857"
   },
   "https://github.com/obra/superpowers": {
-   "checked_at": "2026-12-28T10:00:04+00:00",
+   "checked_at": "2026-12-29T03:51:42+00:00",
    "head": "522986dabe61efd8bee711a6ffe30df679cf6195"
   },
   "https://github.com/openai/codex": {
-   "checked_at": "2026-12-28T10:00:04+00:00",
-   "head": "8eb11e410dab255ba2cb9ab4545b73e4805a3e1a"
+   "checked_at": "2026-12-29T03:51:42+00:00",
+   "head": "cfbdbdcc4a6308425c91e70d30fca332f1bdd530"
   },
   "https://github.com/steipete/agent-scripts": {
-   "checked_at": "2026-12-28T10:00:04+00:00",
+   "checked_at": "2026-12-29T03:51:42+00:00",
    "head": "77fc218f56e3bedcbb881d2bab529d34e83a0267"
   },
   "https://github.com/t3dotgg/tstack": {
-   "checked_at": "2026-12-28T10:00:04+00:00",
+   "checked_at": "2026-12-29T03:51:42+00:00",
    "head": "b4260d887cf22bd26617cdf86847138577d46414"
   },
   "https://github.com/vercel-labs/agent-skills": {
-   "checked_at": "2026-12-28T10:00:04+00:00",
+   "checked_at": "2026-12-29T03:51:42+00:00",
    "head": "18e8440f8e9eebe072fe1617bf19af957e942a97"
   }
  },
