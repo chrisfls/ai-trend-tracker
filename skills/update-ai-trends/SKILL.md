@@ -16,7 +16,7 @@ Fetch what the tracker's sources published since its last run, write a note on e
 ## Steps
 
 1. Switch to `master` and run `git pull --ff-only`, from `upstream` in a fork. Then create a branch, `update-<YYYY-MM-DD>`.
-2. Run `scripts/ai-trend-tracker fetch`, with `--since <days>` and `--source <name>` when the user gives them. Report each feed error to the user.
+2. Run `scripts/ai-trend-tracker fetch`, with `--since <days>` and `--source <name>` when the user gives them. Run it in the background, because reading X can take over 20 minutes. Report each feed error to the user. When it exits with 3, it read no account of X, or none of Bluesky: tell the user, and go on.
 3. Run `scripts/ai-trend-tracker list`. Each pending item whose note column shows `-` needs a note. When none does, tell the user and stop.
 4. Have subagents write those notes, as `references/notes.md` says.
 5. Run `scripts/ai-trend-tracker index`, and fix each note it names, until it exits 0.

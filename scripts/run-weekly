@@ -7,16 +7,17 @@
 # Runs in the clone that holds it, which must be on master with a clean working tree, and
 # pushes to its origin. Each run:
 #   1. Pulls master, fetches the last 14 days, and has Claude Code note each item without a
-#      note, as references/notes.md says, in batches of about 95,000 words. Claude Code gets
-#      no shell and no web access, and may write only under notes/.
+#      note, as references/notes.md says, in batches of about 95,000 words and at most 50
+#      items. Claude Code gets no shell and no web access, and may write only under notes/.
 #   2. Rebuilds INDEX.md, with one repair pass when a note breaks it, then commits and pushes
 #      the notes, INDEX.md and state.json.
 #   3. Unless the release newsletter-<today> exists, or the last newsletter-* release is under
 #      6 days old, has Claude Code write newsletters/<today>.md from the notes that `news`
 #      lists, commits and pushes it, publishes it, and commits and pushes the items that
 #      publish marked. A newsletter that is committed but unpublished is published as it is.
-# A batch that fails is noted again by the next run. Any failure exits 1, and shows a macOS
-# notification when osascript exists.
+# A batch that fails is noted again by the next run. When no account of X, or none of Bluesky,
+# can be read, the run does the rest before it fails, and the next run reads them again. Any
+# failure exits 1, and shows a macOS notification when osascript exists.
 #
 # --dry-run runs Claude Code as a real run does, but commits, pushes and publishes nothing:
 # it leaves the notes and the newsletter in the working tree, and runs publish --dry-run.
@@ -55,13 +56,18 @@ main() {
   git pull --ff-only --quiet
 
   log "fetching"
-  "$tracker" fetch --since 14 || fail "every feed failed"
+  local batches batch fetched=0 problem=""
+  "$tracker" fetch --since 14 || fetched=$?
+  case $fetched in
+    0) ;;
+    3) problem="a whole network, X or Bluesky, could not be read" ;;
+    *) fail "the fetch failed" ;;
+  esac
 
-  local batches failed=0 batch
   batches=$(mktemp -d)
-  "$tracker" list | awk -F'\t' -v dir="$batches" -v cap=95000 '
+  "$tracker" list | awk -F'\t' -v dir="$batches" -v cap=95000 -v items=50 '
     NF == 9 && NR > 1 && $9 == "-" {
-      if (n && words + $4 > cap) { n = 0; words = 0; batch++ }
+      if (n && (words + $4 > cap || n == items)) { n = 0; words = 0; batch++ }
       print > (dir "/" sprintf("%03d", batch)); n++; words += $4
     }'
   for batch in "$batches"/*; do
@@ -69,7 +75,7 @@ main() {
     log "noting batch $(basename "$batch"), items: $(wc -l < "$batch" | tr -d ' ')"
     if ! write_notes "$batch"; then
       log "batch $(basename "$batch") failed; the next run notes its items"
-      failed=1
+      problem="a batch of notes failed"
     fi
   done
   rm -rf "$batches"
@@ -86,7 +92,7 @@ main() {
   fi
 
   newsletter "$dry_run"
-  (( failed == 0 )) || fail "a batch of notes failed; see the log"
+  [[ -z $problem ]] || fail "$problem; see the log"
   log "done"
 }
 
