@@ -70,8 +70,9 @@ the window and the keyword filter, and their kind is "pinnacle post" or "pinnacl
 
 The feed kinds x and bluesky follow an account of the source, named by "handle", without the
 @. fetch reads their posts and replies of the last 14 days, and makes one item of kind
-"conversation" for each conversation it takes: the followed people's posts, the posts they
-answer and quote, an X article in full, and the 15 most liked other replies. It takes:
+"conversation" for each conversation it takes: the followed people's posts, with their X
+articles in full, the posts they answer and quote, and the 15 most liked other replies. It
+takes:
   - each conversation in which two or more sources take part, by posting, replying or being
     quoted. Its item in state.json names the others under "with".
   - from each source, the 2 other conversations of each week with the most replies, 5 or more.
@@ -990,14 +991,22 @@ def read_posts(reader, *args):
         raise FetchError(f"an answer of another form: {error!r}") from error
 
 
+def article_text(article: dict) -> str:
+    """An X article's text with its code, or its opening when that is all that the answer holds."""
+    content = article.get("content") or {}
+    code = {str(entity["key"]): entity["value"]["data"].get("markdown") for entity in content.get("entityMap") or []}
+    parts = []
+    for block in content.get("blocks") or []:
+        parts += [block["text"], *(code.get(str(span["key"])) for span in block.get("entityRanges") or [])]
+    return "\n\n".join(part.strip() for part in parts if part and part.strip()) or f"{article.get('preview_text') or ''}…"
+
+
 def x_post(raw: dict | None) -> Post | None:
     """A post in FxTwitter's form, or None for one that X no longer shows."""
     if not raw or not raw.get("author"):
         return None
-    article, text = raw.get("article") or {}, raw.get("text") or ""
-    if article:  # a long piece: a timeline gives only its opening, and a conversation all of it
-        blocks = [block.get("text", "").strip() for block in (article.get("content") or {}).get("blocks") or []]
-        text = "\n\n".join(filter(None, blocks)) or f"{article.get('preview_text') or ''}…"
+    article = raw.get("article") or {}
+    text = article_text(article) if article else raw.get("text") or ""
     return Post(id=raw["id"], parent=(raw.get("replying_to") or {}).get("status") or "", network="x",
                 handle=raw["author"]["screen_name"], name=raw["author"].get("name") or "", url=raw["url"],
                 title=article.get("title") or "", text=text,
@@ -1129,23 +1138,28 @@ def find_conversations(registry: dict, accounts: list[Account], since: datetime,
 def choose_conversations(found: list[Conversation], state: dict) -> list[Conversation]:
     """Those between sources, and each source's own with the most replies each week, less what earlier runs took."""
     week = lambda moment: moment.isocalendar()[:2]
-    taken, titles, chosen = Counter(), set(), []
+    opening = lambda title: tuple(re.sub(r"[^\w\s]", "", title.lower()).split()[:6])  # blogs cut and decorate titles
+    taken, titles, openings, chosen = Counter(), set(), set(), []
     for item in state["items"].values():
-        if item["kind"] == "conversation" and item["status"] != "failed":
-            titles.add((item["source"], item["title"]))
-            if not item.get("with"):
-                taken[item["source"], week(parse_date(item["published"]))] += 1
+        if item["status"] == "failed":
+            continue
+        if item["kind"] != "conversation":
+            openings.add((item["source"], opening(item["title"])))
+            continue
+        titles.add((item["source"], item["title"]))
+        if not item.get("with"):
+            taken[item["source"], week(parse_date(item["published"]))] += 1
     for conversation in sorted(found, key=lambda conversation: conversation.focus.replies, reverse=True):
-        focus, name = conversation.focus, conversation.source["name"]
+        focus, name, title = conversation.focus, conversation.source["name"], conversation.title
         # People post the same text on both networks, so a title counts once.
-        if not is_open(state, conversation.root.url) or (name, conversation.title) in titles:
+        if not is_open(state, conversation.root.url) or (name, title) in titles:
             continue
         if not conversation.others:
-            if (focus.replies < MIN_REPLIES or not focus.says_enough
+            if (focus.replies < MIN_REPLIES or not focus.says_enough or (name, opening(title)) in openings
                     or taken[name, week(focus.published)] >= WEEKLY_CONVERSATIONS):
                 continue
             taken[name, week(focus.published)] += 1
-        titles.add((name, conversation.title))
+        titles.add((name, title))
         chosen.append(conversation)
     return chosen
 

@@ -99,10 +99,12 @@ class FetchConversations(unittest.TestCase):
 
     def x(self, post, whole=False):
         parent = self.posts.get(post["parent"])
+        blocks = [{"type": "unstyled", "text": post["text"]}, {"type": "atomic", "text": " ", "entityRanges": [{"key": 0}]}]
+        code = [{"key": "0", "value": {"type": "MARKDOWN", "data": {"markdown": "```\nShow me that it fails\n```"}}}]
         article = {"title": post["title"], "preview_text": post["text"][:10],
-                   "content": {"blocks": [{"text": post["text"]}] if whole else []}} if post["title"] else None
-        return {"id": post["id"], "url": f"https://x.com/{post['handle']}/status/{post['id']}", "article": article,
-                "text": "https://x.com/i/article/1" if article else post["text"],
+                   "content": {"blocks": blocks, "entityMap": code} if whole else {"blocks": [], "entityMap": []}}
+        return {"id": post["id"], "url": f"https://x.com/{post['handle']}/status/{post['id']}", "article": article if post["title"] else None,
+                "text": "https://x.com/i/article/1" if post["title"] else post["text"],
                 "author": {"screen_name": post["handle"], "name": post["handle"].title()},
                 "likes": post["likes"], "replies": post["replies"], "created_timestamp": post["at"].timestamp(),
                 "replying_to": {"screen_name": parent["handle"], "status": parent["id"]} if parent else None,
@@ -152,6 +154,27 @@ class FetchConversations(unittest.TestCase):
             self.fetch()
             self.assertEqual(set(self.items()), {f"{RULE}, first", f"{RULE}, second"})
 
+    def test_the_same_text_on_both_networks_is_one_conversation(self):
+        self.follow({"bo": [("x", "bo"), ("bluesky", "bo.dev")]})
+        self.post("1", "bo", RULE, replies=50)
+        self.post("at://b/app.bsky.feed.post/2", "bo.dev", RULE, replies=40)
+        self.post("at://b/app.bsky.feed.post/3", "bo.dev", f"{RULE}, second", replies=30)
+        self.fetch()
+        items = json.loads((self.home / "state.json").read_text())["items"]
+        self.assertEqual(set(items), {"https://x.com/bo/status/1", "https://bsky.app/profile/bo.dev/post/3"})
+
+    def test_a_post_that_the_blog_has_too_is_taken_only_once_another_followed_person_answers_it(self):
+        (self.home / "state.json").write_text(json.dumps({"items": {"https://bo.dev/work": {
+            "source": "bo", "kind": "post", "status": "digested", "title": "🔥 How to hand an agent bigger…"}}}))
+        self.post("1", "bo", RULE, replies=50, title="How to hand an agent bigger work, and see it done")
+        self.post("2", "bo", f"{RULE}, second", replies=40)
+        self.post("3", "bo", f"{RULE}, third", replies=30)
+        self.fetch()
+        self.assertEqual(set(self.items()), {f"{RULE}, second", f"{RULE}, third"})
+        self.post("4", "Ana", "Mine lose sight of the goal after an hour", parent="1")
+        self.fetch()
+        self.assertIn("How to hand an agent bigger work, and see it done", self.items())
+
     def test_a_conversation_waits_until_its_week_has_ended(self):
         self.post("1", "bo", f"{RULE} this week", days=0, replies=50)
         self.post("2", "bo", f"{RULE} last week", days=-0.01, replies=5)
@@ -182,6 +205,7 @@ class FetchConversations(unittest.TestCase):
         self.fetch()
         text = self.items()["How to hand an agent bigger work"]
         self.assertIn("Article: How to hand an agent bigger work\n\nAn agent needs a goal, and a check that it can see fail.", text)
+        self.assertIn("```\nShow me that it fails\n```", text)
         self.assertIn("> Article: Rules that agents keep\n> \n> Prompts ar…", text)
 
     def test_an_account_that_fails_or_gives_an_empty_page_is_read_again_later(self):
