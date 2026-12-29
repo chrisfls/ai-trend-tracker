@@ -24,10 +24,11 @@
       "person": "Lauren Tan",
       "handle": "@poteto",
       "group": "minimalist",
-      "links": ["https://no.lol"],
-      "notes": "no.lol has had no AI posts since 2020; her talks arrive through the swyx source's YouTube feed, and her best ones are pinnacle pieces here.",
+      "links": ["https://no.lol", "https://github.com/cursor/plugins/tree/main/pstack"],
+      "notes": "no.lol has had no AI posts since 2020; her talks arrive through the swyx source's YouTube feed, and her best ones are pinnacle pieces here. pstack, her plugin, lives in a folder of cursor/plugins, so the repo feed reads only its skills and agents.",
       "feeds": [
         {"url": "https://www.no.lol/rss.xml"},
+        {"kind": "repo", "url": "https://github.com/cursor/plugins", "paths": ["pstack/skills/", "pstack/agents/"]},
         {"kind": "x", "handle": "poteto"}
       ],
       "pinnacle": [
@@ -580,6 +581,16 @@
         {"kind": "repo", "url": "https://github.com/blader/humanizer"},
         {"url": "https://github.com/blader/humanizer/releases.atom", "filter": false, "page": false},
         {"kind": "x", "handle": "blader"}
+      ]
+    },
+    {
+      "name": "chrisfls-stack",
+      "person": "chrisfls",
+      "group": "projects",
+      "links": ["https://github.com/chrisfls/chrisfls-stack"],
+      "notes": "The agent stack of this tracker's maintainer, for Claude Code and Amp. A week's diff of its skills passes the 60,000 characters that an item keeps, so the commit list shows the rest. Each openai.yaml is generated, so the repo feed leaves it out.",
+      "feeds": [
+        {"kind": "repo", "url": "https://github.com/chrisfls/chrisfls-stack", "paths": ["skills/", ":(exclude)*openai.yaml"]}
       ]
     }
   ]
