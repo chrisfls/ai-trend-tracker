@@ -5,9 +5,9 @@ Run it from anywhere: it works on the repository that holds it. Polls the RSS, A
 YouTube feeds that sources.json, at the repository's root, lists, keeps the entries about
 AI, and caches each one as a Markdown file: the article's text, or the video's description
 and cleaned transcript. It also caches each source's "pinnacle" pieces, its most
-influential posts and videos, once, whatever their date, and the changes to the Git
-repositories it follows. state.json records every entry it has decided on, so each run
-fetches only what is new.
+influential posts and videos, once, whatever their date, the changes to the Git
+repositories it follows, and the conversations of the X and Bluesky accounts it follows.
+state.json records every entry it has decided on, so each run fetches only what is new.
 
 Usage:
   ai-trend-tracker fetch [--since DAYS] [--source NAME]...
@@ -70,6 +70,25 @@ short entry's feed text instead of fetching its page. A source's "pinnacle" list
 by url, a page or a YouTube video, with an optional title and published date; they skip
 the window and the keyword filter, and their kind is "pinnacle post" or "pinnacle video".
 
+The feed kinds x and bluesky follow an account of the source, named by "handle", without the
+@. fetch reads their posts and replies of the last 14 days, and makes one item of kind
+"conversation" for each conversation it takes: the followed people's posts, with their X
+articles in full, the posts they answer and quote, and the 15 most liked other replies. It
+takes:
+  - each conversation in which two or more sources take part, by posting, replying or being
+    quoted. Its item in state.json names the others under "with".
+  - from each source, the 2 other conversations of each week with the most replies, 5 or more,
+    except those that start with a text that its blog has too, or its account on the other
+    network.
+A post of under 8 words, links and mentions aside, does not count, and is kept only when a
+post that is kept answers it. A conversation waits until its week, Monday to Sunday in UTC,
+has ended, so that its replies are in. It is taken once, so what people add after that is left
+out. The posts of a conversation between sources, or else the source's own post, must match
+the keyword group coding-agents, unless the feed's "keywords" names others or its "filter" is
+false. X is read through FxTwitter, a free service that needs no account. It fails for some
+accounts for minutes at a time, so fetch tries those again after 1, 2 and 4 minutes, and the
+next fetch takes what is still missing.
+
 Files live in the repository that holds this script, or in AI_TRENDS_HOME when it is set,
 such as a copy to test on: state.json; items/<source>/, a local cache that Git ignores,
 because the items are other people's work; notes/<source>/, one note per item under the
@@ -83,7 +102,8 @@ the youtube_transcript_api command of the pip package youtube-transcript-api as 
 publish needs gh, signed in.
 Exit status: 0 on success; 1 when every feed failed, transcript found none, resolve found no
 feed, done left an item without a note, index found a bad note, or publish failed; 2 for a
-usage or registry error.
+usage or registry error; 3 when fetch could read no account of X, or none of Bluesky, and did
+the rest.
 """
 
 from __future__ import annotations
@@ -99,13 +119,16 @@ import subprocess
 import sys
 import tempfile
 import textwrap
+import time
 import xml.etree.ElementTree as ET
-from collections import Counter
+from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, quote, urlencode, urljoin, urlsplit, urlunsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "sources.json"
@@ -120,6 +143,18 @@ DIFF_CHARS = 60000  # the most of a repo's diff that its item keeps
 EMPTY_TREE = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"  # Git's empty tree, for a repo younger than the window
 NEWS_DAYS = 14  # how recent an item must be for the newsletter
 ANY_AGE_DAYS = 36500  # a window that leaves no item out
+NETWORKS = {"x": "X", "bluesky": "Bluesky"}  # the feed kinds that follow an account
+X_API = "https://api.fxtwitter.com/2"
+BLUESKY_API = "https://public.api.bsky.app/xrpc"
+CONVERSATION_DAYS = 14
+WEEKLY_CONVERSATIONS = 2  # the most taken from a source for a week, besides those with other sources
+MIN_REPLIES = 5  # the fewest replies of a post that starts one of those
+MIN_WORDS = 8  # a post with fewer words adds nothing to a conversation
+TOP_REPLIES = 15
+REPLY_CHARS = 1500  # how much a conversation's item keeps of a post by someone not followed
+ACCOUNT_PAGES = 40  # about 1,300 posts on X
+ROUND_PAUSES = (0, 60, 120, 240)  # seconds before each round of reading the accounts that are left
+READERS = 4  # accounts read at once
 
 
 class FetchError(Exception):
@@ -179,7 +214,8 @@ def parse_date(value: str | None) -> datetime | None:
         return None
     moment = None
     try:
-        moment = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        # Bluesky's dates have up to 9 decimals, and Python 3.9 reads only 3 or 6.
+        moment = datetime.fromisoformat(re.sub(r"\.\d+", "", value.replace("Z", "+00:00")))
     except ValueError:
         try:
             moment = parsedate_to_datetime(value)
@@ -663,8 +699,10 @@ def load_sources() -> dict:
     groups = registry.get("keywords", {})
     for source in registry["sources"]:
         for feed in source["feeds"]:
-            if feed.get("kind", "feed") not in ("feed", "youtube", "links", "repo"):
+            if feed.get("kind", "feed") not in ("feed", "youtube", "links", "repo", *NETWORKS):
                 die(f"{source['name']}: unknown feed kind {feed['kind']}")
+            if feed.get("kind") in NETWORKS and not re.fullmatch(r"[\w.-]+", feed.get("handle", "")):
+                die(f"{source['name']}: a feed of kind {feed['kind']} needs a handle, without the @")
             if feed.get("kind") == "repo" and not re.match(r"https://[^/]+/[^/]+/[^/]+", feed.get("url", "")):
                 die(f"{source['name']}: a repo feed needs the https url of a repository")
             if not isinstance(feed.get("paths", []), list):
@@ -818,6 +856,8 @@ def poll(registry: dict, source: dict, state: dict, since: datetime) -> tuple[Co
             decide(state, key, item, lambda item, piece=piece: take_pinnacle(source, piece, item), counts, notes)
     for feed in source["feeds"]:
         kind = feed.get("kind", "feed")
+        if kind in NETWORKS:  # poll_conversations reads the accounts of every source together
+            continue
         if kind == "repo":
             poll_repo(source, feed, state, since, counts, notes)
             continue
@@ -875,6 +915,386 @@ def poll_repo(source: dict, feed: dict, state: dict, since: datetime, counts: Co
     save_state(state)
 
 
+# Conversations on X and Bluesky
+
+
+@dataclass
+class Post:
+    id: str
+    parent: str  # the id of the post it answers, or ""
+    network: str
+    handle: str
+    name: str
+    url: str
+    title: str  # an X article's title, or ""
+    text: str
+    published: datetime
+    likes: int
+    replies: int
+    quoted: Post | None
+
+    @property
+    def account(self) -> tuple[str, str]:
+        return self.network, self.handle.lower()
+
+    @property
+    def says_enough(self) -> bool:
+        return count_words(f"{self.title} {self.text}") >= MIN_WORDS
+
+
+@dataclass
+class Account:
+    """An account to read, and what this run has read of it."""
+    source: dict
+    feed: dict
+    posts: list[Post] = field(default_factory=list)
+    reached: datetime = NOW  # how far back it was read
+    cursor: str = ""
+    pages: int = 0
+    done: bool = False
+    error: str = ""
+
+    @property
+    def id(self) -> tuple[str, str]:
+        return self.feed["kind"], self.feed["handle"].lower()
+
+
+@dataclass
+class Conversation:
+    source: dict
+    focus: Post  # the source's post with the most replies
+    root: Post
+    posts: dict[str, Post]
+    others: list[str]  # the other sources that take part
+
+    @property
+    def title(self) -> str:
+        """The first line of some length of its first post, or of the focus when that one says
+        too little, naming the author when it is someone else."""
+        post = self.root if self.root.says_enough else self.focus
+        text = post.title or re.sub(r"^(@[\w.-]+\s+)+", "", post.text)
+        title = short_title(next((line for line in text.splitlines() if count_words(line) >= 5), text))
+        return title if post.account == self.focus.account else f"Re @{post.handle}: {title}"
+
+    @property
+    def item(self) -> dict:
+        item = {"source": self.source["name"], "kind": "conversation", "title": self.title, "url": self.focus.url,
+                "published": iso(self.focus.published)}
+        return {**item, "with": self.others} if self.others else item
+
+
+def count_words(text: str) -> int:
+    """How many words a post says, links and mentions aside."""
+    return len(re.sub(r"https?://\S+|@[\w.-]+", " ", text).split())
+
+
+def read_json(url: str) -> dict:
+    """An API's answer, asked for up to 3 times, because FxTwitter fails now and then."""
+    for wait in (2, 2, 0):
+        try:
+            # A cut text can end in half an emoji, which no file can hold: a "?" takes its place.
+            return json.loads(json.dumps(json.loads(http_get(url)), ensure_ascii=False).encode("utf-8", "replace"))
+        except (FetchError, ValueError) as caught:
+            error = str(caught)
+        time.sleep(wait)
+    raise FetchError(error)
+
+
+def read_posts(reader, *args):
+    """What a reader below returns, or a FetchError when the service has changed the form of its answers."""
+    try:
+        return reader(*args)
+    except (KeyError, TypeError, AttributeError, ValueError) as error:
+        raise FetchError(f"an answer of another form: {error!r}") from error
+
+
+def article_text(article: dict) -> str:
+    """An X article's text with its code, or its opening when that is all that the answer holds."""
+    content = article.get("content") or {}
+    code = {str(entity["key"]): entity["value"]["data"].get("markdown") for entity in content.get("entityMap") or []}
+    parts = []
+    for block in content.get("blocks") or []:
+        parts += [block["text"], *(code.get(str(span["key"])) for span in block.get("entityRanges") or [])]
+    return "\n\n".join(part.strip() for part in parts if part and part.strip()) or f"{article.get('preview_text') or ''}…"
+
+
+def x_post(raw: dict | None) -> Post | None:
+    """A post in FxTwitter's form, or None for one that X no longer shows."""
+    if not raw or not raw.get("author"):
+        return None
+    article = raw.get("article") or {}
+    text = article_text(article) if article else raw.get("text") or ""
+    return Post(id=raw["id"], parent=(raw.get("replying_to") or {}).get("status") or "", network="x",
+                handle=raw["author"]["screen_name"], name=raw["author"].get("name") or "", url=raw["url"],
+                title=article.get("title") or "", text=text,
+                published=datetime.fromtimestamp(raw["created_timestamp"], timezone.utc),
+                likes=raw.get("likes") or 0, replies=raw.get("replies") or 0, quoted=x_post(raw.get("quote")))
+
+
+def x_page(handle: str, cursor: str) -> tuple[list[Post], str]:
+    """A page of an account's posts, reposts and replies, with the posts they answer, and the next page's cursor."""
+    query = {"with_replies": "true", "count": 100} | ({"cursor": cursor} if cursor else {})
+    page = read_json(f"{X_API}/profile/{quote(handle)}/statuses?{urlencode(query)}")
+    return list(filter(None, map(x_post, page.get("results") or []))), (page.get("cursor") or {}).get("bottom") or ""
+
+
+def x_conversation(post: Post) -> list[Post]:
+    """A post, those above it, and the most liked replies to it."""
+    page = read_json(f"{X_API}/conversation/{post.id}")
+    return list(filter(None, map(x_post, [*(page.get("thread") or []), page.get("status"), *(page.get("replies") or [])])))
+
+
+def bluesky_post(view: dict | None) -> Post | None:
+    """A post in the form of Bluesky's API, or None for one that is deleted or blocked."""
+    view = view or {}
+    record = view.get("record") or view.get("value") or {}  # a quoted post holds its record in "value"
+    if "text" not in record or "author" not in view:
+        return None
+    embed = view.get("embed") or {}
+    quoted = embed.get("record") or {}
+    features = [feature for facet in record.get("facets") or [] for feature in facet.get("features") or []]
+    links = [link["uri"] for link in [*features, embed.get("external") or {}] if link.get("uri")]
+    text = "\n".join([record["text"], *(link for link in dict.fromkeys(links) if link not in record["text"])])
+    handle = view["author"]["handle"]
+    return Post(id=view["uri"], parent=((record.get("reply") or {}).get("parent") or {}).get("uri") or "",
+                network="bluesky", handle=handle, name=view["author"].get("displayName") or "",
+                url=f"https://bsky.app/profile/{handle}/post/{view['uri'].rsplit('/', 1)[-1]}", title="", text=text,
+                published=parse_date(record.get("createdAt")) or NOW, likes=view.get("likeCount") or 0,
+                replies=view.get("replyCount") or 0,
+                quoted=bluesky_post(quoted.get("record") or quoted))  # one level deeper beside a picture
+
+
+def bluesky_page(handle: str, cursor: str) -> tuple[list[Post], str]:
+    """A page of an account's posts and replies, with the posts they answer, and the next page's cursor."""
+    query = {"actor": handle, "filter": "posts_with_replies", "limit": 100} | ({"cursor": cursor} if cursor else {})
+    page = read_json(f"{BLUESKY_API}/app.bsky.feed.getAuthorFeed?{urlencode(query)}")
+    views = []
+    for entry in page.get("feed") or []:
+        reply = entry.get("reply") or {}
+        views += [reply.get("root"), reply.get("parent"), entry["post"]]
+    return list(filter(None, map(bluesky_post, views))), page.get("cursor") or ""
+
+
+def bluesky_conversation(post: Post) -> list[Post]:
+    """A post, those above it, and the replies to it."""
+    query = urlencode({"uri": post.id, "depth": 10, "parentHeight": 100})
+    waiting, posts = [read_json(f"{BLUESKY_API}/app.bsky.feed.getPostThread?{query}")["thread"]], []
+    while waiting:
+        node = waiting.pop()
+        posts.append(bluesky_post(node.get("post")))
+        waiting += [*(node.get("replies") or []), *([node["parent"]] if node.get("parent") else [])]
+    return list(filter(None, posts))
+
+
+PAGE_READERS = {"x": x_page, "bluesky": bluesky_page}
+CONVERSATION_READERS = {"x": x_conversation, "bluesky": bluesky_conversation}
+
+
+def read_account(account: Account, since: datetime) -> None:
+    """Read an account back to since, going on from the page where the last try failed."""
+    account.error = ""
+    try:
+        while not account.done:
+            posts, cursor = read_posts(PAGE_READERS[account.feed["kind"]], account.feed["handle"], account.cursor)
+            if cursor and not posts:  # FxTwitter does this halfway through an account, and later gives the posts
+                raise FetchError("an empty page")
+            account.posts += posts
+            account.cursor = cursor
+            account.pages += 1
+            # Newer posts can follow an old one: a pinned post, or one that a later reply brings along.
+            account.reached = max((post.published for post in posts if post.account == account.id), default=account.reached)
+            account.done = not cursor or account.pages == ACCOUNT_PAGES or account.reached < since
+    except FetchError as error:
+        account.error = str(error)
+
+
+def read_accounts(accounts: list[Account], since: datetime) -> None:
+    for pause in ROUND_PAUSES:
+        waiting = [account for account in accounts if not account.done]
+        if waiting:
+            time.sleep(pause)
+            with ThreadPoolExecutor(READERS) as readers:
+                list(readers.map(lambda account: read_account(account, since), waiting))
+
+
+def followed_accounts(registry: dict) -> dict[tuple[str, str], tuple[dict, dict]]:
+    """The source and feed of each account in the registry."""
+    return {(feed["kind"], feed["handle"].lower()): (source, feed)
+            for source in registry["sources"] for feed in source["feeds"] if feed.get("kind") in NETWORKS}
+
+
+def posts_between(accounts: list[Account], posts: dict[str, Post], since: datetime, until: datetime) -> list[Post]:
+    """What the accounts posted from since to until."""
+    read = {account.id for account in accounts}
+    return [post for post in posts.values() if post.account in read and since <= post.published < until]
+
+
+def line_above(post: Post, posts: dict[str, Post]) -> list[Post]:
+    """A post, the one it answers, and so on, as far as posts holds them."""
+    line = [post]
+    while line[-1].parent in posts:
+        line.append(posts[line[-1].parent])
+    return line
+
+
+def read_beginnings(posts: dict[str, Post], replies: list[Post]) -> list[str]:
+    """Add to posts those above the replies that the accounts' pages leave out, as they do in a
+    long conversation. Returns the errors."""
+    firsts = {post.id: post for post in (line_above(reply, posts)[-1] for reply in replies) if post.parent}
+    errors = []
+
+    def read(post: Post) -> list[Post]:
+        try:
+            return read_posts(CONVERSATION_READERS[post.network], post)
+        except FetchError as error:
+            errors.append(str(error))
+            return []
+
+    with ThreadPoolExecutor(READERS) as readers:
+        for found in readers.map(read, firsts.values()):
+            for post in found:
+                posts.setdefault(post.id, post)
+    return errors
+
+
+def on_topic(registry: dict, feed: dict, posts: list[Post]) -> bool:
+    """Whether any of the posts is on the topics that the feed keeps."""
+    topics = keyword_pattern(registry, {"keywords": ["coding-agents"], **feed})
+    return not feed.get("filter", True) or any(topics.search(f"{post.title}\n{post.text}") for post in posts)
+
+
+def find_conversations(registry: dict, posts: dict[str, Post], own: list[Post]) -> list[Conversation]:
+    """The conversations that these posts of the followed accounts are in, on the topics that their feeds keep."""
+    followed = followed_accounts(registry)
+    threads: dict[str, dict[str, Post]] = defaultdict(dict)
+    said: dict[str, list[Post]] = defaultdict(list)
+    for post in own:
+        line = line_above(post, posts)
+        threads[line[-1].id].update((above.id, above) for above in line)
+        said[line[-1].id].append(post)
+    found = []
+    for root, thread in threads.items():
+        telling = sorted((post for post in said[root] if post.says_enough), key=lambda post: post.replies, reverse=True)
+        context = [posts[root], *said[root]]
+        context += [post.quoted for post in context if post.quoted]
+        people = {followed[post.account][0]["name"] for post in [*thread.values(), *context]
+                  if post.account in followed and post.says_enough}
+        for post in telling:
+            source, feed = followed[post.account]
+            if on_topic(registry, feed, context if len(people) > 1 else [post]):
+                found.append(Conversation(source, post, posts[root], thread, sorted(people - {source["name"]})))
+                break
+    return found
+
+
+def same_text(one: str, other: str) -> bool:
+    """Whether two titles come from the same text. Blogs decorate theirs, and cut them."""
+    short, long = sorted((one, other), key=len)
+    plain = lambda title: " ".join(re.sub(r"[^\w\s]", "", title.lower()).split())
+    return plain(long).startswith(plain(short)) if short.endswith("…") else plain(long) == plain(short)
+
+
+def choose_conversations(found: list[Conversation], state: dict) -> list[Conversation]:
+    """Those between sources, and each source's own with the most replies each week, less what earlier runs took."""
+    week = lambda item: parse_date(item["published"]).isocalendar()[:2]
+    had, chosen = defaultdict(list), []
+    for item in state["items"].values():
+        if item["status"] in ("pending", "digested"):
+            had[item["source"]].append(item)
+    for conversation in sorted(found, key=lambda conversation: (not conversation.others, -conversation.focus.replies)):
+        if not is_open(state, conversation.root.url):
+            continue
+        item, known = conversation.item, had[conversation.source["name"]]
+        if not conversation.others:
+            # People post the same text on both networks and on their blogs, and some ask the same question every week.
+            same_week = [each for each in known if each["kind"] == "conversation" and week(each) == week(item)]
+            texts = [each["title"] for each in known if each["kind"] != "conversation" or each in same_week]
+            if (conversation.focus.replies < MIN_REPLIES or any(same_text(item["title"], text) for text in texts)
+                    or sum("with" not in each for each in same_week) >= WEEKLY_CONVERSATIONS):
+                continue
+        known.append(item)
+        chosen.append(conversation)
+    return chosen
+
+
+def post_text(post: Post, above: Post | None, followed: dict) -> str:
+    """A post as Markdown, with the post it quotes. The text of someone not followed stands in a
+    quote, so that no line of it passes for a heading that names someone followed."""
+    in_quote = lambda text: textwrap.indent(text, "> ", lambda line: True)
+
+    def shown(post: Post) -> tuple[str, str, str]:
+        counts = f"{post.likes:,} likes, {post.replies:,} replies"
+        text = f"Article: {post.title}\n\n{post.text}" if post.title else post.text
+        if post.account in followed:
+            return f"@{post.handle} ({post.name}, followed)", f"{counts}, {post.published.date()}, {post.url}", text
+        return f"@{post.handle}", counts, f"{text[:REPLY_CHARS]}{'…' if len(text) > REPLY_CHARS else ''}"
+
+    who, counts, text = shown(post)
+    parts = [f"## {who}" + (f" to @{above.handle}" if above else ""), counts, text if post.account in followed else in_quote(text)]
+    if post.quoted:
+        who, counts, text = shown(post.quoted)
+        parts += [f"Quoting {who}: {counts}", in_quote(text)]
+    return "\n\n".join(parts)
+
+
+def conversation_text(posts: dict[str, Post], focus: Post, followed: dict) -> str:
+    """The followed people's posts, the most liked of the others, and the posts above each of
+    them, as Markdown, each after the post it answers."""
+    ranked = sorted((post for post in posts.values() if post.says_enough), key=lambda post: post.likes, reverse=True)
+    theirs = [post for post in ranked if post.account in followed]
+    kept: dict[str, Post] = {}
+    for post in [focus, *theirs, *[post for post in ranked if post.account not in followed][:TOP_REPLIES]]:
+        while post and post.id not in kept:
+            kept[post.id] = post
+            post = posts.get(post.parent)
+    answers = defaultdict(list)
+    for post in sorted(kept.values(), key=lambda post: post.published, reverse=True):
+        answers[post.parent if post.parent in kept else ""].append(post)
+    waiting, texts = answers[""], []
+    while waiting:
+        post = waiting.pop()  # the oldest answer first, then the answers to it
+        texts.append(post_text(post, kept.get(post.parent), followed))
+        waiting += answers[post.id]
+    return "\n\n".join(texts)
+
+
+def take_conversation(registry: dict, conversation: Conversation, item: dict) -> None:
+    """Read a conversation, and cache it."""
+    start = conversation.root if conversation.others else conversation.focus
+    posts = conversation.posts | {post.id: post for post in read_posts(CONVERSATION_READERS[start.network], start)}
+    focus = posts[conversation.focus.id]  # whole, where the account's page gives only the opening of an article
+    write_item(conversation.source, item["key"], item, conversation_text(posts, focus, followed_accounts(registry)))
+
+
+def poll_conversations(registry: dict, accounts: list[Account], state: dict, since: datetime) -> tuple[Counter, list[str], list[str]]:
+    """Cache the conversations of the weeks that have ended, from accounts read back to since.
+    Also returns the networks of which no account could be read."""
+    monday = (NOW - timedelta(days=NOW.weekday())).replace(hour=0, minute=0, second=0, microsecond=0)
+    counts, notes, unread = Counter(), [], []
+    for account in accounts:
+        name = f"{NETWORKS[account.feed['kind']]} account {account.feed['handle']}"
+        if account.error and not account.posts:
+            counts["feed errors"] += 1
+            notes.append(f"{name}: {account.error}")
+            continue
+        counts["feeds read"] += 1
+        if account.error or account.pages == ACCOUNT_PAGES and account.reached > since:
+            notes.append(f"{name}: read back to {account.reached.date()} only{f': {account.error}' if account.error else ''}")
+    for kind, network in NETWORKS.items():
+        failed = [account.error and not account.posts for account in accounts if account.feed["kind"] == kind]
+        if failed and all(failed):
+            unread.append(network)
+    posts = {post.id: post for account in accounts for post in account.posts}
+    errors = read_beginnings(posts, [post for post in posts_between(accounts, posts, since, monday) if post.says_enough])
+    if errors:
+        notes.append(f"conversations whose beginning could not be read: {len(errors)}, the last because: {errors[-1]}")
+    found = find_conversations(registry, posts, posts_between(accounts, posts, since, monday))
+    for conversation in choose_conversations(found, state):
+        decide(state, conversation.root.url, conversation.item,
+               lambda item, conversation=conversation: take_conversation(registry, conversation, item), counts, notes)
+    return counts, notes, unread
+
+
 # Commands
 
 
@@ -886,18 +1306,35 @@ def cmd_fetch(args) -> int:
     print(f"Home: {home()}")
     print(f"Window: since {since.date()} ({args.since} days)")
     feeds = failed_feeds = 0
-    for source in sources:
-        counts, notes = poll(registry, source, state, since)
-        feeds += counts["feeds read"] + counts["feed errors"]
-        failed_feeds += counts["feed errors"]
-        summary = ", ".join(f"{counts[k]} {k}" for k in ("pending", "skipped", "failed", "waiting for yt-dlp", "feed errors") if counts[k])
-        print(f"{source['name']}: {summary or 'nothing new'}")
-        for note in notes:
-            print(f"  {note}")
+    accounts = [Account(source, feed) for source in sources for feed in source["feeds"] if feed.get("kind") in NETWORKS]
+    accounts_since = max(since, NOW - timedelta(days=CONVERSATION_DAYS))
+    with ThreadPoolExecutor(1) as meanwhile:  # the pauses between its rounds take minutes
+        reading = meanwhile.submit(read_accounts, accounts, accounts_since)
+        for source in sources:
+            counts, notes = poll(registry, source, state, since)
+            feeds += counts["feeds read"] + counts["feed errors"]
+            failed_feeds += counts["feed errors"]
+            summary = ", ".join(f"{counts[k]} {k}" for k in ("pending", "skipped", "failed", "waiting for yt-dlp", "feed errors") if counts[k])
+            print(f"{source['name']}: {summary or 'nothing new'}")
+            for note in notes:
+                print(f"  {note}")
+        reading.result()
+    counts, notes, unread = poll_conversations(registry, accounts, state, accounts_since)
+    feeds += counts["feeds read"] + counts["feed errors"]
+    failed_feeds += counts["feed errors"]
+    print(f"conversations: {counts['pending']} pending, {counts['failed']} failed;"
+          f" read {counts['feeds read']} of {counts['feeds read'] + counts['feed errors']} accounts")
+    for note in notes:
+        print(f"  {note}")
     save_state(state)
     print()
     cmd_list(argparse.Namespace(status="pending", source=args.source))
-    return 1 if feeds and failed_feeds == feeds else 0
+    if feeds and failed_feeds == feeds:
+        return 1
+    if unread:
+        print(f"ai-trend-tracker: could read no account of {' or '.join(unread)}", file=sys.stderr)
+        return 3
+    return 0
 
 
 def note_path(item: dict) -> Path | None:

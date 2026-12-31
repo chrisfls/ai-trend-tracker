@@ -24,10 +24,12 @@
       "person": "Lauren Tan",
       "handle": "@poteto",
       "group": "minimalist",
-      "links": ["https://no.lol"],
-      "notes": "no.lol has had no AI posts since 2020; her talks arrive through the swyx source's YouTube feed, and her best ones are pinnacle pieces here.",
+      "links": ["https://no.lol", "https://github.com/cursor/plugins/tree/main/pstack"],
+      "notes": "no.lol has had no AI posts since 2020; her talks arrive through the swyx source's YouTube feed, and her best ones are pinnacle pieces here. pstack, her plugin, lives in a folder of cursor/plugins, so the repo feed reads only its skills and agents.",
       "feeds": [
-        {"url": "https://www.no.lol/rss.xml"}
+        {"url": "https://www.no.lol/rss.xml"},
+        {"kind": "repo", "url": "https://github.com/cursor/plugins", "paths": ["pstack/skills/", "pstack/agents/"]},
+        {"kind": "x", "handle": "poteto"}
       ],
       "pinnacle": [
         {"url": "https://www.youtube.com/watch?v=O_zcc6Xl12g", "title": "All Code Is Slop (Except Mine) — Lauren Tan, SpaceXSI", "published": "2026-11-14"},
@@ -41,7 +43,9 @@
       "links": ["https://mariozechner.at"],
       "feeds": [
         {"url": "https://mariozechner.at/rss.xml"},
-        {"url": "https://github.com/earendil-works/pi/releases.atom", "filter": false}
+        {"url": "https://github.com/earendil-works/pi/releases.atom", "filter": false},
+        {"kind": "x", "handle": "badlogicgames"},
+        {"kind": "bluesky", "handle": "mariozechner.at"}
       ],
       "pinnacle": [
         {"url": "https://mariozechner.at/posts/2026-03-25-thoughts-on-slowing-the-fuck-down/", "title": "Thoughts on slowing the fuck down", "published": "2026-03-25"},
@@ -55,7 +59,8 @@
       "group": "minimalist",
       "links": ["https://mitchellh.com"],
       "feeds": [
-        {"url": "https://mitchellh.com/feed.xml"}
+        {"url": "https://mitchellh.com/feed.xml"},
+        {"kind": "x", "handle": "mitchellh"}
       ],
       "pinnacle": [
         {"url": "https://mitchellh.com/writing/my-ai-adoption-journey", "title": "My AI Adoption Journey", "published": "2026-02-05"},
@@ -72,7 +77,9 @@
         {"url": "https://registerspill.thorstenball.com/feed"},
         {"url": "https://ampcode.com/notes.rss", "filter": false},
         {"url": "https://ampcode.com/news.rss", "filter": false},
-        {"kind": "youtube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCTBO4_LccT2C8THAOS_W-kQ", "filter": false}
+        {"kind": "youtube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCTBO4_LccT2C8THAOS_W-kQ", "filter": false},
+        {"kind": "x", "handle": "thorstenball"},
+        {"kind": "x", "handle": "ampcode"}
       ],
       "pinnacle": [
         {"url": "https://ampcode.com/notes/how-to-build-an-agent", "title": "How to Build an Agent", "published": "2025-04-15"},
@@ -86,7 +93,11 @@
       "links": ["https://crawshaw.io", "https://blog.exe.dev"],
       "feeds": [
         {"url": "https://crawshaw.io/atom.xml"},
-        {"url": "https://blog.exe.dev/atom.xml"}
+        {"url": "https://blog.exe.dev/atom.xml"},
+        {"kind": "x", "handle": "davidcrawshaw"},
+        {"kind": "x", "handle": "exedev"},
+        {"kind": "bluesky", "handle": "crawshaw.io"},
+        {"kind": "bluesky", "handle": "exe.dev"}
       ],
       "pinnacle": [
         {"url": "https://crawshaw.io/blog/programming-with-llms", "title": "How I program with LLMs", "published": "2025-01-06"},
@@ -101,7 +112,8 @@
       "group": "minimalist",
       "links": ["https://copyconstruct.medium.com"],
       "feeds": [
-        {"url": "https://medium.com/feed/@copyconstruct"}
+        {"url": "https://medium.com/feed/@copyconstruct"},
+        {"kind": "x", "handle": "copyconstruct"}
       ],
       "pinnacle": []
     },
@@ -111,7 +123,8 @@
       "group": "minimalist",
       "links": ["https://alexop.dev"],
       "feeds": [
-        {"url": "https://alexop.dev/rss.xml"}
+        {"url": "https://alexop.dev/rss.xml"},
+        {"kind": "x", "handle": "alexanderopalic"}
       ],
       "pinnacle": [
         {"url": "https://alexop.dev/posts/understanding-claude-code-full-stack/", "title": "Claude Code Explained (2026): MCP, Skills, Subagents, Hooks & Plugins", "published": "2025-11-09"},
@@ -129,7 +142,8 @@
       "feeds": [
         {"kind": "youtube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCbRP3c757lWg9M-U7TyEkXA"},
         {"kind": "links", "url": "https://t3.gg/blog", "pattern": "^/blog/post/"},
-        {"kind": "repo", "url": "https://github.com/t3dotgg/tstack", "paths": ["skills/"]}
+        {"kind": "repo", "url": "https://github.com/t3dotgg/tstack", "paths": ["skills/"]},
+        {"kind": "x", "handle": "theo"}
       ],
       "pinnacle": [
         {"url": "https://www.youtube.com/watch?v=GcNu6wrLTJc", "title": "Delete your CLAUDE.md (and your AGENT.md too)", "published": "2026-02-23"},
@@ -149,7 +163,8 @@
         {"kind": "repo", "url": "https://github.com/mattpocock/skills"},
         {"url": "https://github.com/mattpocock/skills/releases.atom", "filter": false, "page": false},
         {"url": "https://aihero.dev/rss.xml", "keywords": ["coding-agents"]},
-        {"url": "https://github.com/mattpocock/sandcastle/releases.atom", "filter": false}
+        {"url": "https://github.com/mattpocock/sandcastle/releases.atom", "filter": false},
+        {"kind": "x", "handle": "mattpocockuk"}
       ],
       "pinnacle": [
         {"url": "https://github.com/mattpocock/skills", "title": "mattpocock/skills: Skills for Real Engineers. Straight from my .agents directory.", "published": "2026-02-03"},
@@ -165,7 +180,8 @@
       "links": ["https://www.youtube.com/@IndyDevDan"],
       "notes": "The channel is about agentic coding alone, so it skips the keyword filter.",
       "feeds": [
-        {"kind": "youtube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_x36zCEGilGpB1m-V4gmjg", "filter": false}
+        {"kind": "youtube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC_x36zCEGilGpB1m-V4gmjg", "filter": false},
+        {"kind": "x", "handle": "IndyDevDan"}
       ],
       "pinnacle": [
         {"url": "https://www.youtube.com/watch?v=f8cfH5XX-XU", "title": "The Pi Coding Agent: The ONLY REAL Claude Code COMPETITOR", "published": "2026-02-23"},
@@ -181,7 +197,8 @@
       "links": ["https://www.youtube.com/@SomethingBigAI"],
       "notes": "The channel tests new models hands-on and covers more than coding agents, so its videos must match a keyword. The tracker skips its many Shorts.",
       "feeds": [
-        {"kind": "youtube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCWIWhkv2i9WJrP4iLyZAdHQ"}
+        {"kind": "youtube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCWIWhkv2i9WJrP4iLyZAdHQ"},
+        {"kind": "x", "handle": "mattshumer_"}
       ],
       "pinnacle": [
         {"url": "https://www.youtube.com/watch?v=T-R3u8RdkbA", "title": "OpenAI Has Never Released a Model This Bad", "published": "2026-11-18"}
@@ -197,7 +214,9 @@
         {"url": "https://simonwillison.net/tags/coding-agents.atom", "filter": false, "page": false},
         {"url": "https://simonwillison.net/tags/ai-assisted-programming.atom", "filter": false, "page": false},
         {"url": "https://til.simonwillison.net/tils/feed.atom"},
-        {"url": "https://simonwillison.net/tags/agentic-engineering.atom", "keywords": ["coding-agents"], "page": false}
+        {"url": "https://simonwillison.net/tags/agentic-engineering.atom", "keywords": ["coding-agents"], "page": false},
+        {"kind": "x", "handle": "simonw"},
+        {"kind": "bluesky", "handle": "simonwillison.net"}
       ],
       "pinnacle": [
         {"url": "https://simonwillison.net/guides/agentic-engineering-patterns/", "title": "Agentic Engineering Patterns", "published": "2026-02-23"},
@@ -214,7 +233,9 @@
       "feeds": [
         {"url": "https://ghuntley.com/rss/"},
         {"url": "https://ghuntley.com/sitemap-posts.xml", "kind": "links", "pattern": "^/[^/]+/$"},
-        {"kind": "youtube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZxTgsCnBrKi6QBW9srZzWQ", "keywords": ["coding-agents"]}
+        {"kind": "youtube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCZxTgsCnBrKi6QBW9srZzWQ", "keywords": ["coding-agents"]},
+        {"kind": "x", "handle": "GeoffreyHuntley"},
+        {"kind": "bluesky", "handle": "ghuntley.com"}
       ],
       "pinnacle": [
         {"url": "https://ghuntley.com/ralph/", "title": "Ralph Wiggum as a \"software engineer\"", "published": "2025-07-14"},
@@ -229,7 +250,8 @@
       "links": ["https://steipete.me"],
       "feeds": [
         {"url": "https://steipete.me/rss.xml"},
-        {"kind": "repo", "url": "https://github.com/steipete/agent-scripts", "paths": ["skills/", "AGENTS.MD"]}
+        {"kind": "repo", "url": "https://github.com/steipete/agent-scripts", "paths": ["skills/", "AGENTS.MD"]},
+        {"kind": "x", "handle": "steipete"}
       ],
       "pinnacle": [
         {"url": "https://steipete.me/posts/just-talk-to-it", "title": "Just Talk To It - the no-bs Way of Agentic Engineering", "published": "2025-10-14"},
@@ -246,7 +268,8 @@
         {"url": "https://lucumr.pocoo.org/feed.atom"},
         {"kind": "youtube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UC-mexo-76-J1MlQM8NkWCYw", "filter": false},
         {"kind": "repo", "url": "https://github.com/mitsuhiko/agent-stuff", "paths": ["skills/", "commands/", "AGENTS.md"]},
-        {"url": "https://bsky.app/profile/mitsuhiko.at/rss", "keywords": ["coding-agents"], "page": false}
+        {"kind": "x", "handle": "mitsuhiko"},
+        {"kind": "bluesky", "handle": "mitsuhiko.at"}
       ],
       "pinnacle": [
         {"url": "https://lucumr.pocoo.org/2025/6/12/agentic-coding/", "title": "Agentic Coding Recommendations", "published": "2025-06-12"},
@@ -260,7 +283,9 @@
       "group": "harness",
       "links": ["https://harper.blog"],
       "feeds": [
-        {"url": "https://harper.blog/index.xml"}
+        {"url": "https://harper.blog/index.xml"},
+        {"kind": "x", "handle": "harper"},
+        {"kind": "bluesky", "handle": "harper.lol"}
       ],
       "pinnacle": [
         {"url": "https://harper.blog/2025/02/16/my-llm-codegen-workflow-atm/", "title": "My LLM codegen workflow atm", "published": "2025-02-16"},
@@ -277,7 +302,10 @@
       "feeds": [
         {"url": "https://www.latent.space/archive", "kind": "links", "pattern": "^/p/(?!ainews)", "keywords": ["coding-agents"]},
         {"kind": "youtube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLKPca3kwwd-B59HNr-_lvA", "keywords": ["coding-agents"], "exclude": "livestream", "backlog": false},
-        {"kind": "youtube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxBcwypKK-W3GHd_RZ9FZrQ", "keywords": ["coding-agents"], "backlog": false}
+        {"kind": "youtube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxBcwypKK-W3GHd_RZ9FZrQ", "keywords": ["coding-agents"], "backlog": false},
+        {"kind": "x", "handle": "swyx"},
+        {"kind": "x", "handle": "AIE"},
+        {"kind": "x", "handle": "LatentSpace"}
       ],
       "pinnacle": [
         {"url": "https://www.latent.space/p/ai-engineer", "title": "The Rise of the AI Engineer", "published": "2023-06-30"},
@@ -293,7 +321,9 @@
       "links": ["https://newsletter.kentbeck.com", "https://kentbeck.com"],
       "notes": "Augmented coding, which he sets against vibe coding. About half his newsletter is about AI, so the keyword filter stays on. tidyfirst.substack.com serves the same posts.",
       "feeds": [
-        {"url": "https://newsletter.kentbeck.com/feed"}
+        {"url": "https://newsletter.kentbeck.com/feed"},
+        {"kind": "x", "handle": "KentBeck"},
+        {"kind": "bluesky", "handle": "kentbeck.com"}
       ],
       "pinnacle": [
         {"url": "https://newsletter.kentbeck.com/p/trust-is-the-binding-constraint", "title": "Trust Is the Binding Constraint", "published": "2026-10-30"},
@@ -308,7 +338,8 @@
       "links": ["https://hamel.dev"],
       "notes": "Evals and error analysis, the verification side that most sources skip. Some posts cover evals for AI products in general, so the keyword filter stays on.",
       "feeds": [
-        {"url": "https://hamel.dev/index.xml"}
+        {"url": "https://hamel.dev/index.xml"},
+        {"kind": "x", "handle": "HamelHusain", "keywords": ["coding-agents", "ai"]}
       ],
       "pinnacle": [
         {"url": "https://hamel.dev/blog/posts/evals-skills/", "title": "Evals Skills for Coding Agents", "published": "2026-03-02"},
@@ -323,7 +354,9 @@
       "links": ["https://minimaxir.com"],
       "notes": "Benchmarked experiments with coding agents. Some posts are model news, so the keyword filter stays on.",
       "feeds": [
-        {"url": "https://minimaxir.com/index.xml"}
+        {"url": "https://minimaxir.com/index.xml"},
+        {"kind": "x", "handle": "minimaxir"},
+        {"kind": "bluesky", "handle": "minimaxir.bsky.social"}
       ],
       "pinnacle": [
         {"url": "https://minimaxir.com/2026/02/ai-agent-coding/", "title": "An AI agent coding skeptic tries AI agent coding, in excessive detail", "published": "2026-02-27"},
@@ -338,7 +371,9 @@
       "links": ["https://justin.searls.co"],
       "notes": "Many short takes a week, most not about AI, so the keyword filter matters.",
       "feeds": [
-        {"url": "https://justin.searls.co/atom.xml"}
+        {"url": "https://justin.searls.co/atom.xml"},
+        {"kind": "x", "handle": "searls"},
+        {"kind": "bluesky", "handle": "searls.bsky.social"}
       ],
       "pinnacle": [
         {"url": "https://justin.searls.co/posts/im-just-a-meat-proxy/", "title": "I'm just a meat proxy", "published": "2026-11-12"}
@@ -353,7 +388,9 @@
       "feeds": [
         {"url": "https://blog.fsck.com/feed/feed.xml"},
         {"kind": "repo", "url": "https://github.com/obra/superpowers", "paths": ["skills/"]},
-        {"url": "https://github.com/obra/superpowers/releases.atom", "filter": false, "page": false}
+        {"url": "https://github.com/obra/superpowers/releases.atom", "filter": false, "page": false},
+        {"kind": "x", "handle": "obra"},
+        {"kind": "bluesky", "handle": "s.ly"}
       ]
     },
     {
@@ -366,7 +403,8 @@
       "feeds": [
         {"url": "https://addyo.substack.com/feed"},
         {"kind": "repo", "url": "https://github.com/addyosmani/agent-skills", "paths": ["skills/", "agents/", ".claude/"]},
-        {"url": "https://github.com/addyosmani/agent-skills/releases.atom", "filter": false, "page": false}
+        {"url": "https://github.com/addyosmani/agent-skills/releases.atom", "filter": false, "page": false},
+        {"kind": "x", "handle": "addyosmani"}
       ],
       "pinnacle": [
         {"url": "https://addyo.substack.com/p/agentic-skill-decay", "title": "Agentic Skill Decay", "published": "2026-08-31"},
@@ -382,7 +420,9 @@
       "links": ["https://www.dbreunig.com"],
       "notes": "Context engineering, and readings of system prompts. Some posts are general essays on AI, so the keyword filter stays on.",
       "feeds": [
-        {"url": "https://www.dbreunig.com/feed.xml"}
+        {"url": "https://www.dbreunig.com/feed.xml"},
+        {"kind": "x", "handle": "dbreunig"},
+        {"kind": "bluesky", "handle": "dbreunig.bsky.social"}
       ],
       "pinnacle": [
         {"url": "https://www.dbreunig.com/2026/10/24/the-state-of-context-engineering.html", "title": "The State of Context Engineering", "published": "2026-10-24"},
@@ -396,7 +436,8 @@
       "links": ["https://blog.sshh.io"],
       "notes": "Field logs from running coding agents at work. Some posts cover AI in general, so the keyword filter stays on.",
       "feeds": [
-        {"url": "https://blog.sshh.io/feed"}
+        {"url": "https://blog.sshh.io/feed"},
+        {"kind": "x", "handle": "ShrivuShankar"}
       ],
       "pinnacle": [
         {"url": "https://blog.sshh.io/p/how-i-use-ai-in-2026-coding-writing", "title": "How I use AI in 2026 (Coding, Writing, Learning, Assistant-ing)", "published": "2026-08-17"},
@@ -410,7 +451,8 @@
       "links": ["https://hugobowne.substack.com"],
       "notes": "Agentic software factories and verifying agent work. Many posts cover agents in organizations, so the keyword filter keeps the coding-agent ones.",
       "feeds": [
-        {"url": "https://hugobowne.substack.com/feed"}
+        {"url": "https://hugobowne.substack.com/feed"},
+        {"kind": "x", "handle": "hugobowne"}
       ],
       "pinnacle": [
         {"url": "https://hugobowne.substack.com/p/verification-driven-development-how", "title": "Verification-Driven Development: How Do You Know Your Agent Got It Right?", "published": "2026-12-01"}
@@ -424,7 +466,9 @@
       "links": ["https://newsletter.pragmaticengineer.com"],
       "notes": "A general engineering newsletter with interviews on how teams use coding agents. The keyword filter does most of the work, and paywalled posts give only their free part.",
       "feeds": [
-        {"url": "https://newsletter.pragmaticengineer.com/feed"}
+        {"url": "https://newsletter.pragmaticengineer.com/feed"},
+        {"kind": "x", "handle": "GergelyOrosz"},
+        {"kind": "bluesky", "handle": "gergely.pragmaticengineer.com"}
       ],
       "pinnacle": [
         {"url": "https://newsletter.pragmaticengineer.com/p/what-is-a-software-factory", "title": "What's a \"software factory\" anyway?", "published": "2026-12-08"}
@@ -438,7 +482,8 @@
       "links": ["https://www.philschmid.de"],
       "notes": "Agents and context engineering, much of it on Google's models, so the keyword filter stays on. The feed is /rss; /rss.xml gives 404.",
       "feeds": [
-        {"url": "https://www.philschmid.de/rss"}
+        {"url": "https://www.philschmid.de/rss"},
+        {"kind": "x", "handle": "_philschmid"}
       ],
       "pinnacle": [
         {"url": "https://www.philschmid.de/code-mode", "title": "Why Agents Are Soon Only Going to Have 1 Tool", "published": "2026-11-01"}
@@ -451,7 +496,9 @@
       "links": ["https://martinfowler.com/articles/exploring-gen-ai.html"],
       "notes": "The Exploring Generative AI series on martinfowler.com, which she leads. It has no feed, so its index is read as links, and it includes guest authors.",
       "feeds": [
-        {"kind": "links", "url": "https://martinfowler.com/articles/exploring-gen-ai.html", "pattern": "^/articles/exploring-gen-ai/[^/]+\\.html$"}
+        {"kind": "links", "url": "https://martinfowler.com/articles/exploring-gen-ai.html", "pattern": "^/articles/exploring-gen-ai/[^/]+\\.html$"},
+        {"kind": "x", "handle": "birgitta410"},
+        {"kind": "bluesky", "handle": "birgitta410.bsky.social"}
       ],
       "pinnacle": [
         {"url": "https://martinfowler.com/articles/harness-engineering.html", "title": "Harness engineering for coding agent users", "published": "2026-04-02"}
@@ -464,7 +511,8 @@
       "links": ["https://github.com/anthropics/skills"],
       "notes": "The reference skills for the Agent Skills format, skill-creator included. It has no releases, so its repo feed is the only signal.",
       "feeds": [
-        {"kind": "repo", "url": "https://github.com/anthropics/skills", "paths": ["skills/"]}
+        {"kind": "repo", "url": "https://github.com/anthropics/skills", "paths": ["skills/"]},
+        {"kind": "x", "handle": "ClaudeDevs"}
       ]
     },
     {
@@ -474,7 +522,8 @@
       "links": ["https://github.com/openai/codex"],
       "notes": "The bundled skills and prompt templates of the Codex harness, which set its defaults. Its releases are builds with empty notes, so only the repo feed is read.",
       "feeds": [
-        {"kind": "repo", "url": "https://github.com/openai/codex", "paths": ["codex-rs/skills/src/assets/samples/", "codex-rs/prompts/", "codex-rs/core/templates/"]}
+        {"kind": "repo", "url": "https://github.com/openai/codex", "paths": ["codex-rs/skills/src/assets/samples/", "codex-rs/prompts/", "codex-rs/core/templates/"]},
+        {"kind": "x", "handle": "OpenAIDevs"}
       ]
     },
     {
@@ -484,7 +533,8 @@
       "links": ["https://github.com/garrytan/gstack"],
       "notes": "gstack's slash-command skills. Each SKILL.md is generated from its SKILL.md.tmpl, so the repo feed reads only the templates. Some guidance lives in lib/, which it misses.",
       "feeds": [
-        {"kind": "repo", "url": "https://github.com/garrytan/gstack", "paths": ["*SKILL.md.tmpl"]}
+        {"kind": "repo", "url": "https://github.com/garrytan/gstack", "paths": ["*SKILL.md.tmpl"]},
+        {"kind": "x", "handle": "garrytan"}
       ]
     },
     {
@@ -494,7 +544,9 @@
       "links": ["https://github.com/EveryInc/compound-engineering-plugin"],
       "notes": "The compound engineering plugin. Its docs/solutions/skill-design holds the rules its skills follow, so the repo feed reads it with the skills.",
       "feeds": [
-        {"kind": "repo", "url": "https://github.com/EveryInc/compound-engineering-plugin", "paths": ["skills/", ".agents/skills/", "docs/solutions/skill-design/"]}
+        {"kind": "repo", "url": "https://github.com/EveryInc/compound-engineering-plugin", "paths": ["skills/", ".agents/skills/", "docs/solutions/skill-design/"]},
+        {"kind": "x", "handle": "kieranklaassen"},
+        {"kind": "x", "handle": "trevin"}
       ]
     },
     {
@@ -504,7 +556,8 @@
       "links": ["https://github.com/Fission-AI/OpenSpec"],
       "notes": "Spec-driven skills shipped per harness. Recent changes reword when its skills trigger.",
       "feeds": [
-        {"kind": "repo", "url": "https://github.com/Fission-AI/OpenSpec", "paths": ["skills/", ".agents/skills/"]}
+        {"kind": "repo", "url": "https://github.com/Fission-AI/OpenSpec", "paths": ["skills/", ".agents/skills/"]},
+        {"kind": "x", "handle": "0xTab"}
       ]
     },
     {
@@ -514,7 +567,8 @@
       "links": ["https://github.com/vercel-labs/agent-skills"],
       "notes": "Skills that point at folders of short rule files. Each REFERENCE.md is compiled from the rules, so the repo feed leaves it out.",
       "feeds": [
-        {"kind": "repo", "url": "https://github.com/vercel-labs/agent-skills", "paths": ["skills/", ":(exclude)*REFERENCE.md"]}
+        {"kind": "repo", "url": "https://github.com/vercel-labs/agent-skills", "paths": ["skills/", ":(exclude)*REFERENCE.md"]},
+        {"kind": "x", "handle": "vercel_dev"}
       ]
     },
     {
@@ -525,7 +579,18 @@
       "notes": "A skill that rewrites prose that reads as written by AI. Its releases describe each change to the rules.",
       "feeds": [
         {"kind": "repo", "url": "https://github.com/blader/humanizer"},
-        {"url": "https://github.com/blader/humanizer/releases.atom", "filter": false, "page": false}
+        {"url": "https://github.com/blader/humanizer/releases.atom", "filter": false, "page": false},
+        {"kind": "x", "handle": "blader"}
+      ]
+    },
+    {
+      "name": "chrisfls-stack",
+      "person": "chrisfls",
+      "group": "projects",
+      "links": ["https://github.com/chrisfls/chrisfls-stack"],
+      "notes": "The agent stack of this tracker's maintainer, for Claude Code and Amp. A week's diff of its skills passes the 60,000 characters that an item keeps, so the commit list shows the rest. Each openai.yaml is generated, so the repo feed leaves it out.",
+      "feeds": [
+        {"kind": "repo", "url": "https://github.com/chrisfls/chrisfls-stack", "paths": ["skills/", ":(exclude)*openai.yaml"]}
       ]
     }
   ]
