@@ -29,7 +29,7 @@ A breaking issue reports an urgent event. A backfill issue reports what past iss
 
 1. Settle the topics. For a backfill where the user names none, propose some, and let the user pick:
    - notes of signal 4 or 5 that no issue covered: `scripts/ai-trend-tracker news --days 90`
-   - events of the past weeks that fit "Breaking issue" in `references/newsletter.md`, apart from its 3-day limit, and that no file in `newsletters/` covers. Find them with a web search.
+   - events of the past weeks that fit "Breaking issue" in `references/newsletter.md`, apart from its 7-day limit, and that no file in `newsletters/` covers. Find them with a web search.
 2. Search `newsletters/` for each topic, to see what past issues said.
 3. Read the sources of each topic, whole: the note, or the pages on the web.
 4. Write `newsletters/breaking-<YYYY-MM-DD>.md` or `newsletters/backfill-<YYYY-MM-DD>.md`, dated today, as `references/newsletter.md` says.

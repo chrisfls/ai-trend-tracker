@@ -54,7 +54,7 @@ An event is breaking when all of these hold:
   - a model that silently deletes, weakens or sabotages code
   - an exploited hole, a leak or a malicious package in an agent, a harness, an MCP server or a skill registry
   - a sudden ban, price change, usage limit or shutdown that breaks people's work
-- It started, came to light or got clearly worse in the last 3 days.
+- It started, came to light or got clearly worse in the last 7 days.
 - At least two independent sources report it, one of them first-hand: the vendor's statement, the researcher's write-up, or the affected person's evidence. Articles that repeat one post count as one source.
 - No earlier breaking or backfill issue covers it, unless something new changes what readers should do.
 
