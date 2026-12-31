@@ -33,6 +33,9 @@
 
 set -Eeuo pipefail
 
+job="Weekly run"
+. "$(dirname "$0")/run-common.sh"
+
 main() {
   local dry_run=0
   case "${1:-}" in
@@ -51,9 +54,7 @@ main() {
   take_lock
   log "start"
   (( dry_run == 0 )) || log "dry run: nothing is committed, pushed or published"
-  [[ $(git branch --show-current) == master ]] || fail "the clone is not on master"
-  [[ -z $(git status --porcelain) ]] || fail "the clone has uncommitted changes"
-  git pull --ff-only --quiet
+  update_clone
 
   log "fetching"
   local batches batch fetched=0 problem=""
@@ -94,34 +95,6 @@ main() {
   newsletter "$dry_run"
   [[ -z $problem ]] || fail "$problem; see the log"
   log "done"
-}
-
-log() { printf '%s %s\n' "$(date '+%F %T')" "$*"; }
-
-fail() {
-  trap - ERR
-  log "failed: $*"
-  if command -v osascript > /dev/null; then
-    osascript -e 'on run argv' -e 'display notification (item 1 of argv) with title "ai-trend-tracker"' \
-      -e 'end run' "Weekly run failed: $*" || true
-  fi
-  exit 1
-}
-
-# One run at a time. A lock whose process has ended is taken over.
-take_lock() {
-  mkdir -p "$root/.cache"
-  lock="$root/.cache/run-weekly.lock"
-  if ! mkdir "$lock" 2> /dev/null; then
-    local pid
-    pid=$(cat "$lock/pid" 2> /dev/null || true)
-    if [[ -n $pid ]] && kill -0 "$pid" 2> /dev/null; then
-      fail "another run, process $pid, holds $lock"
-    fi
-    log "taking over the lock of a run that ended without releasing it"
-  fi
-  echo $$ > "$lock/pid"
-  trap 'rm -f "$lock/pid"; rmdir "$lock"' EXIT
 }
 
 # Claude Code without a shell, the web, customizations or MCP servers, allowed to write only
@@ -206,22 +179,6 @@ $news"; then
   commit_and_push "Add the newsletter of $today" "$file"
   "$tracker" publish "$file"
   commit_and_push "Mark the items that the newsletter of $today covers" state.json
-}
-
-commit_and_push() {
-  local message=$1
-  shift
-  git add -- "$@"
-  if git diff --cached --quiet; then
-    log "nothing to commit for: $message"
-    return
-  fi
-  git commit --quiet -m "$message"
-  if ! git push --quiet origin master; then
-    git pull --rebase --quiet origin master || { git rebase --abort; fail "could not rebase on origin/master"; }
-    git push --quiet origin master
-  fi
-  log "pushed: $message"
 }
 
 main "$@"; exit $?

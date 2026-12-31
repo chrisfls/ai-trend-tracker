@@ -32,8 +32,10 @@ Usage:
   ai-trend-tracker publish FILE [--days DAYS] [--dry-run]
       Publish a newsletter, newsletters/YYYY-MM-DD.md, as the GitHub release
       newsletter-YYYY-MM-DD, titled by the file's first heading, unless that release exists.
-      Then mark the items that news lists covered by it. --dry-run prints the release and the
-      items, and changes nothing.
+      Then mark the items that news lists covered by it. A special issue,
+      newsletters/breaking-YYYY-MM-DD.md or newsletters/backfill-YYYY-MM-DD.md, becomes the
+      release of the same name, and marks only the uncovered items, of any age, that it links
+      to. --dry-run prints the release and the items, and changes nothing.
   ai-trend-tracker transcript VIDEO
       Print the cleaned transcript of one YouTube video, given by ID or URL. Records nothing.
   ai-trend-tracker resolve URL|@HANDLE
@@ -140,6 +142,7 @@ REPO_FIRST_DAYS = 30  # how far back the first fetch of a repo feed reads
 DIFF_CHARS = 60000  # the most of a repo's diff that its item keeps
 EMPTY_TREE = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"  # Git's empty tree, for a repo younger than the window
 NEWS_DAYS = 14  # how recent an item must be for the newsletter
+ANY_AGE_DAYS = 36500  # a window that leaves no item out
 NETWORKS = {"x": "X", "bluesky": "Bluesky"}  # the feed kinds that follow an account
 X_API = "https://api.fxtwitter.com/2"
 BLUESKY_API = "https://public.api.bsky.app/xrpc"
@@ -1464,15 +1467,21 @@ def github_repo() -> str:
 
 def cmd_publish(args) -> int:
     path = Path(args.file).resolve()
-    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}\.md", path.name) or not path.is_file():
-        die(f"not a newsletter file, newsletters/YYYY-MM-DD.md: {args.file}")
+    name = re.fullmatch(r"(breaking-|backfill-)?\d{4}-\d{2}-\d{2}\.md", path.name)
+    if not name or not path.is_file():
+        die(f"not a newsletter file, newsletters/[breaking-|backfill-]YYYY-MM-DD.md: {args.file}")
     text = path.read_text("utf-8")
     match = re.match(r"\s*# (.+)\n", text)
     if not match:
         die(f"{path} does not open with a # heading, the release's title")
-    tag, title, body = f"newsletter-{path.stem}", match.group(1).strip(), text[match.end():].strip() + "\n"
+    tag = path.stem if name.group(1) else f"newsletter-{path.stem}"
+    title, body = match.group(1).strip(), text[match.end():].strip() + "\n"
     state = load_state()
-    rows = news_items(state, args.days)
+    if name.group(1):
+        links = set(re.findall(r"\]\((https?://[^\s)]+)\)", body))
+        rows = [row for row in news_items(state, ANY_AGE_DAYS) if row[0]["url"] in links]
+    else:
+        rows = news_items(state, args.days)
     if args.dry_run:
         print(f"Would publish {tag}, {title!r}, to {github_repo()}, and mark {len(rows)} items covered:")
         for item, _, _ in rows:
