@@ -9,7 +9,8 @@
 #   1. Stops when the release breaking-<today> exists.
 #   2. Lists the last week's most voted Hacker News stories and the news outlets' headlines
 #      about AI, and has a cheap model pick from them, and from a fixed set of web searches,
-#      the events that fit "Breaking issue" in references/newsletter.md. It can write nothing. When it finds none, the run ends.
+#      the events that fit "Breaking issue" in references/newsletter.md. It can write
+#      nothing. When it finds none, the run ends.
 #   3. Has a stronger model check those events at their sources and write
 #      newsletters/breaking-<today>.md, or write nothing when none holds up.
 #   4. Commits, pushes and publishes the issue. An issue that is committed but unpublished is

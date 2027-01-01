@@ -108,10 +108,10 @@ publish releases to, by default the one that the repository's origin remote name
 Needs python3 (standard library only), curl, and git for repo feeds. Videos need yt-dlp, or
 the youtube_transcript_api command of the pip package youtube-transcript-api as the fallback.
 publish needs gh, signed in.
-Exit status: 0 on success; 1 when every feed of fetch or headlines failed, transcript found none, resolve found no
-feed, done left an item without a note, index found a bad note, or publish failed; 2 for a
-usage or registry error; 3 when fetch could read no account of X, or none of Bluesky, and did
-the rest.
+Exit status: 0 on success; 1 when every feed of fetch or headlines failed, transcript found
+none, resolve found no feed, done left an item without a note, index found a bad note, or
+publish failed; 2 for a usage or registry error; 3 when fetch could read no account of X, or
+none of Bluesky, and did the rest.
 """
 
 from __future__ import annotations
