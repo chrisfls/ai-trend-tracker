@@ -208,10 +208,11 @@
       "person": "Matt Shumer",
       "handle": "@SomethingBigAI",
       "group": "harness",
-      "links": ["https://www.youtube.com/@SomethingBigAI"],
-      "notes": "The channel tests new models hands-on and covers more than coding agents, so its videos must match a keyword. The tracker skips its many Shorts.",
+      "links": ["https://www.youtube.com/@SomethingBigAI", "https://somethingbig.ai", "https://www.linkedin.com/in/mattshumer"],
+      "notes": "The channel tests new models hands-on and covers more than coding agents, so its videos must match a keyword. The tracker skips its many Shorts. somethingbig.ai is his newsletter, for a general audience, so its posts must match a keyword too. His LinkedIn articles repeat the newsletter, so they have no feed here. His Bluesky account, mattshumer.bsky.social, has had no posts since 2023.",
       "feeds": [
         {"kind": "youtube", "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCWIWhkv2i9WJrP4iLyZAdHQ"},
+        {"url": "https://somethingbig.ai/feed.xml"},
         {"kind": "x", "handle": "mattshumer_"}
       ],
       "pinnacle": [
