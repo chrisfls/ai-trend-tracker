@@ -18,6 +18,20 @@
       "model", "models", "opus", "sonnet", "haiku", "fable", "grok", "deepseek", "qwen", "mistral"
     ]
   },
+  "outlets": [
+    {"name": "TechCrunch", "url": "https://techcrunch.com/category/artificial-intelligence/feed/"},
+    {"name": "The Verge", "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"},
+    {"name": "Ars Technica", "url": "https://arstechnica.com/ai/feed/"},
+    {"name": "Wired", "url": "https://www.wired.com/feed/tag/ai/latest/rss"},
+    {"name": "The Decoder", "url": "https://the-decoder.com/feed/"},
+    {"name": "404 Media", "url": "https://www.404media.co/rss/"},
+    {"name": "InfoWorld", "url": "https://www.infoworld.com/feed/"},
+    {"name": "The Register", "url": "https://www.theregister.com/software/ai_ml/headlines.atom"},
+    {"name": "The Register", "url": "https://www.theregister.com/security/headlines.atom"},
+    {"name": "BleepingComputer", "url": "https://www.bleepingcomputer.com/feed/"},
+    {"name": "The Hacker News", "url": "https://feeds.feedburner.com/TheHackersNews"},
+    {"name": "SecurityWeek", "url": "https://www.securityweek.com/feed/"}
+  ],
   "sources": [
     {
       "name": "poteto",
