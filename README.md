@@ -42,16 +42,16 @@ Each name links to the skill's instructions.
 - `notes/<source>/`: one note per item, written as `references/notes.md` says.
 - `newsletters/`: each issue of the newsletter, as its release published it.
 - `references/`: how to write a note and the newsletter, and what counts as an idea.
-- `sources.json`: the practitioners, their feeds, and their accounts on X and Bluesky.
+- `sources.json`: the practitioners, their feeds, and their accounts on X and Bluesky. Its `outlets` are the news sites that the daily check for breaking news reads.
 - `state.json`: every item the tracker has decided on, and its status.
 - `scripts/ai-trend-tracker`: fetches, lists, indexes and publishes. Its header documents its commands. It needs python3 and curl, git for repositories, yt-dlp for videos, and gh to publish.
-- `tests/`: tests of what the script takes from X and Bluesky, and of how it publishes. Run them with `python3 -m unittest discover tests`.
+- `tests/`: tests of what the script takes from X, Bluesky and news sites, and of how it publishes. Run them with `python3 -m unittest discover tests`.
 - `evals/`: tests of the skills, whose results are in `evals.jsonl`.
 - `scripts/run-weekly`: the whole week unattended, for a scheduler such as cron or launchd: fetch, note each item with Claude Code, and publish the newsletter. Its header says what it needs.
-- `scripts/run-breaking`: the daily check for breaking news, unattended. It publishes a breaking issue when it finds and confirms an event.
+- `scripts/run-breaking`: the daily check for breaking news, unattended. It reads the most voted Hacker News stories, the headlines of news sites such as TechCrunch, The Register and BleepingComputer, and fixed web searches. It publishes a breaking issue when it finds and confirms an event.
 
 `items/` caches the text of each post and the transcript of each video. They are other people's work, so Git ignores them, and each user keeps their own cache.
 
 ## Contribute
 
-Run `update-ai-trends`, or follow its steps by hand. To add a source, add it to `sources.json`. `scripts/ai-trend-tracker resolve <url>` finds a site's feeds. An account on X or Bluesky is a feed too, such as `{"kind": "x", "handle": "poteto"}`.
+Run `update-ai-trends`, or follow its steps by hand. To add a source, add it to `sources.json`. `scripts/ai-trend-tracker resolve <url>` finds a site's feeds. An account on X or Bluesky is a feed too, such as `{"kind": "x", "handle": "poteto"}`. To add a news site to the daily check, add its name and feed to `outlets`, and run `scripts/ai-trend-tracker headlines` to see what it gives.

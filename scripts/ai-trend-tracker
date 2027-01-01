@@ -29,6 +29,10 @@ Usage:
       Print the noted items for the next newsletter as tab-separated rows, best signal first:
       published, source, kind, signal, tags, title, url and note. They are the items with a
       valid note, published in the last DAYS days (default 14), that no newsletter covered.
+  ai-trend-tracker headlines [--days DAYS]
+      Print what the news outlets in sources.json published about AI in the last DAYS days
+      (default 7), newest first, as tab-separated rows: published, outlet, title and url.
+      Records nothing. A feed that fails is named on stderr.
   ai-trend-tracker publish FILE [--days DAYS] [--dry-run]
       Publish a newsletter, newsletters/YYYY-MM-DD.md, as the GitHub release
       newsletter-YYYY-MM-DD, titled by the file's first heading, unless that release exists.
@@ -89,6 +93,10 @@ false. X is read through FxTwitter, a free service that needs no account. It fai
 accounts for minutes at a time, so fetch tries those again after 1, 2 and 4 minutes, and the
 next fetch takes what is still missing.
 
+"outlets" in sources.json lists the news outlets that headlines reads, each with a name and
+the url of an RSS or Atom feed. An entry is about AI when its title or opening matches any
+keyword group. fetch does not read them, so they get no notes.
+
 Files live in the repository that holds this script, or in AI_TRENDS_HOME when it is set,
 such as a copy to test on: state.json; items/<source>/, a local cache that Git ignores,
 because the items are other people's work; notes/<source>/, one note per item under the
@@ -100,10 +108,10 @@ publish releases to, by default the one that the repository's origin remote name
 Needs python3 (standard library only), curl, and git for repo feeds. Videos need yt-dlp, or
 the youtube_transcript_api command of the pip package youtube-transcript-api as the fallback.
 publish needs gh, signed in.
-Exit status: 0 on success; 1 when every feed failed, transcript found none, resolve found no
-feed, done left an item without a note, index found a bad note, or publish failed; 2 for a
-usage or registry error; 3 when fetch could read no account of X, or none of Bluesky, and did
-the rest.
+Exit status: 0 on success; 1 when every feed of fetch or headlines failed, transcript found
+none, resolve found no feed, done left an item without a note, index found a bad note, or
+publish failed; 2 for a usage or registry error; 3 when fetch could read no account of X, or
+none of Bluesky, and did the rest.
 """
 
 from __future__ import annotations
@@ -142,6 +150,7 @@ REPO_FIRST_DAYS = 30  # how far back the first fetch of a repo feed reads
 DIFF_CHARS = 60000  # the most of a repo's diff that its item keeps
 EMPTY_TREE = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"  # Git's empty tree, for a repo younger than the window
 NEWS_DAYS = 14  # how recent an item must be for the newsletter
+HEADLINE_DAYS = 7  # how recent an event must be for a breaking issue
 ANY_AGE_DAYS = 36500  # a window that leaves no item out
 NETWORKS = {"x": "X", "bluesky": "Bluesky"}  # the feed kinds that follow an account
 X_API = "https://api.fxtwitter.com/2"
@@ -718,6 +727,9 @@ def load_sources() -> dict:
         for piece in source.get("pinnacle", []):
             if not re.match(r"https?://", piece.get("url", "")):
                 die(f"{source['name']}: a pinnacle piece needs an http(s) url")
+    for outlet in registry.get("outlets", []):
+        if not outlet.get("name") or not re.match(r"https?://", outlet.get("url", "")):
+            die("each of the outlets needs a name and an http(s) url")
     return registry
 
 
@@ -1456,6 +1468,37 @@ def cmd_news(args) -> int:
     return 0
 
 
+def cmd_headlines(args) -> int:
+    registry = load_sources()
+    outlets = registry.get("outlets", [])
+    if not outlets:
+        die("sources.json lists no outlets")
+    on_ai, since, rows, failed = keyword_pattern(registry, {}), NOW - timedelta(days=args.days), {}, 0
+
+    def read(outlet: dict) -> list[dict] | FetchError:
+        try:
+            return parse_feed(http_get(outlet["url"]), outlet["url"])
+        except FetchError as error:
+            return error
+
+    with ThreadPoolExecutor(READERS) as readers:
+        answers = list(readers.map(read, outlets))
+    for outlet, entries in zip(outlets, answers):
+        if isinstance(entries, FetchError):
+            failed += 1
+            print(f"ai-trend-tracker: {outlet['name']}, {outlet['url']}: {entries}", file=sys.stderr)
+            continue
+        for entry in entries:
+            if not entry["url"] or not entry["published"] or entry["published"] < since:
+                continue
+            if on_ai.search(f"{entry['title']}\n{html_to_text(entry['content'])[:FILTER_CHARS]}"):
+                rows.setdefault(entry["url"], (entry["published"], outlet["name"], entry["title"]))
+    print("published\toutlet\ttitle\turl")
+    for url, (published, name, title) in sorted(rows.items(), key=lambda row: row[1][0], reverse=True):
+        print(f"{published.date()}\t{name}\t{title}\t{url}")
+    return 1 if failed == len(outlets) else 0
+
+
 def github_repo() -> str:
     """The owner/name of the GitHub repository that publish releases to."""
     if os.environ.get("AI_TRENDS_REPO"):
@@ -1567,13 +1610,15 @@ def main() -> int:
     publish.add_argument("--dry-run", action="store_true")
     for command in (news, publish):
         command.add_argument("--days", type=int, default=NEWS_DAYS)
+    headlines = commands.add_parser("headlines", help="print the news outlets' recent headlines about AI")
+    headlines.add_argument("--days", type=int, default=HEADLINE_DAYS)
     commands.add_parser("transcript", help="print one video's transcript").add_argument("video")
     commands.add_parser("resolve", help="print the feeds of a site or channel").add_argument("target")
     args = parser.parse_args()
     if args.command == "fetch" and args.since < 1:
         die("--since takes a number of days, 1 or more")
     handlers = {"fetch": cmd_fetch, "list": cmd_list, "done": cmd_done, "index": cmd_index, "news": cmd_news,
-                "publish": cmd_publish, "transcript": cmd_transcript, "resolve": cmd_resolve}
+                "headlines": cmd_headlines, "publish": cmd_publish, "transcript": cmd_transcript, "resolve": cmd_resolve}
     return handlers[args.command](args)
 
 
